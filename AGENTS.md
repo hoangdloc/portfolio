@@ -7,3 +7,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Portfolio content
+
+Read [the portfolio content guide](docs/portfolio-content.md) before working on the website. For copy or data changes, verify the facts against `docs/CV-input.md` when the local CV is available. Keep exact employment and project timelines out of all public website output.
+
+## Static hosting
+
+Keep Next.js static export enabled. Every public page must be generated at build time and deployable from `out/` on a static host without a Next.js runtime. Generate all route parameters at build time for any parameterized pages. Run `pnpm build` to verify route changes.
