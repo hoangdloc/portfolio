@@ -1,92 +1,83 @@
 {
  "page": "/home/lochd/study/my-projects/portfolio/out/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-01T16:08:51.791Z",
+ "at": "2026-12-01T16:50:48.066Z",
  "out": "/home/lochd/study/my-projects/portfolio/.taste-skill/gate/consistency",
  "widths": [
   {
    "width": 1440,
    "height": 900,
-   "screens": 4,
+   "screens": 5,
    "held": 0,
    "errors": [],
    "findings": [
-    {
-     "check": "cta",
-     "sev": "FAIL",
-     "sel": "section#experience",
-     "text": "Professional experience",
-     "msg": "the last section before the footer ends with no button",
-     "stop": 3,
-     "crop": "1440-06-cta.jpg",
-     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
-    },
     {
      "check": "copy-headings",
      "sev": "FAIL",
      "sel": "section#expertise > div.container.wrap > div.section-intro > h2",
      "text": "Technical expertise",
-     "msg": "\"Technical expertise\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Web development\", \"Backend & data\", \"Professional experience\", \"Mobile logistics\", ...)",
+     "msg": "\"Technical expertise\" names no product, part, place or section (5 headings like it; at most one brand line per page) (and 4 more like it: \"Web development\", \"Backend & data\", \"Build the interaction\", \"Professional experience\")",
      "stop": 1,
-     "crop": "1440-03-copy-headings.jpg",
+     "crop": "1440-04-copy-headings.jpg",
      "fix": "name the thing in every heading: the product, a part, the place or a section noun"
     },
     {
      "check": "focus-visible",
      "sev": "FAIL",
-     "sel": "div.container.wrap > div.preferences > label.choice.language:nth-of-type(1) > select",
-     "text": "Language",
-     "stop": 5,
-     "msg": "Tab stop 6, select \"Language\": the focus lands on something you cannot see",
-     "crop": "1440-08-focus-visible.jpg",
-     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
-    },
-    {
-     "check": "focus-visible",
-     "sev": "FAIL",
-     "sel": "div.container.wrap > div.preferences > label.choice.theme:nth-of-type(2) > select",
-     "text": "Appearance",
-     "stop": 6,
-     "msg": "Tab stop 7, select \"Appearance\": the focus lands on something you cannot see",
-     "crop": "1440-09-focus-visible.jpg",
-     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
-    },
-    {
-     "check": "focus-visible",
-     "sev": "FAIL",
-     "sel": "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.primary.btn:nth-of-type(1)",
+     "sel": "div.hero-head:nth-of-type(1) > div.hero-copy:nth-of-type(1) > div.actions > a.primary.btn:nth-of-type(1)",
      "text": "Explore my skills",
-     "stop": 7,
-     "msg": "Tab stop 8, a \"Explore my skills\": the focus lands on something you cannot see",
+     "stop": 6,
+     "msg": "Tab stop 9, a \"Explore my skills\": the focus lands on something you cannot see",
      "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
     },
     {
      "check": "focus-visible",
      "sev": "FAIL",
-     "sel": "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.secondary.link:nth-of-type(2)",
+     "sel": "div.hero-head:nth-of-type(1) > div.hero-copy:nth-of-type(1) > div.actions > a.secondary.link:nth-of-type(2)",
      "text": "View experience",
-     "stop": 8,
-     "msg": "Tab stop 9, a \"View experience\": the focus lands on something you cannot see",
+     "stop": 7,
+     "msg": "Tab stop 10, a \"View experience\": the focus lands on something you cannot see",
      "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
     },
     {
-     "check": "text-only",
-     "sev": "WARN",
-     "sel": "section#expertise",
-     "text": "Technical expertise",
-     "msg": "the section is only text: no picture, icon, mock or effect in it",
-     "stop": 1,
-     "crop": "1440-04-text-only.jpg",
-     "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground"
+     "check": "focus-hidden",
+     "sev": "FAIL",
+     "sel": "div.container.wrap > div.skill-list:nth-of-type(2) > details.skill:nth-of-type(1) > summary",
+     "text": "Web development",
+     "stop": 8,
+     "msg": "Tab stop 11, \"Web development\" is wholly under header.header.nav: a keyboard user cannot see where they are",
+     "crop": "1440-12-focus-hidden.jpg",
+     "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)"
     },
     {
-     "check": "copy-actions",
+     "check": "copy-headings",
      "sev": "WARN",
-     "sel": "(the page)",
-     "text": "",
-     "msg": "the main action \"Explore my skills\" does not read word for word the same in the closing section",
-     "stop": null,
-     "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+     "sel": "div.container.wrap > div.experience-list > article:nth-of-type(1) > h3",
+     "text": "Mobile logistics",
+     "msg": "the card title \"Mobile logistics\" names no product, part, place or section (3 card titles like it) (and 2 more like it: \"Web marketplaces\", \"Internal business tools\")",
+     "stop": 4,
+     "crop": "1440-08-copy-headings.jpg",
+     "fix": "name the thing in every heading: the product, a part, the place or a section noun"
+    },
+    {
+     "check": "off-grid",
+     "sev": "WARN",
+     "sel": "section#experience > div.container.wrap > div.section-intro > h2.mo-la__type",
+     "text": "Professional experience",
+     "msg": "the section's heading starts at 5px, 75px off the page margin (80px), and no other section starts there (inside a held section or scroll scene, whose motion --quick does not check)",
+     "stop": 3,
+     "crop": "1440-06-off-grid.jpg",
+     "fix": "move it onto the page margin, or the column edge its section uses"
+    },
+    {
+     "check": "right-edge",
+     "sev": "WARN",
+     "sel": "div.hero-head > div.artwork > picture.sculpture > img",
+     "text": "img: liquid-braces.webp",
+     "stop": 0,
+     "msg": "its right edge stops 47px short of the content's right edge (1360px), which div.core-stack reaches",
+     "crop": "1440-01-right-edge.jpg",
+     "fix": "end it on the content's right edge, like the other blocks of its section"
     },
     {
      "check": "nav-labels",
@@ -95,25 +86,35 @@
      "text": "Overview",
      "msg": "\"Overview\" opens a section headed \"JavaScript engineer.\"",
      "stop": 0,
-     "crop": "1440-01-nav-labels.jpg",
+     "crop": "1440-02-nav-labels.jpg",
      "fix": "name each nav link after the heading of the section it opens"
     },
     {
-     "check": "orphan",
+     "check": "nav-labels",
      "sev": "WARN",
-     "sel": "div.container.wrap > div.hero-head > div.hero-copy > p",
-     "text": "I’m Loc Hoang. I build React interfaces for the ",
-     "msg": "its last line holds only \"iOS.\"",
+     "sel": "header.header.nav > div.container.wrap > nav > a:nth-of-type(3)",
+     "text": "Approach",
+     "msg": "\"Approach\" opens a section headed \"How I ship a feature\"",
      "stop": 0,
-     "crop": "1440-02-orphan.jpg",
-     "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word"
+     "crop": "1440-03-nav-labels.jpg",
+     "fix": "name each nav link after the heading of the section it opens"
+    },
+    {
+     "check": "copy-length",
+     "sev": "WARN",
+     "sel": "section#experience > div.container.wrap > div.section-intro > h2.mo-la__type",
+     "text": "Professional experience",
+     "msg": "a section heading of 2 words on 5 lines at 77.8px: a paragraph set in display type",
+     "stop": 3,
+     "crop": "1440-07-copy-length.jpg",
+     "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it"
     },
     {
      "check": "copy-length",
      "sev": "WARN",
      "sel": "section#expertise",
      "text": "Technical expertise",
-     "msg": "1 section over 90 words a screen outside the UI mocks (\"Technical expertise\" 116); 73 words a screen across the page (219 words in 3 screens): a tech page says it in about 80 or fewer",
+     "msg": "2 sections over 90 words a screen outside the UI mocks (\"Technical expertise\" 130, \"How I ship a feature\" 122); 91 words a screen across the page (363 words in 4 screens): a tech page says it in about 80 or fewer",
      "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
      "stop": 1,
      "crop": "1440-05-copy-length.jpg"
@@ -141,8 +142,17 @@
      "check": "section-height",
      "sev": "FAIL",
      "sel": "section#overview",
-     "text": "JavaScript engineer.I’m Loc Hoang. I bui",
+     "text": "JavaScript engineer.I’m Loc Hoang. I tur",
      "msg": "the section starts at 76px, 76px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "WARN",
+     "sel": "footer.closing",
+     "text": "Loc HoangBack to top",
+     "msg": "the section starts at 3604px, 4px below the screen grid (4 x 900px): sections start on whole screens (SR-2)",
      "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
      "rule": "SR-2 T-grid"
     },
@@ -160,7 +170,7 @@
      "sev": "FAIL",
      "sel": "footer.closing",
      "text": "Loc HoangBack to top",
-     "msg": "the screen at scroll 1892px (the top of section 4) shows 92px of section 4 and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "msg": "the screen at scroll 2796px (the top of section 5) shows 92px of section 5 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
      "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
      "rule": "SR-4 T-views",
      "crop": "1440-rhythm-02-one-section.jpg"
@@ -169,7 +179,7 @@
      "check": "one-section",
      "sev": "FAIL",
      "sel": "section#expertise",
-     "text": "Technical expertiseFrom the first compon",
+     "text": "Technical expertiseI work across the Jav",
      "msg": "the screen at scroll 76px (the top of section 1) shows 76px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
      "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
      "rule": "SR-4 T-views"
@@ -179,7 +189,7 @@
      "sev": "FAIL",
      "sel": "header.header.nav",
      "text": "Skip to contentLoc HoangOverviewExpertis",
-     "msg": "the nav's first box starts at 16px and its last ends at 1277px, not on its .wrap at 80-1360px (SR-6)",
+     "msg": "the nav's first box starts at 80px and its last ends at 1268px, not on its .wrap at 80-1360px (SR-6)",
      "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
      "rule": "SR-6 T1-margins",
      "crop": "1440-rhythm-03-container-edges.jpg"
@@ -188,74 +198,111 @@
      "check": "container-edges",
      "sev": "FAIL",
      "sel": "section#overview > div.container.wrap",
-     "text": "JavaScript engineer.I’m Loc Hoang. I bui",
-     "msg": "the hero's .wrap holds 3 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+     "text": "JavaScript engineer.I’m Loc Hoang. I tur",
+     "msg": "the hero's .wrap holds 2 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
      "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
      "rule": "SR-6 T1-structure"
     },
     {
      "check": "container-edges",
      "sev": "FAIL",
-     "sel": "header.header.nav > a.skip.skip-link",
-     "text": "Skip to content",
-     "msg": "a box runs 16-166px, outside the container lines of the nav at 80-1360px: full width is for background layers and grounds only (SR-6)",
-     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
-     "rule": "SR-6 T2-containment"
-    },
-    {
-     "check": "container-edges",
-     "sev": "FAIL",
-     "sel": "header.header.nav > a.skip.skip-link",
-     "text": "Skip to content",
-     "msg": "\"Skip to content\" runs 34-148px, outside the container lines of the nav at 80-1360px: full width is for background layers and grounds only (SR-6)",
-     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
-     "rule": "SR-6 T2-containment"
-    },
-    {
-     "check": "container-edges",
-     "sev": "FAIL",
-     "sel": "div.container.wrap > div.hero-head > div.hero-copy > p",
-     "text": "I’m Loc Hoang. I build React interfaces ",
-     "msg": "1 text block starts on a left line at x 939, 859px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
-     "fix": "start the text on the container's left, or on the one split line every split shares",
-     "rule": "SR-6 T3-left-lines"
-    },
-    {
-     "check": "container-edges",
-     "sev": "FAIL",
      "sel": "div.skill-list > details.skill:nth-of-type(1) > summary > h3",
      "text": "Web development",
-     "msg": "5 text blocks start on a left line at x 144, 64px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"I build reusable React component\", \"Mobile engineering\", \"Backend & data\") (SR-6)",
+     "msg": "5 text blocks start on a left line at x 195, 115px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"I build reusable React component\", \"Mobile engineering\", \"Backend & data\") (SR-6)",
      "fix": "start the text on the container's left, or on the one split line every split shares",
      "rule": "SR-6 T3-left-lines"
     },
     {
      "check": "container-edges",
      "sev": "FAIL",
-     "sel": "div.container.wrap > div.artwork > picture.keyboard > img",
-     "text": "",
-     "msg": "a <img> over half the container wide runs 182-1258px, not on the container's lines at 80-1360px (SR-6)",
-     "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
-     "rule": "SR-6 T6-right-edges"
+     "sel": "ol.delivery-list > li:nth-of-type(1) > div > h3",
+     "text": "Map the workflow",
+     "msg": "2 text blocks start on a left line at x 124, 44px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"I walk through the requirements \") (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines"
+    },
+    {
+     "check": "container-edges",
+     "sev": "WARN",
+     "sel": "span > span.mo-w:nth-of-type(2) > span.mo-c:nth-of-type(2) > span.mo-i",
+     "text": "x",
+     "msg": "\"x\" runs 5-86px, outside the container lines of section 4 at 80-1360px: full width is for background layers and grounds only (it is in a scroll scene: told as a WARN) (SR-6)",
+     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+     "rule": "SR-6 T2-containment"
+    },
+    {
+     "check": "container-edges",
+     "sev": "WARN",
+     "sel": "span > span.mo-w:nth-of-type(2) > span.mo-c:nth-of-type(1) > span.mo-i",
+     "text": "e",
+     "msg": "\"e\" runs 26-118px, outside the container lines of section 4 at 80-1360px: full width is for background layers and grounds only (it is in a scroll scene: told as a WARN) (SR-6)",
+     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+     "rule": "SR-6 T2-containment"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "section#approach > div.container.wrap > ol.delivery-list",
+     "text": "Map the workflowI walk through the requi",
+     "msg": "a row of 3 items: its first item starts at 124px, the container's left line at 80px; its last item ends at 1316px, the container's right line at 1360px (2px either way) (SR-7)",
+     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+     "rule": "SR-7 T-rows",
+     "crop": "1440-rhythm-04-row-lines.jpg"
     },
     {
      "check": "split-pair",
      "sev": "FAIL",
-     "sel": "section#overview > div.container.wrap > div.hero-head",
-     "text": "JavaScript engineer.I’m Loc Hoang. I bui",
-     "msg": "the two columns of the split start 47px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+     "sel": "section#approach > div.container.wrap > div.section-intro",
+     "text": "How I ship a featureA shipping workflow ",
+     "msg": "the two columns of the split start 67px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
      "fix": "top-align both columns of the split (align-items: start)",
      "rule": "SR-8 T-mode",
-     "crop": "1440-rhythm-04-split-pair.jpg"
+     "crop": "1440-rhythm-05-split-pair.jpg"
+    },
+    {
+     "check": "split-pair",
+     "sev": "WARN",
+     "sel": "section#experience > div.container.wrap > div.section-intro",
+     "text": "Professional experienceAbout five years ",
+     "msg": "the two columns of the split start 207px apart at the top: a split's columns are top-aligned, 8px either way (it is in a scroll scene: told as a WARN) (SR-8)",
+     "fix": "top-align both columns of the split (align-items: start)",
+     "rule": "SR-8 T-mode"
     },
     {
      "check": "split-pair",
      "sev": "FAIL",
-     "sel": "section#overview > div.container.wrap > div.hero-head",
-     "text": "JavaScript engineer.I’m Loc Hoang. I bui",
-     "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 939, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+     "sel": "section#approach > div.container.wrap > div.section-intro",
+     "text": "How I ship a featureA shipping workflow ",
+     "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 736, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
      "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
      "rule": "SR-8 T-pair"
+    },
+    {
+     "check": "split-pair",
+     "sev": "WARN",
+     "sel": "section#experience > div.container.wrap > div.section-intro",
+     "text": "Professional experienceAbout five years ",
+     "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 736, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (it is in a scroll scene: told as a WARN) (SR-8)",
+     "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+     "rule": "SR-8 T-pair"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "section#approach > div.container.wrap > div.section-intro",
+     "text": "How I ship a featureA shipping workflow ",
+     "msg": "the split does not run edge to edge on the container: its right column ends at 1204px, the container's right at 1360px (SR-8)",
+     "fix": "run the split from the container's left line to its right line",
+     "rule": "SR-8 T-edges"
+    },
+    {
+     "check": "split-pair",
+     "sev": "WARN",
+     "sel": "section#experience > div.container.wrap > div.section-intro",
+     "text": "Professional experienceAbout five years ",
+     "msg": "the split does not run edge to edge on the container: its right column ends at 1204px, the container's right at 1360px (it is in a scroll scene: told as a WARN) (SR-8)",
+     "fix": "run the split from the container's left line to its right line",
+     "rule": "SR-8 T-edges"
     }
    ],
    "glAsked": 0
@@ -263,61 +310,10 @@
   {
    "width": 390,
    "height": 844,
-   "screens": 4,
+   "screens": 6,
    "held": 0,
    "errors": [],
-   "findings": [
-    {
-     "check": "cta",
-     "sev": "FAIL",
-     "sel": "section#experience",
-     "text": "Professional experience",
-     "msg": "the last section before the footer ends with no button",
-     "stop": 3,
-     "crop": "390-05-cta.jpg",
-     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
-    },
-    {
-     "check": "off-grid",
-     "sev": "FAIL",
-     "sel": "div.core-stack > ul > li.tech-javascript > span",
-     "text": "JavaScript",
-     "stop": 0,
-     "msg": "left edge at 44px, 24px off the page margin at 20px (14 elements, like img); 1 more in this section off the grid too (span at 44px)",
-     "crop": "390-01-off-grid.jpg",
-     "fix": "move it onto the page margin, or the column edge its section uses"
-    },
-    {
-     "check": "off-grid",
-     "sev": "FAIL",
-     "sel": "details.skill:nth-of-type(1) > div.skill-body > ul.tags > li:nth-of-type(2)",
-     "text": "Next.js",
-     "stop": 1,
-     "msg": "left edge at 84px, 16px off a common edge of its section at 68px (4 elements, like h3)",
-     "crop": "390-03-off-grid.jpg",
-     "fix": "move it onto the page margin, or the column edge its section uses"
-    },
-    {
-     "check": "no-visual",
-     "sev": "WARN",
-     "sel": "section#overview",
-     "text": "JavaScript engineer.",
-     "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
-     "stop": 0,
-     "crop": "390-02-no-visual.jpg",
-     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
-    },
-    {
-     "check": "text-only",
-     "sev": "WARN",
-     "sel": "section#expertise",
-     "text": "Technical expertise",
-     "msg": "the section is only text: no picture, icon, mock or effect in it",
-     "stop": 1,
-     "crop": "390-04-text-only.jpg",
-     "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground"
-    }
-   ],
+   "findings": [],
    "glAsked": 0
   }
  ],
@@ -334,7 +330,7 @@
  ],
  "shaders": 0,
  "hidden": {
-  "screens": 8,
+  "screens": 10,
   "quick": true
  },
  "sweep": {
@@ -352,42 +348,11 @@
   "width": 320,
   "height": 640,
   "errors": [],
-  "findings": [
-   {
-    "check": "fold-cut",
-    "sev": "WARN",
-    "sel": "div.core-stack > ul > li.tech-javascript > span",
-    "text": "JavaScript",
-    "msg": "a line of the hero text is sliced by the bottom of the first screen",
-    "crop": "narrow-320-01-fold-cut.jpg",
-    "width": 320,
-    "fix": "size the hero so the heading ends above the fold, or starts below it"
-   },
-   {
-    "check": "fold-cut",
-    "sev": "WARN",
-    "sel": "div.core-stack > ul > li.tech-typescript > span",
-    "text": "TypeScript",
-    "msg": "a line of the hero text is sliced by the bottom of the first screen",
-    "crop": "narrow-320-02-fold-cut.jpg",
-    "width": 320,
-    "fix": "size the hero so the heading ends above the fold, or starts below it"
-   },
-   {
-    "check": "fold-cut",
-    "sev": "WARN",
-    "sel": "div.core-stack > ul > li.tech-react > span",
-    "text": "React",
-    "msg": "a line of the hero text is sliced by the bottom of the first screen",
-    "crop": "narrow-320-03-fold-cut.jpg",
-    "width": 320,
-    "fix": "size the hero so the heading ends above the fold, or starts below it"
-   }
-  ]
+  "findings": []
  },
  "counts": {
-  "FAIL": 23,
-  "WARN": 11
+  "FAIL": 17,
+  "WARN": 14
  },
  "checks": {
   "assets": "PASS",
@@ -411,7 +376,7 @@
   "tap-size": "PASS",
   "row-gap": "PASS",
   "cut-text": "PASS",
-  "fold-cut": "WARN",
+  "fold-cut": "PASS",
   "marquee": "PASS",
   "scroll-linked": "not checked",
   "scroll-reveal": "not checked",
@@ -420,8 +385,8 @@
   "reduced-motion": "not checked",
   "hidden-content": "PASS",
   "webgl": "PASS",
-  "no-visual": "WARN",
-  "text-only": "WARN",
+  "no-visual": "PASS",
+  "text-only": "PASS",
   "card-visual": "PASS",
   "hidden-visual": "not checked",
   "card-family": "PASS",
@@ -435,19 +400,19 @@
   "button-shape": "PASS",
   "same-action": "PASS",
   "button-picture": "PASS",
-  "cta": "FAIL",
+  "cta": "PASS",
   "pricing-tiers": "PASS",
   "copy-headline": "PASS",
   "copy-fact": "PASS",
   "copy-headings": "FAIL",
   "copy-buttons": "PASS",
-  "copy-actions": "WARN",
+  "copy-actions": "PASS",
   "heading-scale": "PASS",
   "stagger": "PASS",
   "top-stagger": "PASS",
-  "off-grid": "FAIL",
+  "off-grid": "WARN",
   "col-edge": "PASS",
-  "right-edge": "PASS",
+  "right-edge": "WARN",
   "centre-axis": "PASS",
   "tilt": "PASS",
   "contrast": "PASS",
@@ -469,7 +434,7 @@
   "label-centre": "PASS",
   "fake-button": "PASS",
   "stranded-action": "PASS",
-  "orphan": "WARN",
+  "orphan": "PASS",
   "unit-break": "PASS",
   "tab-wrap": "PASS",
   "effects-fit": "PASS",
@@ -508,7 +473,7 @@
   "one-section": "FAIL",
   "one-heading": "PASS",
   "container-edges": "FAIL",
-  "row-lines": "PASS",
+  "row-lines": "FAIL",
   "split-pair": "FAIL",
   "motion-layer": "PASS",
   "count-text": "PASS",
@@ -522,7 +487,7 @@
   "tabindex": "PASS",
   "focus-ring": "PASS",
   "focus-visible": "FAIL",
-  "focus-hidden": "PASS",
+  "focus-hidden": "FAIL",
   "skip-link": "PASS",
   "menu-toggle": "PASS",
   "lang": "PASS",

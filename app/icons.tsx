@@ -74,9 +74,9 @@ export function Icon({ name }: { name: keyof typeof paths }) {
 export function Mark() {
   return (
     <svg className="mark" aria-hidden="true" viewBox="0 0 36 36" fill="none">
-      <path d="m4 19 14 8 14-8v6l-14 8-14-8Z" fill="#8273f2" />
-      <path d="m4 11 14 8 14-8v6l-14 8-14-8Z" fill="#aca1ff" />
-      <path d="m4 9 14-8 14 8-14 8Z" fill="#d5cffe" />
+      <path d="m4 19 14 8 14-8v6l-14 8-14-8Z" fill="#bd410f" />
+      <path d="m4 11 14 8 14-8v6l-14 8-14-8Z" fill="#ff792e" />
+      <path d="m4 9 14-8 14 8-14 8Z" fill="#ffc096" />
     </svg>
   );
 }

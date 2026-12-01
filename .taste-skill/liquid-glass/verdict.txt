@@ -1,0 +1,83 @@
+gate: checking out/index.html (software); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 26 FAIL open
+  FAIL copy-headings    section#expertise > div.container.wrap > div.section-intro > h2 "Technical expertise"  [1440]
+       "Technical expertise" names no product, part, place or section (5 headings like it; at most one brand line per page) (and 4 more like it: "Web development", "Backend & data", "Build the interaction", "Professional experi
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL focus-visible    div.hero-head:nth-of-type(1) > div.hero-copy:nth-of-type(1) > div.actions > a.primary.btn:  [1440]
+       Tab stop 9, a "Explore my skills": the focus lands on something you cannot see
+       fix: keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus
+  FAIL focus-visible    div.hero-head:nth-of-type(1) > div.hero-copy:nth-of-type(1) > div.actions > a.secondary.li  [1440]
+       Tab stop 10, a "View experience": the focus lands on something you cannot see
+       fix: keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus
+  FAIL focus-hidden     div.container.wrap > div.skill-list:nth-of-type(2) > details.skill:nth-of-type(1) > summar  [1440]
+       Tab stop 11, "Web development" is wholly under header.header.nav: a keyboard user cannot see where they are
+       fix: a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)
+  FAIL section-height   footer.closing "Loc HoangBack to top"  [1440]
+       the section is 92px tall (0.1 screens), 808px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height (screen-short) section#overview "JavaScript engineer.I’m Loc Hoang. I tur"  [1440, 390]
+       the section starts at 76px, 76px below the screen grid (0 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section      footer.closing "Loc HoangBack to top"  [1440]
+       the screen at scroll 2796px (the top of section 5) shows 92px of section 5 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      section#expertise "Technical expertiseI work across the Jav"  [1440]
+       the screen at scroll 76px (the top of section 1) shows 76px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL container-edges  header.header.nav "Skip to contentLoc HoangOverviewExpertis"  [1440]
+       the nav's first box starts at 80px and its last ends at 1268px, not on its .wrap at 80-1360px (SR-6)
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  section#overview > div.container.wrap "JavaScript engineer.I’m Loc Hoang. I tur"  [1440]
+       the hero's .wrap holds 2 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  div.skill-list > details.skill:nth-of-type(1) > summary > h3 "Web development"  [1440]
+       5 text blocks start on a left line at x 195, 115px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "I build reusable React component", "Mobile engineering", "B
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  ol.delivery-list > li:nth-of-type(1) > div > h3 "Map the workflow"  [1440]
+       2 text blocks start on a left line at x 124, 44px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "I walk through the requirements ") (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL row-lines        section#approach > div.container.wrap > ol.delivery-list "Map the workflowI walk through t  [1440]
+       a row of 3 items: its first item starts at 124px, the container's left line at 80px; its last item ends at 1316px, the container's right line at 1360px (2px either way) (SR-7)
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL split-pair       section#approach > div.container.wrap > div.section-intro "How I ship a featureA shipping   [1440]
+       the two columns of the split start 67px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)
+       fix: top-align both columns of the split (align-items: start)
+  FAIL edge-left        #expertise p "I work across the JavaScript sta"  [1440]
+       starts at x 736; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #approach p "A shipping workflow on a phone a"  [1440]
+       starts at x 736; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #experience p "About five years building softwa"  [1440]
+       starts at x 736; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        footer.closing a.secondary "Back to top"  [1440]
+       starts at x 1252; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL screen-height    #expertise section.expertise.section "Technical expertiseI work across"  [1440]
+       900px, 1.09 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL screen-height    #approach section.delivery.section "How I ship a featureA shipping w"  [1440]
+       902px, 1.09 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL screen-height    #experience section.experience.section "Professional experienceAbout fiv"  [1440]
+       902px, 1.09 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL hero-maxchars    #overview section.overview.hero "JavaScript engineer. what the co"  [1440, 390]
+       with a 40-character h1 (heroes.json maxChars): ends at y 952, past the fold (900): 1.06 screens tall
+       fix: shorten the h1 or give the hero room for the longest headline
+  FAIL hero-lines       section.hero h1  [1440, 390]
+       the check fills the h1 to 40 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 2 at most
+       fix: the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)
+  FAIL neighbour        #approach section.delivery.section "How I ship a featureA shipping w"  [390]
+       framed, 53px of #expertise section.expertise.section "Technical expertiseI work across" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL neighbour        #experience section.experience.section "Professional experienceAbout fiv"  [390]
+       framed, 80px of the footer shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL hero-fold        #overview section.overview.hero "JavaScript engineer.I’m Loc Hoan"  [390]
+       ends at y 837, above the fold (844)
+       fix: the hero fills the first screen alone, its button inside it
+  12 WARN (not blocking), first: copy-headings div.container.wrap > div.experience-list; off-grid section#experience > div.container.wrap ; right-edge div.hero-head > div.artwork > picture.sc; nav-labels header.header.nav > div.container.wrap >; nav-labels header.header.nav > div.container.wrap >
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 26 (rounds used up)

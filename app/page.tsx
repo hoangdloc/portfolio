@@ -21,7 +21,7 @@ import {
   themes,
 } from "./preferences";
 
-const sections = ["overview", "expertise", "experience"] as const;
+const sections = ["overview", "expertise", "approach", "experience"] as const;
 const stack = ["javascript", "typescript", "react", "next", "node"] as const;
 const skills = [
   { id: "web", tech: ["react", "next", "typescript", "query"] },
@@ -185,23 +185,23 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-            </div>
-            <div className="artwork" data-visual>
-              <picture className="keyboard">
-                <source
-                  media="(max-width: 680px)"
-                  srcSet="/art/keyboard-mobile.webp"
-                />
-                <Image
-                  src="/art/keyboard.webp"
-                  width={1600}
-                  height={547}
-                  alt=""
-                  unoptimized
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </picture>
+              <div className="artwork" data-visual>
+                <picture className="sculpture">
+                  <source
+                    media="(max-width: 680px)"
+                    srcSet="/art/liquid-braces-small.webp"
+                  />
+                  <Image
+                    src="/art/liquid-braces.webp"
+                    width={1088}
+                    height={1000}
+                    alt=""
+                    unoptimized
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                </picture>
+              </div>
             </div>
             <div className="core-stack">
               <span className="stack-heading">{copy("stack.label")}</span>
@@ -259,6 +259,31 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section className="delivery section" id="approach">
+          <div className="container wrap content-section">
+            <div className="section-intro">
+              <h2>{copy("approach.heading")}</h2>
+              <p>{copy("approach.intro")}</p>
+            </div>
+            <ol className="delivery-list">
+              {(["plan", "build", "check"] as const).map((step, index) => (
+                <li key={step}>
+                  <span className="step-icon">
+                    <Icon
+                      name={
+                        index === 0 ? "data" : index === 1 ? "web" : "quality"
+                      }
+                    />
+                  </span>
+                  <div>
+                    <h3>{copy(`approach.${step}.title`)}</h3>
+                    <p>{copy(`approach.${step}.body`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
         <section
           className="experience section"
           id="experience"
@@ -289,6 +314,12 @@ export default function Home() {
                   <p>{copy(`experience.${id}.body`)}</p>
                 </article>
               ))}
+            </div>
+            <div>
+              <a className="primary btn btn--primary" href="#expertise">
+                {copy("hero.explore")}
+                <Icon name="arrow" />
+              </a>
             </div>
           </div>
         </section>

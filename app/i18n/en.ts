@@ -23,7 +23,7 @@ export const en = {
   "hero.title": "JavaScript",
   "hero.emphasis": "engineer.",
   "hero.intro":
-    "I’m Loc Hoang. I build React interfaces for the web and React Native apps for Android and iOS.",
+    "I’m Loc Hoang. I turn complex workflows into clear interfaces for the web, Android, and iOS. My toolkit starts with React and TypeScript.",
   "hero.explore": "Explore my skills",
   "hero.experience": "View experience",
   "stack.label": "Core stack",
@@ -42,7 +42,8 @@ export const en = {
   "tech.vitest": "Vitest",
   "tech.playwright": "Playwright",
   "expertise.heading": "Technical expertise",
-  "expertise.intro": "From the first component to the tests that ship with it.",
+  "expertise.intro":
+    "I work across the JavaScript stack, from reusable interfaces and mobile workflows to the APIs and tests behind them. Open a discipline for the details.",
   "expertise.web.title": "Web development",
   "expertise.web.body":
     "I build reusable React components, connect interfaces to APIs, and develop full-stack marketplace features in Next.js.",
@@ -67,6 +68,19 @@ export const en = {
   "experience.internal.title": "Internal business tools",
   "experience.internal.body":
     "Built shared React components for employee appraisal workflows and integrated API data into project management interfaces.",
+  "nav.approach": "Approach",
+  "approach.heading": "How I ship a feature",
+  "approach.intro":
+    "A shipping workflow on a phone and a marketplace on the web start with the same question. What does the person using this screen need to do next?",
+  "approach.plan.title": "Map the workflow",
+  "approach.plan.body":
+    "I walk through the requirements with the team and break the work into screens, data, and interactions. In logistics, that means following an order from booking to parcel tracking.",
+  "approach.build.title": "Build the interaction",
+  "approach.build.body":
+    "I translate designs into React or React Native components, connect the API, and decide which state belongs to the screen. Shared modules keep related workflows consistent.",
+  "approach.check.title": "Test and review",
+  "approach.check.body":
+    "I write unit tests, review changes with teammates, and demonstrate finished features. Walking a real workflow together helps us spot gaps before the next release.",
   "error.title": "Page not found",
   "error.home": "Return to portfolio",
 } as const;

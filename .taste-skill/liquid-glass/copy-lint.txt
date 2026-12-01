@@ -1,0 +1,3 @@
+
+== out/index.html  (380 words)  0 FAIL, 0 WARN
+  INFO copy-rhythm          23 sentences, mean 13.5 words, spread 5.8, 4% of 4 words or fewer

@@ -11,19 +11,15 @@
   },
   "components": [],
   "narrative": {
-    "northStar": "Smoked glass and mint",
-    "overview": "A keyboard illustration introduces JavaScript engineering. Native disclosures connect capabilities to tools. Anonymous work examples follow.",
+    "northStar": "Liquid glass and orange",
+    "overview": "A glass brace sculpture introduces JavaScript engineering. Native disclosures connect capabilities to tools. Anonymous work examples follow.",
     "keyCharacteristics": [
       "Onest display and reading type",
-      "Mint on green-black in dark appearance",
+      "Orange on black in dark appearance",
       "Shared section edges and 44px header controls"
     ],
     "rules": [],
-    "dos": [
-      "Preserve reduced-motion support and visible keyboard focus."
-    ],
-    "donts": [
-      "Keep client identities and exact work timelines private."
-    ]
+    "dos": ["Preserve reduced-motion support and visible keyboard focus."],
+    "donts": ["Keep client identities and exact work timelines private."]
   }
 }
