@@ -1,4 +1,6 @@
-# Home redesign verification
+# Archived homepage redesign verification
+
+These measurements apply to the earlier glass-keycap design. See [DESIGN.md](../DESIGN.md) for the current interface.
 
 Screenshots and interaction measurements use Chromium on localhost:3000. Performance figures use the static export, served locally with compression. Timing numbers are local measurements.
 

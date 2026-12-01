@@ -2,6 +2,15 @@
 
 Use this guide when writing or updating the portfolio for hiring teams. When the local `docs/CV-input.md` is available, use it to verify facts and refresh this guide with public-safe details. This guide provides the content reference for checkouts without the local CV.
 
+## Homepage copy
+
+- **Overview** introduces Loc Hoang’s JavaScript engineering work and highlights the core technologies.
+- **Expertise** connects web development, mobile engineering, backend and data, and testing and delivery to concrete responsibilities and tools.
+- **Approach** explains how Loc Hoang maps a workflow, implements it, and tests and reviews it with teammates.
+- **Experience** groups individual contributions by domain. The current examples cover mobile logistics, web marketplaces, and internal business tools.
+
+Update [English](../app/i18n/en.ts) and [Vietnamese](../app/i18n/vi.ts) together. Apply the publishing rules below to both catalogs.
+
 ## Publishing rules
 
 - Use **about five years of software engineering experience** when an overall figure is useful. Recheck that wording when the work history changes. Base the estimate on documented work and count overlapping roles or projects once.

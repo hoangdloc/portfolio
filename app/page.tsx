@@ -9,10 +9,11 @@ import {
   type Locale,
   locales,
   type TranslationKey,
-  translate
+  translate,
 } from "./i18n";
+import { useLocale } from "./i18n/use-locale";
 import { Icon, Mark } from "./icons";
-import { localeKey, readChoice, saveChoice, type Theme, themeKey, themes } from "./preferences";
+import { readChoice, saveChoice, type Theme, themeKey, themes } from "./preferences";
 
 const sections = ["overview", "expertise", "approach", "experience"] as const;
 const sectionIcons = { overview: "home", expertise: "web", approach: "steps", experience: "case" } as const;
@@ -25,7 +26,7 @@ const skills = [
 ] as const;
 
 export default function Home() {
-  const [locale, setLocale] = useState<Locale>("en");
+  const [locale, chooseLocale] = useLocale();
   const [theme, setTheme] = useState<Theme>("dark");
   const [expandedSkill, setExpandedSkill] = useState<string | null>("web");
   const [active, setActive] = useState<string>("overview");
@@ -38,7 +39,6 @@ export default function Home() {
 
   useEffect(() => {
     function restore() {
-      setLocale(readChoice(localeKey, locales, "en"));
       const savedTheme = readChoice(themeKey, themes, "dark");
       document.documentElement.dataset.theme = savedTheme;
       setTheme(savedTheme);
@@ -49,7 +49,6 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = hasTranslation(locale, "hero.intro") ? locale : "en";
     document.title = translate(locale, "meta.title");
     document
       .querySelector('meta[name="description"]')
@@ -102,11 +101,7 @@ export default function Home() {
               <select
                 aria-label={t("settings.language")}
                 value={locale}
-                onChange={event => {
-                  const next = event.target.value as Locale;
-                  setLocale(next);
-                  saveChoice(localeKey, next);
-                }}
+                onChange={(event) => chooseLocale(event.target.value as Locale)}
               >
                 {locales.map(code => (
                   <option key={code} value={code} lang={code}>

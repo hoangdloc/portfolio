@@ -1,33 +1,30 @@
-# portfolio
+# Loc Hoang portfolio
 
-My personal portfolio website showcasing my skills, professional experience, and projects as a Software Engineer.
+A single-page portfolio for hiring teams. It presents Loc Hoang’s JavaScript engineering work through an overview, technical expertise, a feature delivery workflow, and professional experience by domain.
 
-## Getting Started
+## Local development
 
-Run the local development server.
+Install dependencies and start the development server.
 
 ```bash
+pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the local portfolio](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Interface and assets
 
-Onest and JetBrains Mono are self-hosted in `public/fonts/`. Geist provides fallback glyphs for Vietnamese.
+- The [homepage](app/page.tsx) contains the four sections and the language and appearance controls. The desktop navigation sits in the sticky header. On phones and portrait tablets it moves to a bottom bar.
+- [Global styles](app/globals.css) define the palette, typography, responsive layouts, and interaction states. See [DESIGN.md](DESIGN.md) for the design reference.
+- `public/art/` contains the two responsive versions of the glass-brace artwork. `public/assets/` contains the technology icons and motion modules. The stacked brand mark and interface icons are defined in [app/icons.tsx](app/icons.tsx).
+- `public/fonts/` contains Be Vietnam Pro for headings and text, JetBrains Mono for compact technical labels, and their licenses.
 
-## Translation copy
+## Content and preferences
 
-Edit English copy in `app/i18n/en.ts`. Add approved Vietnamese strings under the same keys in `app/i18n/vi.ts`. The language switch uses English for each missing key. The fallback notice disappears when the Vietnamese catalog is complete.
+Update [the English catalog](app/i18n/en.ts) and [the Vietnamese catalog](app/i18n/vi.ts) together, including metadata and 404 copy. The English catalog defines the translation keys. Use the [portfolio content guide](docs/portfolio-content.md) when updating professional claims.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The static HTML starts in English. Visitors can switch to Tiếng Việt and choose Dark, Light, or System appearance in the header. Both preferences are saved in browser storage. Dark is the default.
 
 ## Build and deploy
 
@@ -37,4 +34,4 @@ Build the static site.
 pnpm build
 ```
 
-Publish the generated `out/` directory on a static host. Next.js generates the HTML, CSS, and JavaScript during the build, so the host only needs to serve files. Nested routes use directory indexes such as `out/projects/index.html`.
+Publish `out/` on a static host. The export includes `index.html`, `404.html`, and the site assets. Configure the host to serve `404.html` for unknown URLs.

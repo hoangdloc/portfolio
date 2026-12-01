@@ -1,3 +1,7 @@
+# Archived homepage design plan
+
+This plan records the earlier glass-keycap design. See [DESIGN.md](../DESIGN.md) for the current interface.
+
 Software engineering portfolio for hiring teams. The primary action opens technical expertise.
 Green-black and bone, Onest and JetBrains Mono, product-stage hero. The muted mint links the glass keycaps to JavaScript tooling while keeping the original logo.
 Overview presents the engineer, a generated three-key JavaScript illustration and the five core technologies in one screen.

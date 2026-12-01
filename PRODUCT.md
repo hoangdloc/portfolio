@@ -12,15 +12,19 @@ Hiring teams evaluating the portfolio owner for software engineering opportuniti
 
 ## Product Purpose
 
-This personal portfolio presents the owner's software engineering skills, professional experience, and projects. It helps hiring teams understand what the owner has worked on and assess how that experience fits the role they are filling.
+This personal portfolio helps hiring teams assess Loc Hoang’s fit for software engineering roles by showing technical skills, how features are delivered, and individual contributions across web and mobile work.
 
 ## Evidence on Hand
 
-The [README](README.md) records the portfolio's purpose. The [portfolio content guide](docs/portfolio-content.md) contains CV-backed material for the website, including work history, skills, and project summaries. The home route is a placeholder.
+The homepage covers Overview, Expertise, Approach, and Experience. It leads with JavaScript engineering, connects four technical disciplines to their tools, follows a feature through delivery, and groups professional contributions into mobile logistics, web marketplaces, and internal business tools.
+
+The [portfolio content guide](docs/portfolio-content.md) contains CV-backed work history, skills, and project summaries. [DESIGN.md](DESIGN.md) describes the implemented interface.
 
 ## Capabilities and Constraints
 
 The portfolio uses Next.js static generation to keep hosting costs low. All pages are built ahead of deployment and served as static files without a Next.js runtime.
+
+Visitors can select English or Vietnamese and choose dark, light, or system appearance. The site remembers both preferences in the browser.
 
 Describe overall experience in rounded years. Keep exact dates and durations for individual employers, roles, and projects private across all public website output.
 
@@ -32,5 +36,5 @@ Describe overall experience in rounded years. Keep exact dates and durations for
 
 ## Open Decisions
 
-- Which projects and professional experience to feature and which supporting links can be shared publicly.
+- Which individual projects warrant dedicated coverage and which supporting links can be shared publicly.
 - Which contact method or next step to offer hiring teams.
