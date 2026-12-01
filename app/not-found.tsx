@@ -1,7 +1,7 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
 import { useEffect } from "react";
-import { Icon } from "../components/icons";
 import { translate } from "../i18n";
 import { useLocale } from "../i18n/locale-provider";
 
@@ -40,10 +40,11 @@ export default function NotFound() {
         <p className="mt-4 mb-[25px] max-w-[37ch] text-[clamp(16px,1.3vw,20px)] leading-[1.55] text-muted">
           {translate(locale, "error.description")}
         </p>
-        <a className="btn btn--primary primary-action phone:text-[13px]" href="/">
-          <span className="rotate-180">
-            <Icon name="arrow" />
-          </span>
+        <a
+          className="btn btn--primary primary-action phone:text-[13px]"
+          href="/"
+        >
+          <ArrowLeft aria-hidden="true" strokeWidth={1.65} />
           {translate(locale, "error.home")}
         </a>
       </section>

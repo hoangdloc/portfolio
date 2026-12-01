@@ -221,23 +221,6 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
 /* ---------------------------------------------------------------- numbers that tick once */
 [data-m-count] { font-variant-numeric: tabular-nums; }
 
-/* ---------------------------------------------------------------- loops inside a card's panel */
-/* a CSS loop the page writes inside [data-m-loop] runs one cycle in --m-cycle (2.5-4 s) and repeats
-   while on screen; motion.js pauses it off screen and restarts it on hover (motion.md) */
-[data-m-loop] { --m-still: 0.6; --m-safe: 48px; }
-/* the pause button (a 32px disc 12px in from the bottom-right corner) gets a clear band: content in
-   the flow ends --m-safe (48px) above the bottom edge, and a fading stage dissolves above that band,
-   never under the button. Size the panel so the loop's subject sits above the fade */
-[data-m-loop]:not(:has(> .stage)) { padding-bottom: var(--m-safe); }
-[data-m-loop] > .stage:is(.stage--fade-b, .stage--fade-br) { bottom: var(--m-safe); }
-/* on a phone (as ui.js does) and under reduced motion a loop holds its finished picture: the frame at
-   --m-still (0-1) of the cycle, set on the loop where the picture is complete */
-@media (max-width: 639px) {
-  [data-m-loop] * { animation-duration: var(--m-cycle) !important; animation-delay: calc(-1 * var(--m-still) * var(--m-cycle)) !important;
-                    animation-play-state: paused !important; }
-}
-[data-m-loop].is-m-off *, [data-m-loop].is-m-paused * { animation-play-state: paused !important; }
-
 /* ---------------------------------------------------------------- the hero's entrance */
 /* Once on load the hero enters (motion.js enter(), motion.md): the h1 line by line out of word masks,
    then its lead, each button and its facts 60ms apart, the picture settling; about 1.1 s.
@@ -300,6 +283,4 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
   /* a press still shows, as a deeper tone instead of a move */
   html:not([data-motion="off"]) .btn--primary:active { background: color-mix(in oklab, var(--color-accent) 74%, var(--color-page)); }
   html:not([data-motion="off"]) .btn--secondary:active { background: color-mix(in oklab, var(--color-page) 86%, var(--color-ink)); }
-  [data-m-loop] * { animation-duration: var(--m-cycle) !important; animation-iteration-count: infinite !important;
-                    animation-delay: calc(-1 * var(--m-still) * var(--m-cycle)) !important; animation-play-state: paused !important; }
 }

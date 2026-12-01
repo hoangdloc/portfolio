@@ -1,18 +1,53 @@
 "use client";
 
+import {
+  AppWindow,
+  ArrowRight,
+  ArrowUp,
+  ChevronDown,
+  Database,
+  Minus,
+  Plus,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
 import Image from "next/image";
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { Icon, Mark } from "../components/icons";
-import { hasTranslation, isComplete, type TranslationKey, translate } from "../i18n";
+import { BrandMark } from "../components/brand-mark";
+import {
+  hasTranslation,
+  isComplete,
+  type TranslationKey,
+  translate,
+} from "../i18n";
 import { useLocale } from "../i18n/locale-provider";
 
 const stack = ["javascript", "typescript", "react", "next", "node"] as const;
 const skills = [
-  { id: "web", tech: ["react", "next", "typescript", "query"] },
-  { id: "mobile", tech: ["native", "typescript", "redux", "jest"] },
-  { id: "data", tech: ["node", "nest", "rest", "postgres"] },
-  { id: "quality", tech: ["jest", "vitest", "playwright"] }
+  {
+    id: "web",
+    Icon: AppWindow,
+    tech: ["react", "next", "typescript", "query"],
+  },
+  {
+    id: "mobile",
+    Icon: Smartphone,
+    tech: ["native", "typescript", "redux", "jest"],
+  },
+  { id: "data", Icon: Database, tech: ["node", "nest", "rest", "postgres"] },
+  { id: "quality", Icon: ShieldCheck, tech: ["jest", "vitest", "playwright"] },
+] as const;
+
+const approach = [
+  { id: "plan", Icon: Database },
+  { id: "build", Icon: AppWindow },
+  { id: "check", Icon: ShieldCheck },
+] as const;
+const experience = [
+  { id: "logistics", Icon: Smartphone },
+  { id: "marketplace", Icon: AppWindow },
+  { id: "internal", Icon: Database },
 ] as const;
 
 export default function Home() {
@@ -63,14 +98,14 @@ export default function Home() {
                     href="#expertise"
                   >
                     {copy("hero.explore")}
-                    <Icon name="arrow" />
+                    <ArrowRight aria-hidden="true" strokeWidth={1.65} />
                   </a>
                   <a
                     className="secondary-action phone:glass-action phone:rounded-glass phone:text-[13px]"
                     href="#experience"
                   >
                     {copy("hero.experience")}
-                    <Icon name="down" />
+                    <ChevronDown aria-hidden="true" strokeWidth={1.65} />
                   </a>
                 </div>
               </div>
@@ -125,7 +160,7 @@ export default function Home() {
               <p className="section-copy">{copy("expertise.intro")}</p>
             </div>
             <div className="glass-panel rounded-glass px-[clamp(15px,2.4vw,34px)]">
-              {skills.map(({ id, tech }) => (
+              {skills.map(({ id, Icon, tech }) => (
                 <div
                   className="group border-t border-line first:border-t-0"
                   key={id}
@@ -140,12 +175,12 @@ export default function Home() {
                       onClick={() => setExpandedSkill(current => (current === id ? null : id))}
                     >
                       <span className="glass-icon shrink-0">
-                        <Icon name={id} />
+                        <Icon aria-hidden="true" strokeWidth={1.65} />
                       </span>
                       {copy(`expertise.${id}.title`)}
                       <span className="ml-auto text-muted ui-transition group-hover:text-accent [&>svg]:size-[18px] group-data-[open=true]:[&>svg:first-child]:hidden group-data-[open=false]:[&>svg:last-child]:hidden">
-                        <Icon name="plus" />
-                        <Icon name="minus" />
+                        <Plus aria-hidden="true" strokeWidth={1.65} />
+                        <Minus aria-hidden="true" strokeWidth={1.65} />
                       </span>
                     </button>
                   </h3>
@@ -184,43 +219,50 @@ export default function Home() {
               <p className="section-copy">{copy("approach.intro")}</p>
             </div>
             <ol className="glass-panel grid grid-cols-3 rounded-glass p-[clamp(20px,3vw,44px)] phone:grid-cols-1 phone:px-[18px] phone:py-0">
-              {(["plan", "build", "check"] as const).map((step, index) => (
+              {approach.map(({ id, Icon }) => (
                 <li
-                  key={step}
+                  key={id}
                   className="border-l border-line px-[8%] first:border-l-0 first:pl-0 phone:grid phone:grid-cols-[auto_1fr] narrow-phone:grid-cols-[40px_minmax(0,1fr)] phone:gap-3.5 phone:border-l-0 phone:px-0 phone:py-[22px] phone:not-first:border-t"
                 >
                   <span className="glass-icon">
-                    <Icon name={index === 0 ? "data" : index === 1 ? "web" : "quality"} />
+                    <Icon aria-hidden="true" strokeWidth={1.65} />
                   </span>
                   <div>
                     <h3 className="mt-[26px] mb-3.5 text-card font-medium phone:mt-[5px] phone:mb-2.5">
-                      {copy(`approach.${step}.title`)}
+                      {copy(`approach.${id}.title`)}
                     </h3>
-                    <p className="leading-[1.65] text-muted">{copy(`approach.${step}.body`)}</p>
+                    <p className="leading-[1.65] text-muted">
+                      {copy(`approach.${id}.body`)}
+                    </p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
         </section>
-        <section className="section-glow bg-page" id="experience" data-moment="letters-assemble">
+        <section
+          className="section-glow bg-page"
+          id="experience"
+          data-moment="letters-assemble"
+        >
           <div className="page-wrap section-layout">
             <div className="section-intro">
-              <h2 className="mo-la__type section-heading" aria-label={t("experience.heading")}>
+              <h2
+                className="mo-la__type section-heading"
+                aria-label={t("experience.heading")}
+              >
                 {copy("experience.heading")}
               </h2>
               <p className="section-copy">{copy("experience.intro")}</p>
             </div>
             <div className="grid grid-cols-3 gap-[18px] phone:grid-cols-1">
-              {(["logistics", "marketplace", "internal"] as const).map(id => (
+              {experience.map(({ id, Icon }) => (
                 <article
                   key={id}
                   className="glass-panel rounded-glass-card p-[clamp(18px,2.2vw,32px)] phone:p-[22px]"
                 >
                   <span className="glass-icon">
-                    <Icon
-                      name={id === "logistics" ? "mobile" : id === "marketplace" ? "web" : "data"}
-                    />
+                    <Icon aria-hidden="true" strokeWidth={1.65} />
                   </span>
                   <h3 className="mt-[25px] mb-4 text-card font-medium phone:mt-4 phone:mb-0">
                     {copy(`experience.${id}.title`)}
@@ -232,9 +274,12 @@ export default function Home() {
               ))}
             </div>
             <div>
-              <a className="btn btn--primary primary-action phone:text-[13px]" href="#expertise">
+              <a
+                className="btn btn--primary primary-action phone:text-[13px]"
+                href="#expertise"
+              >
                 {copy("hero.explore")}
-                <Icon name="arrow" />
+                <ArrowRight aria-hidden="true" strokeWidth={1.65} />
               </a>
             </div>
           </div>
@@ -242,13 +287,16 @@ export default function Home() {
       </main>
       <footer>
         <div className="page-wrap flex items-center justify-between py-6 phone:py-[18px]">
-          <a href="#overview" className="group site-brand focus-visible:focus-ring">
-            <Mark />
+          <a
+            href="#overview"
+            className="group site-brand focus-visible:focus-ring"
+          >
+            <BrandMark />
             {t("profile.name")}
           </a>
           <a href="#overview" className="secondary-action phone:text-[13px]">
             {copy("nav.top")}
-            <Icon name="up" />
+            <ArrowUp aria-hidden="true" strokeWidth={1.65} />
           </a>
         </div>
       </footer>

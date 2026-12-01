@@ -148,7 +148,6 @@
   --m-image-out: 400ms;
   --m-ease: var(--ease-ui);
   --m-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --m-cycle: 3.2s;
   --m-lift: -2px;
 
   /* Warm glass used by the 404 illustration. */

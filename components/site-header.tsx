@@ -1,17 +1,18 @@
 "use client";
 
+import { AppWindow, BriefcaseBusiness, House, Route } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { hasTranslation, translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
-import { Icon, Mark } from "@/components/icons";
+import { BrandMark } from "./brand-mark";
 import { PreferencesGroup } from "./preferences-group";
 
 const sections = [
-  { id: "overview", icon: "home" },
-  { id: "expertise", icon: "web" },
-  { id: "approach", icon: "steps" },
-  { id: "experience", icon: "case" }
+  { id: "overview", Icon: House },
+  { id: "expertise", Icon: AppWindow },
+  { id: "approach", Icon: Route },
+  { id: "experience", Icon: BriefcaseBusiness },
 ] as const;
 
 export function SiteHeader() {
@@ -53,12 +54,18 @@ export function SiteHeader() {
         {translate(locale, "nav.skip")}
       </a>
       <div className="page-wrap grid h-full grid-cols-[1fr_auto_1fr] items-center gap-x-6 dock:grid-cols-[1fr_auto] max-[360px]:gap-x-2">
-        <a className="group site-brand focus-visible:focus-ring" href="/#overview">
-          <Mark />
+        <a
+          className="group site-brand focus-visible:focus-ring"
+          href="/#overview"
+        >
+          <BrandMark />
           {translate(locale, "profile.name")}
         </a>
-        <nav className="site-navigation" aria-label={translate(locale, "nav.label")}>
-          {sections.map(({ id, icon }) => {
+        <nav
+          className="site-navigation"
+          aria-label={translate(locale, "nav.label")}
+        >
+          {sections.map(({ id, Icon }) => {
             const key = `nav.${id}` as const;
             const label = translate(locale, key);
             return (
@@ -68,8 +75,11 @@ export function SiteHeader() {
                 href={`/#${id}`}
                 aria-current={active === id ? "location" : undefined}
               >
-                <Icon name={icon} />
-                <span key={label} lang={hasTranslation(locale, key) ? locale : "en"}>
+                <Icon aria-hidden="true" strokeWidth={1.65} />
+                <span
+                  key={label}
+                  lang={hasTranslation(locale, key) ? locale : "en"}
+                >
                   {label}
                 </span>
               </a>

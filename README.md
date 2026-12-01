@@ -17,7 +17,7 @@ Open [the local portfolio](http://localhost:3000).
 
 - The [homepage](app/page.tsx) contains the four sections and the language and appearance controls. The desktop navigation sits in the sticky header. On phones and portrait tablets it moves to a bottom bar.
 - [Global styles](app/globals.css) define the palette, typography, responsive layouts, and interaction states. See [DESIGN.md](DESIGN.md) for the design reference.
-- `public/art/` contains the two responsive versions of the glass-brace artwork. `public/assets/` contains the technology icons and motion modules. The stacked brand mark and interface icons are defined in [app/icons.tsx](app/icons.tsx).
+- `public/art/` contains the two responsive versions of the glass-brace artwork. `public/assets/` contains the motion modules and the five core technology logos. Interface icons use `lucide-react`. The stacked brand mark is defined in [components/brand-mark.tsx](components/brand-mark.tsx).
 - `public/fonts/` contains Be Vietnam Pro for headings and text, JetBrains Mono for compact technical labels, and their licenses.
 
 ## Content and preferences

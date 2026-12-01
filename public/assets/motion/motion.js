@@ -19,12 +19,9 @@
     in a hidden tab), so nothing beside it moves; a stat the observer never reports shows its own
     text after 6 s on screen. A headless screenshot (HeadlessChrome) sees the final number unless
     <html data-motion="live">.
-  - loops: [data-m-loop] marks a panel (or any box) whose CSS keyframe loops the page wrote itself;
-    they pause off screen, restart when the pointer enters the card around them, and get the
-    system's pause button (one per panel, shared with ui.js). ui.js restarts its own fragments.
   - switches: a click on .m-switch flips aria-checked unless a handler before it called
     preventDefault().
-  Under prefers-reduced-motion: no entrance, no indicator travel, no tick, no loops, no restart.
+  Under prefers-reduced-motion: no entrance, no indicator travel, no tick.
 */
 const html = document.documentElement;
 const reducedQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -195,71 +192,6 @@ function counts() {
   addEventListener('beforeprint', () => items.forEach(el => el.__mCount.show()));
 }
 
-/* ---------------------------------------------------------------- loops inside cards */
-const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>';
-const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>';
-const boxOf = el => el.closest('[data-ui-pause-host], .panel__screen, .panel, .frame') || el;
-const hostOf = el => el.closest('.card, .tile, .menu-card, a') || boxOf(el);
-
-function restart(loop) {
-  if (reduced() || loop.classList.contains('is-m-paused')) return;
-  // the page's keyframe loops only: a hover transition in the panel (the pause button's) is no cycle.
-  // ui.js fragments in the card restart by themselves
-  const anims = loop.getAnimations({ subtree: true }).filter(a => typeof CSSAnimation === 'function' && a instanceof CSSAnimation);
-  if (!anims.length) return;
-  const dur = a => Number(a.effect?.getComputedTiming().duration) || 0;
-  const main = anims.reduce((m, a) => (dur(a) > dur(m) ? a : m));
-  const d = dur(main), t = Number(main.currentTime) || 0;
-  // restart only when the cycle is past its first quarter, so a quick in-and-out never stutters
-  if (!d || (t % d) / d > 0.25) anims.forEach(a => { a.currentTime = 0; });
-}
-function setPaused(box, paused) {
-  box.querySelectorAll('[data-m-loop]').forEach(l => l.classList.toggle('is-m-paused', paused));
-  if (box.matches('[data-m-loop]')) box.classList.toggle('is-m-paused', paused);
-}
-function pauseButton(loop) {
-  const box = boxOf(loop);
-  if (box.querySelector(':scope > .loop-pause')) return;   // ui.js or the page put one there: it is shared
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'loop-pause m-own';
-  const show = paused => {
-    btn.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
-    btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} animation`);
-    btn.title = btn.getAttribute('aria-label');
-    btn.classList.toggle('is-paused', paused);
-  };
-  show(false);
-  if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-  box.append(btn);
-  btn.__show = show;
-}
-function loops() {
-  const els = [...document.querySelectorAll('[data-m-loop]')].filter(el => !el.__mLoop);
-  if (!els.length) return;
-  if (reduced() || matchMedia('(max-width: 639px)').matches) return;   // motion.css holds them on their finished picture
-  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-m-off', !e.isIntersecting)), { rootMargin: '48px' });
-  els.forEach(el => {
-    el.__mLoop = true;
-    io.observe(el);
-    pauseButton(el);
-    hostOf(el).addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') restart(el); });   // a mouse or pen, never a tap
-    hostOf(el).addEventListener('focusin', e => { if (!e.target.closest('.loop-pause')) restart(el); });
-  });
-}
-// one listener for every pause button: its own (m-own) toggles; a ui.js one is mirrored after ui.js ran
-document.addEventListener('click', e => {
-  const btn = e.target.closest('.loop-pause');
-  if (!btn) return;
-  const box = btn.parentElement;
-  if (btn.classList.contains('m-own')) {
-    const paused = !btn.classList.contains('is-paused');
-    btn.__show(paused);
-    setPaused(box, paused);
-    box.querySelectorAll('[data-ui]').forEach(r => { try { paused ? r.__ui?.pause() : r.__ui?.resume(); } catch { /* none */ } });
-  } else setPaused(box, btn.classList.contains('is-paused'));
-});
-
 /* ---------------------------------------------------------------- switches */
 document.addEventListener('click', e => {
   const sw = e.target.closest('.m-switch');
@@ -417,9 +349,8 @@ export function init() {
   try { nav(); } catch (e) { console.warn('motion.js: nav', e); }
   try { tabs(); } catch (e) { console.warn('motion.js: tabs', e); }
   try { counts(); } catch (e) { console.warn('motion.js: counts', e); }
-  try { loops(); } catch (e) { console.warn('motion.js: loops', e); }
 }
-/** call again after the page adds markup (a tab list, a stat, a loop) */
+/** call again after the page adds markup (a tab list or a stat) */
 export const refresh = init;
 export default { init, refresh };
 
