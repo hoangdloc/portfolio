@@ -1,0 +1,11 @@
+{
+ "page": "out/index.html",
+ "url": null,
+ "root": "out",
+ "kind": "software",
+ "category": "JavaScript engineer",
+ "primary": "Explore my skills",
+ "rounds": 3,
+ "start": "2026-11-30T16:24:36.486Z",
+ "by": "gate.mjs --start"
+}

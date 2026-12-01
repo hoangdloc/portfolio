@@ -1,0 +1,54 @@
+
+perf out/index.html @ 1440px
+  PASS  host CPU load (before/after)               0/0 %          
+  PASS  total transfer                             377 KiB        html 4.6K  css 11.2K  js 174.6K  font 54K  img 127.9K  other 4.6K
+  PASS  requests                                   25             24 by load
+  PASS  images bytes                               127.9 KiB      6 files
+  PASS  largest image                              119.7 KiB      art/keyboard.webp
+  WARN  JS parsed                                  555.5 KiB      12 files, 174.6K gz
+  PASS  CSS                                        11.2 KiB       3 files
+  PASS  font families                              2              Onest, JetBrains Mono
+  PASS  font files                                 2              54K
+  PASS  font bytes                                 54 KiB         
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        52 ms          runs 3, 40..56
+  PASS  LCP (CPU, relative)                        116 ms         runs 3, 88..120, img
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                3.1 screens    DOM 319 nodes
+
+perf out/index.html @ 390px
+  PASS  host CPU load (before/after)               0/0 %          
+  PASS  total transfer                             286.2 KiB      html 4.6K  css 11.2K  js 174.6K  font 54K  img 37K  other 4.6K
+  PASS  requests                                   25             24 by load
+  PASS  images bytes                               37 KiB         6 files
+  PASS  largest image                              28.9 KiB       art/keyboard-mobile.webp
+  WARN  JS parsed                                  555.5 KiB      12 files, 174.6K gz
+  PASS  CSS                                        11.2 KiB       3 files
+  PASS  font families                              2              Onest, JetBrains Mono
+  PASS  font files                                 2              54K
+  PASS  font bytes                                 54 KiB         
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        28 ms          runs 3, 24..44
+  PASS  LCP (CPU, relative)                        80 ms          runs 3, 80..88, img
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                3.2 screens    DOM 273 nodes
+
+SUMMARY out/index.html: 0 FAIL, 2 WARN  -> WARN

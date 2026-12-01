@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T16:13:15.086751+00:00",
+  "title": "Loc Hoang Portfolio",
+  "extensions": {
+    "breakpoints": {
+      "tablet": "1023px",
+      "mobile": "680px",
+      "small": "350px"
+    }
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "Smoked glass and mint",
+    "overview": "A keyboard illustration introduces JavaScript engineering. Native disclosures connect capabilities to tools. Anonymous work examples follow.",
+    "keyCharacteristics": [
+      "Onest display and reading type",
+      "Mint on green-black in dark appearance",
+      "Shared section edges and 44px header controls"
+    ],
+    "rules": [],
+    "dos": [
+      "Preserve reduced-motion support and visible keyboard focus."
+    ],
+    "donts": [
+      "Keep client identities and exact work timelines private."
+    ]
+  }
+}

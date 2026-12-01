@@ -14,7 +14,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Onest and JetBrains Mono are self-hosted in `public/fonts/`. Geist provides fallback glyphs for Vietnamese.
+
+## Translation copy
+
+Edit English copy in `app/i18n/en.ts`. Add approved Vietnamese strings under the same keys in `app/i18n/vi.ts`. The language switch uses English for each missing key. The fallback notice disappears when the Vietnamese catalog is complete.
 
 ## Learn More
 

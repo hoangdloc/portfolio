@@ -1,0 +1,54 @@
+
+perf out/index.html @ 1440px
+  PASS  host CPU load (before/after)               0/0 %          
+  PASS  total transfer                             387.4 KiB      html 4.5K  css 3.4K  js 145.3K  font 28.8K  img 200.9K  other 4.5K
+  PASS  requests                                   11             10 by load
+  PASS  images bytes                               200.9 KiB      1 files
+  PASS  largest image                              200.9 KiB      art/glass-stack.webp
+  WARN  JS parsed                                  480 KiB        6 files, 145.3K gz
+  PASS  CSS                                        3.4 KiB        1 files
+  PASS  font families                              1              Geist
+  PASS  font files                                 1              28.8K
+  PASS  font bytes                                 28.8 KiB       
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        60 ms          runs 3, 52..80
+  PASS  LCP (CPU, relative)                        60 ms          runs 3, 52..80, img.glass-stack
+  PASS  layout shift                               0.000          runs 3, 0.000..0.001; at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                2.3 screens    DOM 257 nodes
+
+perf out/index.html @ 390px
+  PASS  host CPU load (before/after)               0/0 %          
+  PASS  total transfer                             387.4 KiB      html 4.5K  css 3.4K  js 145.3K  font 28.8K  img 200.9K  other 4.5K
+  PASS  requests                                   11             10 by load
+  PASS  images bytes                               200.9 KiB      1 files
+  PASS  largest image                              200.9 KiB      art/glass-stack.webp
+  WARN  JS parsed                                  480 KiB        6 files, 145.3K gz
+  PASS  CSS                                        3.4 KiB        1 files
+  PASS  font families                              1              Geist
+  PASS  font files                                 1              28.8K
+  PASS  font bytes                                 28.8 KiB       
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              
+  WARN  oversized images (natural > 2.2x shown)    1              glass-stack.webp 1000px for 260
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        40 ms          runs 3, 36..48
+  PASS  LCP (CPU, relative)                        40 ms          runs 3, 36..48, img.glass-stack
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                2.8 screens    DOM 257 nodes
+
+SUMMARY out/index.html: 0 FAIL, 3 WARN  -> WARN

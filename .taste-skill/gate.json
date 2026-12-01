@@ -1,0 +1,1201 @@
+{
+ "start": "2026-11-30T16:24:36.486Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-30T16:35:34.726Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 36,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-01T16:03:22.786Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 30,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-01T16:10:10.984Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 32,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "out/index.html",
+  "url": null,
+  "root": "out",
+  "kind": "software",
+  "category": "JavaScript engineer",
+  "primary": "Explore my skills",
+  "rounds": 3,
+  "start": "2026-11-30T16:24:36.486Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "81f28a7af549af54:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "81f28a7af549af54",
+ "page": "out/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "cta",
+    "where": "section#experience \"Professional experience\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "section#experience \"Professional experience\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "section#expertise > div.container.wrap > div.section-intro > h2 \"Technical expertise\"",
+    "msg": "\"Technical expertise\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Web development\", \"Backend & data\", \"Professional experience\", \"Mobile logistics\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "section#expertise > div.container.wrap > div.section-intro > h2 \"Technical expertise\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.container.wrap > div.preferences > label.choice.language:nth-of-type(1) > select \"Language\"",
+    "msg": "Tab stop 6, select \"Language\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.container.wrap > div.preferences > label.choice.language:nth-of-type(1) > select \"Language\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.container.wrap > div.preferences > label.choice.theme:nth-of-type(2) > select \"Appearance\"",
+    "msg": "Tab stop 7, select \"Appearance\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.container.wrap > div.preferences > label.choice.theme:nth-of-type(2) > select \"Appearance\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.primary.btn:nth-of-type(1) \"Explore my skills\"",
+    "msg": "Tab stop 8, a \"Explore my skills\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.primary.btn:nth-of-type(1) \"Explore my skills\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.secondary.link:nth-of-type(2) \"View experience\"",
+    "msg": "Tab stop 9, a \"View experience\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.secondary.link:nth-of-type(2) \"View experience\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer.closing \"Loc HoangBack to top\"",
+    "msg": "the section is 92px tall (0.1 screens), 808px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer.closing \"Loc HoangBack to top\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#overview \"JavaScript engineer.I’m Loc Hoang. I bui\"",
+    "msg": "the section starts at 76px, 76px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#overview \"JavaScript engineer.I’m Loc Hoang. I bui\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "footer.closing \"Loc HoangBack to top\"",
+    "msg": "the screen at scroll 1892px (the top of section 4) shows 92px of section 4 and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "footer.closing \"Loc HoangBack to top\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#expertise \"Technical expertiseFrom the first compon\"",
+    "msg": "the screen at scroll 76px (the top of section 1) shows 76px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#expertise \"Technical expertiseFrom the first compon\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.header.nav \"Skip to contentLoc HoangOverviewExpertis\"",
+    "msg": "the nav's first box starts at 16px and its last ends at 1277px, not on its .wrap at 80-1360px (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.header.nav \"Skip to contentLoc HoangOverviewExpertis\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#overview > div.container.wrap \"JavaScript engineer.I’m Loc Hoang. I bui\"",
+    "msg": "the hero's .wrap holds 3 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#overview > div.container.wrap \"JavaScript engineer.I’m Loc Hoang. I bui\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.header.nav > a.skip.skip-link \"Skip to content\"",
+    "msg": "a box runs 16-166px, outside the container lines of the nav at 80-1360px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.header.nav > a.skip.skip-link \"Skip to content\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.container.wrap > div.hero-head > div.hero-copy > p \"I’m Loc Hoang. I build React interfaces \"",
+    "msg": "1 text block starts on a left line at x 939, 859px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.container.wrap > div.hero-head > div.hero-copy > p \"I’m Loc Hoang. I build React interfaces \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.skill-list > details.skill:nth-of-type(1) > summary > h3 \"Web development\"",
+    "msg": "5 text blocks start on a left line at x 144, 64px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"I build reusable React component\", \"Mobile engineering\", \"Backend & data\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.skill-list > details.skill:nth-of-type(1) > summary > h3 \"Web development\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.container.wrap > div.artwork > picture.keyboard > img",
+    "msg": "a <img> over half the container wide runs 182-1258px, not on the container's lines at 80-1360px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.container.wrap > div.artwork > picture.keyboard > img"
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#overview > div.container.wrap > div.hero-head \"JavaScript engineer.I’m Loc Hoang. I bui\"",
+    "msg": "the two columns of the split start 47px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#overview > div.container.wrap > div.hero-head \"JavaScript engineer.I’m Loc Hoang. I bui\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.core-stack > ul > li.tech-javascript > span \"JavaScript\"",
+    "msg": "left edge at 44px, 24px off the page margin at 20px (14 elements, like img); 1 more in this section off the grid too (span at 44px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.core-stack > ul > li.tech-javascript > span \"JavaScript\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "details.skill:nth-of-type(1) > div.skill-body > ul.tags > li:nth-of-type(2) \"Next.js\"",
+    "msg": "left edge at 84px, 16px off a common edge of its section at 68px (4 elements, like h3)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "details.skill:nth-of-type(1) > div.skill-body > ul.tags > li:nth-of-type(2) \"Next.js\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#overview p \"I’m Loc Hoang. I build React int\"",
+    "msg": "starts at x 938.9; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#overview p \"I’m Loc Hoang. I build React int\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#overview ul \"JavaScriptTypeScriptReactNext.js\"",
+    "msg": "starts at x 250.8; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#overview ul \"JavaScriptTypeScriptReactNext.js\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#expertise p \"From the first component to the \"",
+    "msg": "starts at x 938.9; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#expertise p \"From the first component to the \""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#experience p \"About five years building softwa\"",
+    "msg": "starts at x 938.9; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#experience p \"About five years building softwa\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#experience p \"Delivered Next.js features acros\"",
+    "msg": "starts at x 523.7; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#experience p \"Delivered Next.js features acros\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#experience h3 \"Internal business tools\"",
+    "msg": "starts at x 967.5; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#experience h3 \"Internal business tools\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#experience p \"Built shared React components fo\"",
+    "msg": "starts at x 967.5; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#experience p \"Built shared React components fo\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "footer.closing a.secondary \"Back to top\"",
+    "msg": "starts at x 1252; the lines are 80 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.closing a.secondary \"Back to top\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#expertise section.expertise.section \"Technical expertiseFrom the firs\"",
+    "msg": "900px, 1.09 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#expertise section.expertise.section \"Technical expertiseFrom the firs\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#experience section.experience.section \"Professional experienceAbout fiv\"",
+    "msg": "900px, 1.09 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#experience section.experience.section \"Professional experienceAbout fiv\""
+    ]
+   },
+   {
+    "check": "hero-maxchars",
+    "where": "#overview section.overview.hero \"JavaScript engineer. what the co\"",
+    "msg": "with a 40-character h1 (heroes.json maxChars): ends at y 924, past the fold (900): 1.03 screens tall",
+    "fix": "shorten the h1 or give the hero room for the longest headline",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-maxchars"
+    ],
+    "wheres": [
+     "#overview section.overview.hero \"JavaScript engineer. what the co\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 40 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 1440, 2 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#experience section.experience.section \"Professional experienceAbout fiv\"",
+    "msg": "framed, 12px of #expertise section.expertise.section \"Technical expertiseFrom the firs\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#experience section.experience.section \"Professional experienceAbout fiv\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "text-only",
+    "where": "section#expertise \"Technical expertise\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Explore my skills\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.header.nav > div.container.wrap > nav > a:nth-of-type(1) \"Overview\"",
+    "msg": "\"Overview\" opens a section headed \"JavaScript engineer.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.container.wrap > div.hero-head > div.hero-copy > p \"I’m Loc Hoang. I build React interfaces \"",
+    "msg": "its last line holds only \"iOS.\"",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#expertise \"Technical expertise\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Technical expertise\" 116); 73 words a screen across the page (219 words in 3 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image, theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#overview \"JavaScript engineer.\"",
+    "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "div.core-stack > ul > li.tech-javascript > span \"JavaScript\"",
+    "msg": "a line of the hero text is sliced by the bottom of the first screen",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "div.core-stack > ul > li.tech-typescript > span \"TypeScript\"",
+    "msg": "a line of the hero text is sliced by the bottom of the first screen",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "div.core-stack > ul > li.tech-react > span \"React\"",
+    "msg": "a line of the hero text is sliced by the bottom of the first screen",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 66,
+   "layout": 13
+  }
+ },
+ "open": [
+  {
+   "check": "cta",
+   "where": "section#experience \"Professional experience\"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "section#experience \"Professional experience\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "section#expertise > div.container.wrap > div.section-intro > h2 \"Technical expertise\"",
+   "msg": "\"Technical expertise\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Web development\", \"Backend & data\", \"Professional experience\", \"Mobile logistics\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "section#expertise > div.container.wrap > div.section-intro > h2 \"Technical expertise\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.container.wrap > div.preferences > label.choice.language:nth-of-type(1) > select \"Language\"",
+   "msg": "Tab stop 6, select \"Language\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.container.wrap > div.preferences > label.choice.language:nth-of-type(1) > select \"Language\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.container.wrap > div.preferences > label.choice.theme:nth-of-type(2) > select \"Appearance\"",
+   "msg": "Tab stop 7, select \"Appearance\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.container.wrap > div.preferences > label.choice.theme:nth-of-type(2) > select \"Appearance\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.primary.btn:nth-of-type(1) \"Explore my skills\"",
+   "msg": "Tab stop 8, a \"Explore my skills\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.primary.btn:nth-of-type(1) \"Explore my skills\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.secondary.link:nth-of-type(2) \"View experience\"",
+   "msg": "Tab stop 9, a \"View experience\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.hero-head:nth-of-type(1) > div.hero-copy > div.actions > a.secondary.link:nth-of-type(2) \"View experience\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer.closing \"Loc HoangBack to top\"",
+   "msg": "the section is 92px tall (0.1 screens), 808px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer.closing \"Loc HoangBack to top\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#overview \"JavaScript engineer.I’m Loc Hoang. I bui\"",
+   "msg": "the section starts at 76px, 76px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#overview \"JavaScript engineer.I’m Loc Hoang. I bui\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "footer.closing \"Loc HoangBack to top\"",
+   "msg": "the screen at scroll 1892px (the top of section 4) shows 92px of section 4 and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "footer.closing \"Loc HoangBack to top\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#expertise \"Technical expertiseFrom the first compon\"",
+   "msg": "the screen at scroll 76px (the top of section 1) shows 76px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#expertise \"Technical expertiseFrom the first compon\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.header.nav \"Skip to contentLoc HoangOverviewExpertis\"",
+   "msg": "the nav's first box starts at 16px and its last ends at 1277px, not on its .wrap at 80-1360px (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.header.nav \"Skip to contentLoc HoangOverviewExpertis\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#overview > div.container.wrap \"JavaScript engineer.I’m Loc Hoang. I bui\"",
+   "msg": "the hero's .wrap holds 3 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#overview > div.container.wrap \"JavaScript engineer.I’m Loc Hoang. I bui\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.header.nav > a.skip.skip-link \"Skip to content\"",
+   "msg": "a box runs 16-166px, outside the container lines of the nav at 80-1360px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.header.nav > a.skip.skip-link \"Skip to content\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.container.wrap > div.hero-head > div.hero-copy > p \"I’m Loc Hoang. I build React interfaces \"",
+   "msg": "1 text block starts on a left line at x 939, 859px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.container.wrap > div.hero-head > div.hero-copy > p \"I’m Loc Hoang. I build React interfaces \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.skill-list > details.skill:nth-of-type(1) > summary > h3 \"Web development\"",
+   "msg": "5 text blocks start on a left line at x 144, 64px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"I build reusable React component\", \"Mobile engineering\", \"Backend & data\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.skill-list > details.skill:nth-of-type(1) > summary > h3 \"Web development\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.container.wrap > div.artwork > picture.keyboard > img",
+   "msg": "a <img> over half the container wide runs 182-1258px, not on the container's lines at 80-1360px (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.container.wrap > div.artwork > picture.keyboard > img"
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#overview > div.container.wrap > div.hero-head \"JavaScript engineer.I’m Loc Hoang. I bui\"",
+   "msg": "the two columns of the split start 47px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#overview > div.container.wrap > div.hero-head \"JavaScript engineer.I’m Loc Hoang. I bui\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.core-stack > ul > li.tech-javascript > span \"JavaScript\"",
+   "msg": "left edge at 44px, 24px off the page margin at 20px (14 elements, like img); 1 more in this section off the grid too (span at 44px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.core-stack > ul > li.tech-javascript > span \"JavaScript\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "details.skill:nth-of-type(1) > div.skill-body > ul.tags > li:nth-of-type(2) \"Next.js\"",
+   "msg": "left edge at 84px, 16px off a common edge of its section at 68px (4 elements, like h3)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "details.skill:nth-of-type(1) > div.skill-body > ul.tags > li:nth-of-type(2) \"Next.js\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#overview p \"I’m Loc Hoang. I build React int\"",
+   "msg": "starts at x 938.9; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#overview p \"I’m Loc Hoang. I build React int\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#overview ul \"JavaScriptTypeScriptReactNext.js\"",
+   "msg": "starts at x 250.8; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#overview ul \"JavaScriptTypeScriptReactNext.js\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#expertise p \"From the first component to the \"",
+   "msg": "starts at x 938.9; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#expertise p \"From the first component to the \""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#experience p \"About five years building softwa\"",
+   "msg": "starts at x 938.9; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#experience p \"About five years building softwa\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#experience p \"Delivered Next.js features acros\"",
+   "msg": "starts at x 523.7; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#experience p \"Delivered Next.js features acros\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#experience h3 \"Internal business tools\"",
+   "msg": "starts at x 967.5; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#experience h3 \"Internal business tools\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#experience p \"Built shared React components fo\"",
+   "msg": "starts at x 967.5; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#experience p \"Built shared React components fo\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "footer.closing a.secondary \"Back to top\"",
+   "msg": "starts at x 1252; the lines are 80 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.closing a.secondary \"Back to top\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#expertise section.expertise.section \"Technical expertiseFrom the firs\"",
+   "msg": "900px, 1.09 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#expertise section.expertise.section \"Technical expertiseFrom the firs\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#experience section.experience.section \"Professional experienceAbout fiv\"",
+   "msg": "900px, 1.09 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#experience section.experience.section \"Professional experienceAbout fiv\""
+   ]
+  },
+  {
+   "check": "hero-maxchars",
+   "where": "#overview section.overview.hero \"JavaScript engineer. what the co\"",
+   "msg": "with a 40-character h1 (heroes.json maxChars): ends at y 924, past the fold (900): 1.03 screens tall",
+   "fix": "shorten the h1 or give the hero room for the longest headline",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-maxchars"
+   ],
+   "wheres": [
+    "#overview section.overview.hero \"JavaScript engineer. what the co\""
+   ]
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 40 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 1440, 2 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#experience section.experience.section \"Professional experienceAbout fiv\"",
+   "msg": "framed, 12px of #expertise section.expertise.section \"Technical expertiseFrom the firs\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#experience section.experience.section \"Professional experienceAbout fiv\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 10,
+ "at": "2026-12-01T16:10:10.984Z",
+ "openTold": true
+}
