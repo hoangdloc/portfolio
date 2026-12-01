@@ -25,4 +25,4 @@ export function saveChoice(key: string, value: string) {
 }
 
 // Apply a saved theme before first paint. CSS resolves system mode live.
-export const themeBootstrap = `document.documentElement.classList.add("m-enter");setTimeout(()=>document.documentElement.classList.add("m-enter-done"),700);try{var t=localStorage.getItem(${JSON.stringify(themeKey)});if(${JSON.stringify(themes)}.includes(t))document.documentElement.dataset.theme=t}catch{}`;
+export const themeBootstrap = `var root=document.documentElement;root.classList.add("m-enter");var hold=getComputedStyle(root).getPropertyValue("--motion-hero-hold").trim();var delay=parseFloat(hold)*(hold.endsWith("ms")?1:1000);setTimeout(()=>root.classList.add("m-enter-done"),Number.isFinite(delay)?delay:700);try{var t=localStorage.getItem(${JSON.stringify(themeKey)});if(${JSON.stringify(themes)}.includes(t))document.documentElement.dataset.theme=t}catch{}`;

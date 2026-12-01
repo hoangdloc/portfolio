@@ -333,7 +333,13 @@ function enter() {
   if (!hero || hero.classList.contains('is-entered') || hero.classList.contains('is-entering')) return;
   // still: the picture takes its place at once (no settle); otherwise the CSS settle and fade run out first
   const done = (still = false) => { if (still) hero.classList.add('is-still'); hero.classList.add('is-entered'); };
-  const late = () => setTimeout(done, 1150);
+  const style = getComputedStyle(html);
+  const time = name => {
+    const value = style.getPropertyValue(`--motion-hero-${name}`).trim();
+    return (Number.parseFloat(value) || 0) * (value.endsWith('ms') ? 1 : 1000);
+  };
+  const mediaSettle = Math.max(time('media'), time('media-shell'), time('fade')) + 50;
+  const late = () => setTimeout(done, mediaSettle);
   // the head line did not run, reduced motion, a headless shot (it sees the hero at rest, as it sees the
   // final number, unless data-motion="live") or the visitor is already below the hero (a reload half way
   // down): the hero stands as written. The safety mark has passed: motion.css is fading the words in and
@@ -344,12 +350,13 @@ function enter() {
   if (!h1) return done(true);
   const media = [...hero.querySelectorAll(ENTER_MEDIA)].filter((m, i, all) => !all.some(o => o !== m && o.contains(m)));
   const steps = enterSteps(hero, h1, media);
-  const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  const easing = style.getPropertyValue('--ease-hero-enter').trim();
   const anims = [];
-  let masks = null, over = false;
+  let masks = null, over = false, safetyTimer;
   const finish = () => {
     if (over) return;
     over = true;
+    clearTimeout(safetyTimer);
     anims.forEach(a => { try { a.cancel(); } catch { /* gone */ } });
     masks?.restore();
     hero.classList.remove('is-entering');
@@ -357,35 +364,49 @@ function enter() {
   };
   // the fonts first (a line set in the fallback face breaks elsewhere), 250ms at most: the words are
   // hidden meanwhile, so nothing is seen twice
-  Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise(r => setTimeout(r, 250))]).then(() => {
-    if (html.classList.contains('m-enter-done') && !hero.classList.contains('is-entering')) { over = true; return late(); }   // the safety mark won: CSS shows it
+  const fontsWait = 250;
+  Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise(r => setTimeout(r, fontsWait))]).then(() => {
+    if (html.classList.contains('m-enter-done') && !hero.classList.contains('is-entering')) {
+      clearTimeout(safetyTimer);
+      over = true;
+      return late();
+    }
     masks = maskWords(h1);
     // .is-entering ends the CSS hold: the words are held by their animations from here, and the
     // picture starts its CSS settle in the same frame
     hero.classList.add('is-entering');
     const lines = masks ? masks.lines : [[h1]];
-    const lineStep = Math.min(80, 240 / Math.max(1, lines.length - 1));
+    const lineStep = Math.min(time('line-stagger'), time('line-span') / Math.max(1, lines.length - 1));
+    const titleDelay = time('title-delay');
+    const titleDuration = time('title');
+    const copyDuration = time('copy');
     // a word starts wholly below its mask, which reaches .12em under the line: no tops show before it rises
     lines.forEach((ws, k) => ws.forEach(w => anims.push(w.animate(masks
       ? [{ transform: 'translateY(calc(100% + .2em))' }, { transform: 'none' }]
       : [{ transform: 'translateY(.35em)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-      { duration: 700, delay: 80 + k * lineStep, easing: EASE, fill: 'both' }))));
+      { duration: titleDuration, delay: titleDelay + k * lineStep, easing, fill: 'both' }))));
     // a line above the h1 (a notice, a pill) comes with its first line; what follows starts as its
     // last line is half way up
-    const after = 80 + (lines.length - 1) * lineStep + 220;
+    const after = titleDelay + (lines.length - 1) * lineStep + time('copy-delay');
+    const leadDelay = time('lead-delay');
+    const copyStagger = time('copy-stagger');
     let k = 0;
     steps.forEach(el => {
       const above = !!(el.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING);
       // the rise is added to whatever transform the part has of its own; the fade replaces its opacity
-      const t = { duration: 520, delay: above ? 40 : after + Math.min(k++, 6) * 60, easing: EASE, fill: 'both' };
+      const t = { duration: copyDuration, delay: above ? leadDelay : after + Math.min(k++, 6) * copyStagger, easing, fill: 'both' };
       anims.push(el.animate([{ opacity: 0 }, { opacity: 1 }], t), el.animate([{ transform: 'translateY(12px)' }, { transform: 'none' }], { ...t, composite: 'add' }));
     });
     // a panel the words sit on stands from the first paint (it was never hidden, so it never blinks);
     // the pictures settle by CSS over 1.1 s: the hero is done when both are through
-    anims.push({ finished: new Promise(r => setTimeout(r, 1150)), cancel() {} });
+    anims.push({ finished: new Promise(r => setTimeout(r, mediaSettle)), cancel() {} });
     Promise.all(anims.map(a => a.finished)).then(finish, finish);
   }).catch(finish);
-  setTimeout(finish, 2400);   // whatever stalls (a hidden tab), the hero stands after 2.4 s
+  const titleEnd = time('title') + time('title-delay') + time('line-span');
+  const copyEnd = time('copy') + Math.max(time('lead-delay'),
+    time('title-delay') + time('line-span') + time('copy-delay') + 6 * time('copy-stagger'));
+  // Leave time for the configured animations even if a hidden tab delays their completion callbacks.
+  safetyTimer = setTimeout(finish, fontsWait + Math.max(titleEnd, copyEnd, mediaSettle) + 750);
 }
 
 /* ---------------------------------------------------------------- start */

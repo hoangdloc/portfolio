@@ -3,14 +3,9 @@
 import Image from "next/image";
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import {
-  hasTranslation,
-  isComplete,
-  type TranslationKey,
-  translate,
-} from "./i18n";
-import { useLocale } from "./i18n/locale-provider";
-import { Icon, Mark } from "./icons";
+import { Icon, Mark } from "../components/icons";
+import { hasTranslation, isComplete, type TranslationKey, translate } from "../i18n";
+import { useLocale } from "../i18n/locale-provider";
 
 const stack = ["javascript", "typescript", "react", "next", "node"] as const;
 const skills = [
@@ -41,31 +36,52 @@ export default function Home() {
     <>
       <main id="content" tabIndex={-1}>
         {!isComplete(locale) && (
-          <output className="locale-note">{copy("settings.fallback")}</output>
+          <output className="block bg-surface p-[11px] text-center text-[14px] text-muted">
+            {copy("settings.fallback")}
+          </output>
         )}
-        <section id="overview" className="overview hero hero--product" data-enter>
-          <div className="container wrap hero-layout">
-            <div className="hero-head">
-              <h1>
-                {copy("hero.title")} <em>{copy("hero.emphasis")}</em>
+        <section
+          id="overview"
+          className="hero relative isolate overflow-clip bg-page hero-glow before:pointer-events-none before:absolute before:inset-[-7%] before:-z-1 before:ambient-glow motion-safe:before:animate-ambient"
+          data-enter
+        >
+          <div className="page-wrap flex min-h-[calc(100svh-var(--site-header-height))] flex-col justify-center gap-[clamp(24px,5vh,54px)] py-[clamp(35px,7vh,85px)] phone:min-h-0 phone:gap-5 phone:pt-8 phone:pb-[22px] tall-phone:gap-3.5 tall-phone:pt-6 tall-phone:pb-[18px]">
+            <div className="grid grid-cols-2 grid-rows-[auto_auto] items-end gap-x-[4%] gap-y-6 tablet:gap-x-[2%] tablet:gap-y-5 phone:grid-cols-1 phone:gap-[18px] tall-phone:gap-3">
+              <h1 className="self-end text-display font-medium tablet:[font-size:clamp(52px,8.5vw,76px)] phone:[font-size:clamp(57px,15.8vw,90px)]">
+                {copy("hero.title")}{" "}
+                <em className="block font-normal text-accent not-italic">
+                  {copy("hero.emphasis")}
+                </em>
               </h1>
-              <div className="hero-copy">
-                <p>{copy("hero.intro")}</p>
-                <div className="actions">
-                  <a className="primary btn btn--primary" href="#expertise">
+              <div className="col-start-1 row-start-2 max-w-[43ch] self-start pb-[3px] tablet:max-w-none phone:max-w-none">
+                <p className="text-[clamp(18px,1.42vw,21px)] leading-[1.47] tracking-[-0.023em] wide-copy:text-[17px] tablet:text-[20px] phone:text-[18px]">
+                  {copy("hero.intro")}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-[22px] mid:gap-3.5 phone:mt-[22px] phone:gap-2.5 compact:gap-2 phone:[&>a]:flex-1 phone:[&>a]:whitespace-nowrap compact:[&>a]:px-2">
+                  <a
+                    className="btn btn--primary primary-action phone:text-[13px]"
+                    href="#expertise"
+                  >
                     {copy("hero.explore")}
                     <Icon name="arrow" />
                   </a>
-                  <a className="secondary link" href="#experience">
+                  <a
+                    className="secondary-action phone:glass-action phone:rounded-glass phone:text-[13px]"
+                    href="#experience"
+                  >
                     {copy("hero.experience")}
                     <Icon name="down" />
                   </a>
                 </div>
               </div>
-              <div className="artwork" data-visual>
-                <picture className="sculpture">
+              <div
+                className="group relative isolate col-start-2 row-span-2 row-start-1 grid place-items-center self-center before:absolute before:inset-[10%_-3%] before:-z-1 before:rounded-[50%] before:border before:border-glass-rim before:[transform:rotate(-23deg)_scaleY(0.69)] phone:col-start-1 phone:row-span-1 phone:row-start-3 phone:w-[min(81%,340px)] phone:justify-self-center tall-phone:w-[min(74%,300px)]"
+                data-visual
+              >
+                <picture className="block w-[min(100%,520px)] motion-safe:animate-sculpture">
                   <source media="(max-width: 680px)" srcSet="/art/liquid-braces-small.webp" />
                   <Image
+                    className="h-auto w-full drop-shadow-sculpture motion-safe:transition-transform motion-safe:duration-(--motion-sculpture-hover) motion-safe:ease-sculpture motion-safe:group-hover:[transform:translateY(-7px)_rotate(2deg)]"
                     src="/art/liquid-braces.webp"
                     width={1088}
                     height={1000}
@@ -77,12 +93,18 @@ export default function Home() {
                 </picture>
               </div>
             </div>
-            <div className="core-stack">
-              <span className="stack-heading">{copy("stack.label")}</span>
-              <ul>
+            <div className="glass-panel flex min-h-[82px] items-center gap-[5%] rounded-glass-strip px-[clamp(16px,2.5vw,36px)] py-5 phone:flex-col phone:items-start phone:gap-3">
+              <span className="text-[12px] whitespace-nowrap text-muted">
+                {copy("stack.label")}
+              </span>
+              <ul className="flex flex-1 items-center justify-between gap-5 tablet:flex-wrap tablet:gap-3 phone:grid phone:w-full phone:grid-cols-2 phone:gap-x-3 phone:gap-y-3.5">
                 {stack.map(id => (
-                  <li key={id} className={`tech-${id}`}>
+                  <li
+                    key={id}
+                    className="flex items-center gap-2.5 text-[18px] font-medium tracking-[-0.035em] mid:gap-1.5 mid:text-[15px] phone:text-[14px]"
+                  >
                     <Image
+                      className={`aspect-square h-auto w-[clamp(28px,2.6vw,42px)] phone:w-[22px] ${id === "next" ? "rounded-full outline outline-muted" : ""}`}
                       src={`/assets/icons/${id === "next" ? "nextjs" : id === "node" ? "nodejs" : id}.svg`}
                       width={24}
                       height={24}
@@ -96,34 +118,56 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="expertise section" id="expertise">
-          <div className="container wrap content-section">
+        <section className="section-glow bg-page" id="expertise">
+          <div className="page-wrap section-layout">
             <div className="section-intro">
-              <h2>{copy("expertise.heading")}</h2>
-              <p>{copy("expertise.intro")}</p>
+              <h2 className="section-heading">{copy("expertise.heading")}</h2>
+              <p className="section-copy">{copy("expertise.intro")}</p>
             </div>
-            <div className="skill-list">
+            <div className="glass-panel rounded-glass px-[clamp(15px,2.4vw,34px)]">
               {skills.map(({ id, tech }) => (
-                <div className="skill" key={id} data-open={expandedSkill === id}>
-                  <h3>
+                <div
+                  className="group border-t border-line first:border-t-0"
+                  key={id}
+                  data-open={expandedSkill === id}
+                >
+                  <h3 className="text-card font-medium">
                     <button
-                      className="skill-toggle"
+                      className="flex min-h-[90px] w-full cursor-pointer items-center gap-[22px] py-4 pr-1.5 text-start ui-transition hover:text-accent focus-visible:focus-ring phone:min-h-[74px] phone:gap-3"
                       type="button"
                       aria-expanded={expandedSkill === id}
                       aria-controls={`panel-${id}`}
-                      onClick={() => setExpandedSkill(current => current === id ? null : id)}
+                      onClick={() => setExpandedSkill(current => (current === id ? null : id))}
                     >
-                      <span className="skill-icon"><Icon name={id} /></span>
+                      <span className="glass-icon shrink-0">
+                        <Icon name={id} />
+                      </span>
                       {copy(`expertise.${id}.title`)}
-                      <span className="expand"><Icon name="plus" /><Icon name="minus" /></span>
+                      <span className="ml-auto text-muted ui-transition group-hover:text-accent [&>svg]:size-[18px] group-data-[open=true]:[&>svg:first-child]:hidden group-data-[open=false]:[&>svg:last-child]:hidden">
+                        <Icon name="plus" />
+                        <Icon name="minus" />
+                      </span>
                     </button>
                   </h3>
-                  <div id={`panel-${id}`} className="skill-panel" inert={expandedSkill !== id}>
-                    <div className="skill-clip">
-                      <div className="skill-body">
-                        <p>{copy(`expertise.${id}.body`)}</p>
-                        <ul className="tags">
-                          {tech.map(tool => <li key={tool}>{copy(`tech.${tool}`)}</li>)}
+                  <div
+                    id={`panel-${id}`}
+                    className="skill-panel grid grid-rows-[0fr] opacity-0 group-data-[open=true]:grid-rows-[1fr] group-data-[open=true]:opacity-100"
+                    inert={expandedSkill !== id}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="mb-[25px] ml-20 grid grid-cols-[1.15fr_1fr] items-end gap-[10%] phone:mb-[22px] phone:ml-0 phone:block">
+                        <p className="max-w-[62ch] text-[17px] leading-[1.65] text-muted">
+                          {copy(`expertise.${id}.body`)}
+                        </p>
+                        <ul className="flex flex-wrap items-center justify-end gap-[7px] phone:mt-4 phone:justify-start">
+                          {tech.map(tool => (
+                            <li
+                              key={tool}
+                              className="rounded-sm border border-line px-2.5 py-1.5 font-mono text-[12px] leading-[1.4]"
+                            >
+                              {copy(`tech.${tool}`)}
+                            </li>
+                          ))}
                         </ul>
                       </div>
                     </div>
@@ -133,50 +177,62 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="delivery section" id="approach">
-          <div className="container wrap content-section">
+        <section className="border-y border-line bg-surface" id="approach">
+          <div className="page-wrap section-layout">
             <div className="section-intro">
-              <h2>{copy("approach.heading")}</h2>
-              <p>{copy("approach.intro")}</p>
+              <h2 className="section-heading">{copy("approach.heading")}</h2>
+              <p className="section-copy">{copy("approach.intro")}</p>
             </div>
-            <ol className="delivery-list">
+            <ol className="glass-panel grid grid-cols-3 rounded-glass p-[clamp(20px,3vw,44px)] phone:grid-cols-1 phone:px-[18px] phone:py-0">
               {(["plan", "build", "check"] as const).map((step, index) => (
-                <li key={step}>
-                  <span className="step-icon">
+                <li
+                  key={step}
+                  className="border-l border-line px-[8%] first:border-l-0 first:pl-0 phone:grid phone:grid-cols-[auto_1fr] narrow-phone:grid-cols-[40px_minmax(0,1fr)] phone:gap-3.5 phone:border-l-0 phone:px-0 phone:py-[22px] phone:not-first:border-t"
+                >
+                  <span className="glass-icon">
                     <Icon name={index === 0 ? "data" : index === 1 ? "web" : "quality"} />
                   </span>
                   <div>
-                    <h3>{copy(`approach.${step}.title`)}</h3>
-                    <p>{copy(`approach.${step}.body`)}</p>
+                    <h3 className="mt-[26px] mb-3.5 text-card font-medium phone:mt-[5px] phone:mb-2.5">
+                      {copy(`approach.${step}.title`)}
+                    </h3>
+                    <p className="leading-[1.65] text-muted">{copy(`approach.${step}.body`)}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
         </section>
-        <section className="experience section" id="experience" data-moment="letters-assemble">
-          <div className="container wrap content-section">
+        <section className="section-glow bg-page" id="experience" data-moment="letters-assemble">
+          <div className="page-wrap section-layout">
             <div className="section-intro">
-              <h2 className="mo-la__type" aria-label={t("experience.heading")}>
+              <h2 className="mo-la__type section-heading" aria-label={t("experience.heading")}>
                 {copy("experience.heading")}
               </h2>
-              <p>{copy("experience.intro")}</p>
+              <p className="section-copy">{copy("experience.intro")}</p>
             </div>
-            <div className="experience-list">
+            <div className="grid grid-cols-3 gap-[18px] phone:grid-cols-1">
               {(["logistics", "marketplace", "internal"] as const).map(id => (
-                <article key={id}>
-                  <span className="domain-icon">
+                <article
+                  key={id}
+                  className="glass-panel rounded-glass-card p-[clamp(18px,2.2vw,32px)] phone:p-[22px]"
+                >
+                  <span className="glass-icon">
                     <Icon
                       name={id === "logistics" ? "mobile" : id === "marketplace" ? "web" : "data"}
                     />
                   </span>
-                  <h3>{copy(`experience.${id}.title`)}</h3>
-                  <p>{copy(`experience.${id}.body`)}</p>
+                  <h3 className="mt-[25px] mb-4 text-card font-medium phone:mt-4 phone:mb-0">
+                    {copy(`experience.${id}.title`)}
+                  </h3>
+                  <p className="max-w-[34ch] text-[17px] leading-[1.65] text-muted mid:text-base phone:mt-3 phone:max-w-none phone:text-base">
+                    {copy(`experience.${id}.body`)}
+                  </p>
                 </article>
               ))}
             </div>
             <div>
-              <a className="primary btn btn--primary" href="#expertise">
+              <a className="btn btn--primary primary-action phone:text-[13px]" href="#expertise">
                 {copy("hero.explore")}
                 <Icon name="arrow" />
               </a>
@@ -184,13 +240,13 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="closing">
-        <div className="container wrap footer-row">
-          <a href="#overview" className="brand">
+      <footer>
+        <div className="page-wrap flex items-center justify-between py-6 phone:py-[18px]">
+          <a href="#overview" className="group site-brand focus-visible:focus-ring">
             <Mark />
             {t("profile.name")}
           </a>
-          <a href="#overview" className="secondary">
+          <a href="#overview" className="secondary-action phone:text-[13px]">
             {copy("nav.top")}
             <Icon name="up" />
           </a>

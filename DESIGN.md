@@ -14,7 +14,7 @@ The opening section pairs a two-line role heading and a short introduction with 
 | Secondary text | `#c3bdb9` | `#544d48` |
 | Accent | `#ff853e` | `#ac3c05` |
 
-The accent marks the primary action, the emphasized line in the hero heading, and keyboard focus. The stacked mark uses three orange tones across the header, footer, and favicon. The implemented palette lives in [app/globals.css](app/globals.css).
+The accent marks the primary action, the emphasized line in the hero heading, and keyboard focus. The stacked mark uses three orange tones across the header, footer, and favicon. Edit the shared Tailwind v4 tokens in [app/theme.css](app/theme.css) to adjust the light and dark palettes, typography, glass blur and saturation, and motion timings. Each `light-dark()` pair lists the light value first.
 
 ## Typography
 

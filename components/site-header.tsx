@@ -2,16 +2,16 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { hasTranslation, translate } from "@/app/i18n";
-import { useLocale } from "@/app/i18n/locale-provider";
-import { Icon, Mark } from "@/app/icons";
+import { hasTranslation, translate } from "@/i18n";
+import { useLocale } from "@/i18n/locale-provider";
+import { Icon, Mark } from "@/components/icons";
 import { PreferencesGroup } from "./preferences-group";
 
 const sections = [
   { id: "overview", icon: "home" },
   { id: "expertise", icon: "web" },
   { id: "approach", icon: "steps" },
-  { id: "experience", icon: "case" },
+  { id: "experience", icon: "case" }
 ] as const;
 
 export function SiteHeader() {
@@ -29,9 +29,7 @@ export function SiteHeader() {
     function updateActive() {
       const current = elements
         .filter(
-          (section) =>
-            section &&
-            section.getBoundingClientRect().top < window.innerHeight * 0.45,
+          section => section && section.getBoundingClientRect().top < window.innerHeight * 0.45
         )
         .at(-1);
       setActive(current?.id ?? "overview");
@@ -47,30 +45,31 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="header nav">
-      <a className="skip skip-link" href="#content">
+    <header className="sticky top-0 z-5 h-(--site-header-height) border-b border-line bg-glass-header backdrop-blur-glass-header backdrop-saturate-(--glass-header-saturation) dock:bg-page dock:backdrop-filter-none">
+      <a
+        className="fixed -top-20 z-20 left-[max(20px,calc((100vw-min(var(--container-page),90vw))/2))] bg-ink px-[18px] py-3 text-page focus:top-3 focus-visible:focus-ring"
+        href="#content"
+      >
         {translate(locale, "nav.skip")}
       </a>
-      <div className="container wrap nav-row">
-        <a className="brand" href="/#overview">
+      <div className="page-wrap grid h-full grid-cols-[1fr_auto_1fr] items-center gap-x-6 dock:grid-cols-[1fr_auto] max-[360px]:gap-x-2">
+        <a className="group site-brand focus-visible:focus-ring" href="/#overview">
           <Mark />
           {translate(locale, "profile.name")}
         </a>
-        <nav aria-label={translate(locale, "nav.label")}>
+        <nav className="site-navigation" aria-label={translate(locale, "nav.label")}>
           {sections.map(({ id, icon }) => {
             const key = `nav.${id}` as const;
             const label = translate(locale, key);
             return (
               <a
+                className="site-nav-link focus-visible:focus-ring"
                 key={id}
                 href={`/#${id}`}
                 aria-current={active === id ? "location" : undefined}
               >
                 <Icon name={icon} />
-                <span
-                  key={label}
-                  lang={hasTranslation(locale, key) ? locale : "en"}
-                >
+                <span key={label} lang={hasTranslation(locale, key) ? locale : "en"}>
                   {label}
                 </span>
               </a>

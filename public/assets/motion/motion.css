@@ -14,22 +14,6 @@
   Under prefers-reduced-motion colours still change and a press still shows; nothing moves or scales.
 */
 
-:root {
-  --m-in: 150ms;                              /* hover in: buttons, links, nav, tabs */
-  --m-out: 120ms;                             /* hover out */
-  --m-press: 90ms;                            /* a press */
-  --m-panel: 200ms;                           /* a menu or sheet opening */
-  --m-close: 120ms;                           /* a menu closing */
-  --m-slide: 240ms;                           /* an indicator travelling between two tabs or links */
-  --m-image: 600ms;                           /* a photograph scaling inside its mask */
-  --m-image-out: 400ms;                       /* ...and settling back */
-  --m-ease: var(--ease, cubic-bezier(.2, .8, .2, 1)); /* the one UI ease-out (system.css --ease): fast start, soft landing */
-  --m-ease-io: cubic-bezier(.65, 0, .35, 1);  /* the indicator: leaves and lands softly */
-  --m-ease-enter: cubic-bezier(.22, 1, .36, 1); /* an entrance settling: long soft tail, never past its mark */
-  --m-cycle: 3.2s;                            /* one cycle of a card's loop (2.5-4 s) */
-  --m-lift: -2px;
-}
-
 /* ---------------------------------------------------------------- buttons */
 html:not([data-motion="off"]) .btn {
   position: relative;
@@ -38,10 +22,10 @@ html:not([data-motion="off"]) .btn {
               transform var(--m-press) var(--m-ease);
 }
 /* the tone moves toward the ground: a black button greys a little on white, a white one on black */
-html:not([data-motion="off"]) .btn--primary:hover { background: color-mix(in oklab, var(--action) 84%, var(--bg)); }
+html:not([data-motion="off"]) .btn--primary:hover { background-color: var(--color-accent-hover); color: var(--color-on-accent); }
 html:not([data-motion="off"]) .btn--secondary:hover {
-  background: color-mix(in oklab, var(--bg) 92%, var(--ink));
-  border-color: color-mix(in oklab, var(--ink) 32%, transparent);
+  background: color-mix(in oklab, var(--color-page) 92%, var(--color-ink));
+  border-color: color-mix(in oklab, var(--color-ink) 32%, transparent);
 }
 html:not([data-motion="off"]) .btn:hover { transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-in), var(--m-press); }
 html:not([data-motion="off"]) .btn:active { transform: translateY(1px) scale(.985); }
@@ -76,7 +60,7 @@ html:not([data-motion="off"]) :is(.btn--arrow, .link):focus-visible::after { tra
 
 /* a pill that is a link (the line above a hero headline) */
 html:not([data-motion="off"]) a.pill { transition: background-color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease); }
-html:not([data-motion="off"]) a.pill:hover { background: color-mix(in oklab, var(--card) 90%, var(--ink)); border-color: var(--line-strong); transition-duration: var(--m-in); }
+html:not([data-motion="off"]) a.pill:hover { background: color-mix(in oklab, var(--card) 90%, var(--color-ink)); border-color: var(--line-strong); transition-duration: var(--m-in); }
 
 /* ---------------------------------------------------------------- links: an underline that draws */
 /* .link and links in running text: a rest line, and the ink line draws left to right on hover and
@@ -101,7 +85,7 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
 html:not([data-motion="off"]) .link { background-size: 0% 1px, calc(100% - 1em - var(--s-2)) 1px; }
 html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { background-size: calc(100% - 1em - var(--s-2)) 1px, calc(100% - 1em - var(--s-2)) 1px; }
 html:not([data-motion="off"]) .link, html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { background-position: 0 100%, 0 100%; }
-html:not([data-motion="off"]) .footer ul a:hover { color: var(--ink); }
+html:not([data-motion="off"]) .footer ul a:hover { color: var(--color-ink); }
 
 /* ---------------------------------------------------------------- navigation */
 /* the nav words take no pill (ST-08, ST-11): system.css draws the underline under a word from the left on hover and focus, and
@@ -141,7 +125,7 @@ html:not([data-motion="off"]) .tabs.m-has-ind .tab[aria-selected="true"] { backg
    again while it moves and its corners are true at rest */
 .m-tab-ind {
   position: absolute; left: 0; top: 0; z-index: 0; width: var(--w, 0px); height: var(--h, 0px);
-  border-radius: var(--r-btn); background: var(--ink); pointer-events: none;
+  border-radius: var(--r-btn); background: var(--color-ink); pointer-events: none;
   transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--sx, 1), var(--sy, 1)); transform-origin: 0 0;
   transition: transform var(--m-slide) var(--m-ease-io);
 }
@@ -161,14 +145,14 @@ html:not([data-motion="off"]) .card--open > .panel { transition: transform var(-
 @media (hover: hover) and (pointer: fine) {
   html:not([data-motion="off"]) .card:not(.card--open, .card--plan, .m-nolift):hover {
     transform: translateY(var(--m-lift));
-    border-color: color-mix(in oklab, var(--ink) 16%, transparent);
+    border-color: color-mix(in oklab, var(--color-ink) 16%, transparent);
     /* the shadow is deeper on a dark card (its lightness l): about .2 on white, .64 on near-black */
     box-shadow: inset 0 1px 0 var(--c-hi, transparent), 0 1px 2px rgb(0 0 0 / .06),
                 0 14px 32px -18px oklch(from var(--card, #fff) 0 0 0 / calc(0.75 - l * 0.55));
     transition-duration: 180ms;
   }
   html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel {
-    transform: translateY(var(--m-lift)); box-shadow: 0 14px 32px -18px oklch(from var(--bg, #fff) 0 0 0 / calc(0.75 - l * 0.55)); transition-duration: 180ms;
+    transform: translateY(var(--m-lift)); box-shadow: 0 14px 32px -18px oklch(from var(--color-page, #fff) 0 0 0 / calc(0.75 - l * 0.55)); transition-duration: 180ms;
   }
 }
 
@@ -188,12 +172,12 @@ html:not([data-motion="off"]) :is(.frame__img, .tile__media > img, .m-zoom img, 
 html:not([data-motion="off"]) .field :is(input, select, textarea), .m-input {
   transition: border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease);
 }
-html:not([data-motion="off"]) .field :is(input, select, textarea):hover, .m-input:hover { border-color: color-mix(in oklab, var(--ink) 48%, transparent); }
+html:not([data-motion="off"]) .field :is(input, select, textarea):hover, .m-input:hover { border-color: color-mix(in oklab, var(--color-ink) 48%, transparent); }
 html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-input:focus {
   /* the field's own ring in place of the outline: a 2px line in --action (3:1 on the ground) and a soft halo,
      there at once like every focus ring (the hover's fade does not apply to focus) */
-  outline: none; border-color: var(--action);
-  box-shadow: 0 0 0 1px var(--action), 0 0 0 4px color-mix(in oklab, var(--action) 20%, transparent); transition-duration: 0s;
+  outline: none; border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent), 0 0 0 4px color-mix(in oklab, var(--color-accent) 20%, transparent); transition-duration: 0s;
 }
 /* a switch: <button class="m-switch" role="switch" aria-checked="false" aria-label="..."></button>
    (motion.js flips aria-checked on click unless the page handles it). The knob slides in 180ms and
@@ -202,33 +186,33 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
    and the ground, the 3:1 a control needs) */
 .m-switch {
   position: relative; flex: none; width: 40px; height: 24px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
-  background: color-mix(in oklab, var(--ink) 48%, var(--bg));
+  background: color-mix(in oklab, var(--color-ink) 48%, var(--color-page));
   transition: background-color 180ms var(--m-ease);
 }
 .m-switch::before {
   content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 999px;
-  background: var(--bg); box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+  background: var(--color-page); box-shadow: 0 1px 3px rgb(0 0 0 / .25);
   transform-origin: 0 50%; transition: transform 180ms var(--m-ease);
 }
-.m-switch[aria-checked="true"] { background: var(--action); }
-.m-switch[aria-checked="true"]::before { transform: translateX(16px); background: var(--action-ink); }
+.m-switch[aria-checked="true"] { background: var(--color-accent); }
+.m-switch[aria-checked="true"]::before { transform: translateX(16px); background: var(--color-on-accent); }
 .m-switch:active::before { transform: scaleX(1.22); transition-duration: var(--m-press); }
 .m-switch[aria-checked="true"]:active::before { transform: translateX(12px) scaleX(1.22); }
-.m-switch:hover:not([aria-checked="true"]) { background: color-mix(in oklab, var(--ink) 58%, var(--bg)); }
+.m-switch:hover:not([aria-checked="true"]) { background: color-mix(in oklab, var(--color-ink) 58%, var(--color-page)); }
 /* a check box: <input type="checkbox" class="m-check">, the tick fades in as it grows from 70% to full size, 160ms */
 .m-check {
   appearance: none; -webkit-appearance: none; flex: none; margin: 0; width: 20px; height: 20px; border-radius: 6px; cursor: pointer;
-  border: 1px solid color-mix(in oklab, var(--ink) 48%, var(--bg)); background: var(--bg) no-repeat center / 14px 14px;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 48%, var(--color-page)); background: var(--color-page) no-repeat center / 14px 14px;
   display: inline-grid; place-items: center;
   transition: background-color var(--m-in) var(--m-ease), border-color var(--m-in) var(--m-ease);
 }
 .m-check::before {
-  content: ""; width: 10px; height: 6px; margin-top: -2px; border: solid var(--action-ink); border-width: 0 0 2px 2px;
+  content: ""; width: 10px; height: 6px; margin-top: -2px; border: solid var(--color-on-accent); border-width: 0 0 2px 2px;
   opacity: 0; transform: rotate(-45deg) scale(.7); transform-origin: 50% 50%;
   transition: transform 160ms var(--m-ease), opacity 100ms var(--m-ease);
 }
-.m-check:hover:not(:checked) { border-color: color-mix(in oklab, var(--ink) 64%, var(--bg)); }
-.m-check:checked { background-color: var(--action); border-color: var(--action); }
+.m-check:hover:not(:checked) { border-color: color-mix(in oklab, var(--color-ink) 64%, var(--color-page)); }
+.m-check:checked { background-color: var(--color-accent); border-color: var(--color-accent); }
 .m-check:checked::before { opacity: 1; transform: rotate(-45deg) scale(1); }
 
 /* ---------------------------------------------------------------- FAQ
@@ -240,7 +224,7 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
 /* ---------------------------------------------------------------- loops inside a card's panel */
 /* a CSS loop the page writes inside [data-m-loop] runs one cycle in --m-cycle (2.5-4 s) and repeats
    while on screen; motion.js pauses it off screen and restarts it on hover (motion.md) */
-[data-m-loop] { --m-cycle: 3.2s; --m-still: 0.6; --m-safe: 48px; }
+[data-m-loop] { --m-still: 0.6; --m-safe: 48px; }
 /* the pause button (a 32px disc 12px in from the bottom-right corner) gets a clear band: content in
    the flow ends --m-safe (48px) above the bottom edge, and a fading stage dissolves above that band,
    never under the button. Size the panel so the loop's subject sits above the fade */
@@ -271,18 +255,18 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
          :has([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage)) { opacity: 0; }
   /* the mark passed before motion.js arrived: the words fade in instead of appearing at once */
   html.m-enter.m-enter-done:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)) { transition: opacity 400ms var(--m-ease); }
+    :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)) { transition: opacity var(--motion-hero-fade) var(--m-ease); }
   /* the settle: a photograph from 1.05 inside its frame (the hero clips one of its own), anything else from .98 */
   html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-still)
     :is(:is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video),
         :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) > :is(img, picture, video, .frame__img)) {
-    transition: scale 1100ms var(--m-ease-enter), clip-path 1100ms var(--m-ease-enter);
+    transition: scale var(--motion-hero-media) var(--ease-hero-enter), clip-path var(--motion-hero-media) var(--ease-hero-enter);
   }
   /* the clip's resting value, kept below the waiting rule's weight so that one wins while it applies */
   .hero[data-enter] :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video) { clip-path: inset(0); }
   html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-still)
     :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):not(img, picture, video, :has(> :is(img, picture, video, .frame__img))) {
-    transition: scale 900ms var(--m-ease-enter);
+    transition: scale var(--motion-hero-media-shell) var(--ease-hero-enter);
   }
   html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
     :is(:is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video),
@@ -314,8 +298,8 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
   .m-check::before { transform: rotate(-45deg) scale(1); transition-property: opacity; }
   html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a, .footer .link) { transition-property: color, opacity, background-color, border-color; }
   /* a press still shows, as a deeper tone instead of a move */
-  html:not([data-motion="off"]) .btn--primary:active { background: color-mix(in oklab, var(--action) 74%, var(--bg)); }
-  html:not([data-motion="off"]) .btn--secondary:active { background: color-mix(in oklab, var(--bg) 86%, var(--ink)); }
+  html:not([data-motion="off"]) .btn--primary:active { background: color-mix(in oklab, var(--color-accent) 74%, var(--color-page)); }
+  html:not([data-motion="off"]) .btn--secondary:active { background: color-mix(in oklab, var(--color-page) 86%, var(--color-ink)); }
   [data-m-loop] * { animation-duration: var(--m-cycle) !important; animation-iteration-count: infinite !important;
                     animation-delay: calc(-1 * var(--m-still) * var(--m-cycle)) !important; animation-play-state: paused !important; }
 }

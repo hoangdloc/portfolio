@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
-import { translate } from "./i18n";
-import { LocaleProvider } from "./i18n/locale-provider";
+import { translate } from "../i18n";
+import { LocaleProvider } from "../i18n/locale-provider";
 import { themeBootstrap } from "./preferences";
 import "./globals.css";
 
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: translate("en", "meta.title"),
     description: translate("en", "meta.description"),
-    type: "website",
-  },
+    type: "website"
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
