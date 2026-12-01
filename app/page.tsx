@@ -9,30 +9,25 @@ import {
   type Locale,
   locales,
   type TranslationKey,
-  translate,
+  translate
 } from "./i18n";
 import { Icon, Mark } from "./icons";
-import {
-  localeKey,
-  readChoice,
-  saveChoice,
-  type Theme,
-  themeKey,
-  themes,
-} from "./preferences";
+import { localeKey, readChoice, saveChoice, type Theme, themeKey, themes } from "./preferences";
 
 const sections = ["overview", "expertise", "approach", "experience"] as const;
+const sectionIcons = { overview: "home", expertise: "web", approach: "steps", experience: "case" } as const;
 const stack = ["javascript", "typescript", "react", "next", "node"] as const;
 const skills = [
   { id: "web", tech: ["react", "next", "typescript", "query"] },
   { id: "mobile", tech: ["native", "typescript", "redux", "jest"] },
   { id: "data", tech: ["node", "nest", "rest", "postgres"] },
-  { id: "quality", tech: ["jest", "vitest", "playwright"] },
+  { id: "quality", tech: ["jest", "vitest", "playwright"] }
 ] as const;
 
 export default function Home() {
   const [locale, setLocale] = useState<Locale>("en");
   const [theme, setTheme] = useState<Theme>("dark");
+  const [expandedSkill, setExpandedSkill] = useState<string | null>("web");
   const [active, setActive] = useState<string>("overview");
   const t = (key: TranslationKey) => translate(locale, key);
   const copy = (key: TranslationKey) => (
@@ -54,9 +49,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = hasTranslation(locale, "hero.intro")
-      ? locale
-      : "en";
+    document.documentElement.lang = hasTranslation(locale, "hero.intro") ? locale : "en";
     document.title = translate(locale, "meta.title");
     document
       .querySelector('meta[name="description"]')
@@ -64,13 +57,11 @@ export default function Home() {
   }, [locale]);
 
   useEffect(() => {
-    const elements = sections.map((id) => document.getElementById(id));
+    const elements = sections.map(id => document.getElementById(id));
     function onScroll() {
       const current = elements
         .filter(
-          (section) =>
-            section &&
-            section.getBoundingClientRect().top < window.innerHeight * 0.45,
+          section => section && section.getBoundingClientRect().top < window.innerHeight * 0.45
         )
         .at(-1);
       if (current) setActive(current.id);
@@ -96,12 +87,9 @@ export default function Home() {
             {t("profile.name")}
           </a>
           <nav aria-label={t("nav.label")}>
-            {sections.map((id) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                aria-current={active === id ? "location" : undefined}
-              >
+            {sections.map(id => (
+              <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+                <Icon name={sectionIcons[id]}/>
                 {copy(`nav.${id}`)}
               </a>
             ))}
@@ -114,13 +102,13 @@ export default function Home() {
               <select
                 aria-label={t("settings.language")}
                 value={locale}
-                onChange={(event) => {
+                onChange={event => {
                   const next = event.target.value as Locale;
                   setLocale(next);
                   saveChoice(localeKey, next);
                 }}
               >
-                {locales.map((code) => (
+                {locales.map(code => (
                   <option key={code} value={code} lang={code}>
                     {t(`settings.${code}`)}
                   </option>
@@ -128,27 +116,19 @@ export default function Home() {
               </select>
             </label>
             <label className="choice theme">
-              <Icon
-                name={
-                  theme === "dark"
-                    ? "moon"
-                    : theme === "light"
-                      ? "sun"
-                      : "monitor"
-                }
-              />
+              <Icon name={theme === "dark" ? "moon" : theme === "light" ? "sun" : "monitor"} />
               <Icon name="down" />
               <select
                 aria-label={t("settings.theme")}
                 value={theme}
-                onChange={(event) => {
+                onChange={event => {
                   const next = event.target.value as Theme;
                   document.documentElement.dataset.theme = next;
                   setTheme(next);
                   saveChoice(themeKey, next);
                 }}
               >
-                {themes.map((mode) => (
+                {themes.map(mode => (
                   <option key={mode} value={mode}>
                     {t(`settings.${mode}`)}
                   </option>
@@ -162,11 +142,7 @@ export default function Home() {
         {!isComplete(locale) && (
           <output className="locale-note">{copy("settings.fallback")}</output>
         )}
-        <section
-          id="overview"
-          className="overview hero hero--product"
-          data-enter
-        >
+        <section id="overview" className="overview hero hero--product" data-enter>
           <div className="container wrap hero-layout">
             <div className="hero-head">
               <h1>
@@ -187,10 +163,7 @@ export default function Home() {
               </div>
               <div className="artwork" data-visual>
                 <picture className="sculpture">
-                  <source
-                    media="(max-width: 680px)"
-                    srcSet="/art/liquid-braces-small.webp"
-                  />
+                  <source media="(max-width: 680px)" srcSet="/art/liquid-braces-small.webp" />
                   <Image
                     src="/art/liquid-braces.webp"
                     width={1088}
@@ -206,7 +179,7 @@ export default function Home() {
             <div className="core-stack">
               <span className="stack-heading">{copy("stack.label")}</span>
               <ul>
-                {stack.map((id) => (
+                {stack.map(id => (
                   <li key={id} className={`tech-${id}`}>
                     <Image
                       src={`/assets/icons/${id === "next" ? "nextjs" : id === "node" ? "nodejs" : id}.svg`}
@@ -229,32 +202,32 @@ export default function Home() {
               <p>{copy("expertise.intro")}</p>
             </div>
             <div className="skill-list">
-              {skills.map(({ id, tech }, index) => (
-                <details
-                  className="skill"
-                  name="expertise"
-                  open={index === 0}
-                  key={id}
-                >
-                  <summary>
-                    <span className="skill-icon">
-                      <Icon name={id} />
-                    </span>
-                    <h3>{copy(`expertise.${id}.title`)}</h3>
-                    <span className="expand">
-                      <Icon name="plus" />
-                      <Icon name="minus" />
-                    </span>
-                  </summary>
-                  <div className="skill-body">
-                    <p>{copy(`expertise.${id}.body`)}</p>
-                    <ul className="tags">
-                      {tech.map((tool) => (
-                        <li key={tool}>{copy(`tech.${tool}`)}</li>
-                      ))}
-                    </ul>
+              {skills.map(({ id, tech }) => (
+                <div className="skill" key={id} data-open={expandedSkill === id}>
+                  <h3>
+                    <button
+                      className="skill-toggle"
+                      type="button"
+                      aria-expanded={expandedSkill === id}
+                      aria-controls={`panel-${id}`}
+                      onClick={() => setExpandedSkill(current => current === id ? null : id)}
+                    >
+                      <span className="skill-icon"><Icon name={id} /></span>
+                      {copy(`expertise.${id}.title`)}
+                      <span className="expand"><Icon name="plus" /><Icon name="minus" /></span>
+                    </button>
+                  </h3>
+                  <div id={`panel-${id}`} className="skill-panel" inert={expandedSkill !== id}>
+                    <div className="skill-clip">
+                      <div className="skill-body">
+                        <p>{copy(`expertise.${id}.body`)}</p>
+                        <ul className="tags">
+                          {tech.map(tool => <li key={tool}>{copy(`tech.${tool}`)}</li>)}
+                        </ul>
+                      </div>
+                    </div>
                   </div>
-                </details>
+                </div>
               ))}
             </div>
           </div>
@@ -269,11 +242,7 @@ export default function Home() {
               {(["plan", "build", "check"] as const).map((step, index) => (
                 <li key={step}>
                   <span className="step-icon">
-                    <Icon
-                      name={
-                        index === 0 ? "data" : index === 1 ? "web" : "quality"
-                      }
-                    />
+                    <Icon name={index === 0 ? "data" : index === 1 ? "web" : "quality"} />
                   </span>
                   <div>
                     <h3>{copy(`approach.${step}.title`)}</h3>
@@ -284,11 +253,7 @@ export default function Home() {
             </ol>
           </div>
         </section>
-        <section
-          className="experience section"
-          id="experience"
-          data-moment="letters-assemble"
-        >
+        <section className="experience section" id="experience" data-moment="letters-assemble">
           <div className="container wrap content-section">
             <div className="section-intro">
               <h2 className="mo-la__type" aria-label={t("experience.heading")}>
@@ -297,17 +262,11 @@ export default function Home() {
               <p>{copy("experience.intro")}</p>
             </div>
             <div className="experience-list">
-              {(["logistics", "marketplace", "internal"] as const).map((id) => (
+              {(["logistics", "marketplace", "internal"] as const).map(id => (
                 <article key={id}>
                   <span className="domain-icon">
                     <Icon
-                      name={
-                        id === "logistics"
-                          ? "mobile"
-                          : id === "marketplace"
-                            ? "web"
-                            : "data"
-                      }
+                      name={id === "logistics" ? "mobile" : id === "marketplace" ? "web" : "data"}
                     />
                   </span>
                   <h3>{copy(`experience.${id}.title`)}</h3>
@@ -336,16 +295,8 @@ export default function Home() {
           </a>
         </div>
       </footer>
-      <Script
-        src="/assets/motion/motion.js"
-        type="module"
-        strategy="afterInteractive"
-      />
-      <Script
-        src="/assets/moments/moments.js"
-        type="module"
-        strategy="afterInteractive"
-      />
+      <Script src="/assets/motion/motion.js" type="module" strategy="afterInteractive" />
+      <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
     </>
   );
 }

@@ -1,6 +1,25 @@
 import type { ReactNode } from "react";
 
 const paths = {
+  home: (
+    <>
+      <path d="m3 10 9-7 9 7v10H3Z" />
+      <path d="M9 20v-7h6v7" />
+    </>
+  ),
+  steps: (
+    <>
+      <circle cx="5" cy="6" r="2" />
+      <circle cx="19" cy="18" r="2" />
+      <path d="M7 6h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8" />
+    </>
+  ),
+  case: (
+    <>
+      <rect x="2" y="7" width="20" height="14" rx="3" />
+      <path d="M8 7V4h8v3M2 12q10 6 20 0" />
+    </>
+  ),
   globe: (
     <>
       <circle cx="12" cy="12" r="8.5" />

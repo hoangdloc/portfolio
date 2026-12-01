@@ -6,7 +6,7 @@ export const locales = ["en", "vi"] as const;
 export type Locale = (typeof locales)[number];
 const catalogs: Record<Locale, Partial<Record<TranslationKey, string>>> = {
   en,
-  vi,
+  vi
 };
 
 export function translate(locale: Locale, key: TranslationKey): string {
@@ -18,7 +18,5 @@ export function hasTranslation(locale: Locale, key: TranslationKey) {
 }
 
 export function isComplete(locale: Locale) {
-  return Object.keys(en).every((key) =>
-    hasTranslation(locale, key as TranslationKey),
-  );
+  return Object.keys(en).every(key => hasTranslation(locale, key as TranslationKey));
 }
