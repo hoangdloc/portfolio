@@ -83,6 +83,8 @@ export const vi = {
   "approach.check.title": "Kiểm thử và rà soát",
   "approach.check.body":
     "Tôi viết kiểm thử đơn vị, rà soát thay đổi với đồng đội và trình bày tính năng đã hoàn thành. Cùng chạy qua một quy trình thực tế giúp cả nhóm phát hiện thiếu sót trước lần phát hành tiếp theo.",
+  "error.code": "404",
+  "error.description": "Hãy kiểm tra lại địa chỉ hoặc về trang chủ để xem kỹ năng và kinh nghiệm của tôi.",
   "error.title": "Không tìm thấy trang",
   "error.home": "Về trang chủ",
 } satisfies Record<TranslationKey, string>;

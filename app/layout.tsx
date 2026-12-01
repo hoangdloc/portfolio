@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { SiteHeader } from "@/components/site-header";
 import { translate } from "./i18n";
+import { LocaleProvider } from "./i18n/locale-provider";
 import { themeBootstrap } from "./preferences";
 import "./globals.css";
 
@@ -27,7 +29,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href="/assets/motion/motion.css" />
         <script>{themeBootstrap}</script>
       </head>
-      <body>{children}</body>
+      <body>
+        <LocaleProvider>
+          <SiteHeader />
+          {children}
+        </LocaleProvider>
+      </body>
     </html>
   );
 }

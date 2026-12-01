@@ -1,10 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { localeKey, readChoice, saveChoice } from "../preferences";
 import { type Locale, locales } from "./index";
 
-export function useLocale() {
+const LocaleContext = createContext<
+  readonly [Locale, (next: Locale) => void] | null
+>(null);
+
+export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("en");
 
   useEffect(() => {
@@ -25,5 +35,15 @@ export function useLocale() {
     saveChoice(localeKey, next);
   }
 
-  return [locale, chooseLocale] as const;
+  return (
+    <LocaleContext value={[locale, chooseLocale]}>{children}</LocaleContext>
+  );
+}
+
+export function useLocale() {
+  const context = useContext(LocaleContext);
+  if (!context) {
+    throw new Error("useLocale requires a LocaleProvider");
+  }
+  return context;
 }

@@ -6,17 +6,12 @@ import { useEffect, useState } from "react";
 import {
   hasTranslation,
   isComplete,
-  type Locale,
-  locales,
   type TranslationKey,
   translate,
 } from "./i18n";
-import { useLocale } from "./i18n/use-locale";
+import { useLocale } from "./i18n/locale-provider";
 import { Icon, Mark } from "./icons";
-import { readChoice, saveChoice, type Theme, themeKey, themes } from "./preferences";
 
-const sections = ["overview", "expertise", "approach", "experience"] as const;
-const sectionIcons = { overview: "home", expertise: "web", approach: "steps", experience: "case" } as const;
 const stack = ["javascript", "typescript", "react", "next", "node"] as const;
 const skills = [
   { id: "web", tech: ["react", "next", "typescript", "query"] },
@@ -26,10 +21,8 @@ const skills = [
 ] as const;
 
 export default function Home() {
-  const [locale, chooseLocale] = useLocale();
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [locale] = useLocale();
   const [expandedSkill, setExpandedSkill] = useState<string | null>("web");
-  const [active, setActive] = useState<string>("overview");
   const t = (key: TranslationKey) => translate(locale, key);
   const copy = (key: TranslationKey) => (
     <span key={t(key)} lang={hasTranslation(locale, key) ? locale : "en"}>
@@ -38,102 +31,15 @@ export default function Home() {
   );
 
   useEffect(() => {
-    function restore() {
-      const savedTheme = readChoice(themeKey, themes, "dark");
-      document.documentElement.dataset.theme = savedTheme;
-      setTheme(savedTheme);
-    }
-    restore();
-    window.addEventListener("storage", restore);
-    return () => window.removeEventListener("storage", restore);
-  }, []);
-
-  useEffect(() => {
     document.title = translate(locale, "meta.title");
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", translate(locale, "meta.description"));
   }, [locale]);
 
-  useEffect(() => {
-    const elements = sections.map(id => document.getElementById(id));
-    function onScroll() {
-      const current = elements
-        .filter(
-          section => section && section.getBoundingClientRect().top < window.innerHeight * 0.45
-        )
-        .at(-1);
-      if (current) setActive(current.id);
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
   return (
     <>
-      <header className="header nav">
-        <a className="skip skip-link" href="#content">
-          {t("nav.skip")}
-        </a>
-        <div className="container wrap nav-row">
-          <a className="brand" href="#overview">
-            <Mark />
-            {t("profile.name")}
-          </a>
-          <nav aria-label={t("nav.label")}>
-            {sections.map(id => (
-              <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
-                <Icon name={sectionIcons[id]}/>
-                {copy(`nav.${id}`)}
-              </a>
-            ))}
-          </nav>
-          <div className="preferences">
-            <label className="choice language">
-              <Icon name="globe" />
-              <span aria-hidden="true">{t(`settings.short.${locale}`)}</span>
-              <Icon name="down" />
-              <select
-                aria-label={t("settings.language")}
-                value={locale}
-                onChange={(event) => chooseLocale(event.target.value as Locale)}
-              >
-                {locales.map(code => (
-                  <option key={code} value={code} lang={code}>
-                    {t(`settings.${code}`)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="choice theme">
-              <Icon name={theme === "dark" ? "moon" : theme === "light" ? "sun" : "monitor"} />
-              <Icon name="down" />
-              <select
-                aria-label={t("settings.theme")}
-                value={theme}
-                onChange={event => {
-                  const next = event.target.value as Theme;
-                  document.documentElement.dataset.theme = next;
-                  setTheme(next);
-                  saveChoice(themeKey, next);
-                }}
-              >
-                {themes.map(mode => (
-                  <option key={mode} value={mode}>
-                    {t(`settings.${mode}`)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        </div>
-      </header>
-      <main id="content">
+      <main id="content" tabIndex={-1}>
         {!isComplete(locale) && (
           <output className="locale-note">{copy("settings.fallback")}</output>
         )}

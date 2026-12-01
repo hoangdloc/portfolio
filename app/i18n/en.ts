@@ -81,6 +81,8 @@ export const en = {
   "approach.check.title": "Test and review",
   "approach.check.body":
     "I write unit tests, review changes with teammates, and demonstrate finished features. Walking a real workflow together helps us spot gaps before the next release.",
+  "error.code": "404",
+  "error.description": "Check the address, or head back to my portfolio to explore my skills and experience.",
   "error.title": "Page not found",
   "error.home": "Return to portfolio"
 } as const;
