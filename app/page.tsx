@@ -9,18 +9,13 @@ import {
   Minus,
   Plus,
   ShieldCheck,
-  Smartphone,
+  Smartphone
 } from "lucide-react";
 import Image from "next/image";
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import { BrandMark } from "../components/brand-mark";
-import {
-  hasTranslation,
-  isComplete,
-  type TranslationKey,
-  translate,
-} from "../i18n";
+import { hasTranslation, type TranslationKey, translate } from "../i18n";
 import { useLocale } from "../i18n/locale-provider";
 
 const stack = ["javascript", "typescript", "react", "next", "node"] as const;
@@ -28,26 +23,26 @@ const skills = [
   {
     id: "web",
     Icon: AppWindow,
-    tech: ["react", "next", "typescript", "query"],
+    tech: ["react", "next", "typescript", "query"]
   },
   {
     id: "mobile",
     Icon: Smartphone,
-    tech: ["native", "typescript", "redux", "jest"],
+    tech: ["native", "typescript", "redux", "jest"]
   },
   { id: "data", Icon: Database, tech: ["node", "nest", "rest", "postgres"] },
-  { id: "quality", Icon: ShieldCheck, tech: ["jest", "vitest", "playwright"] },
+  { id: "quality", Icon: ShieldCheck, tech: ["jest", "vitest", "playwright"] }
 ] as const;
 
 const approach = [
   { id: "plan", Icon: Database },
   { id: "build", Icon: AppWindow },
-  { id: "check", Icon: ShieldCheck },
+  { id: "check", Icon: ShieldCheck }
 ] as const;
 const experience = [
   { id: "logistics", Icon: Smartphone },
   { id: "marketplace", Icon: AppWindow },
-  { id: "internal", Icon: Database },
+  { id: "internal", Icon: Database }
 ] as const;
 
 export default function Home() {
@@ -70,29 +65,24 @@ export default function Home() {
   return (
     <>
       <main id="content" tabIndex={-1}>
-        {!isComplete(locale) && (
-          <output className="block bg-surface p-[11px] text-center text-[14px] text-muted">
-            {copy("settings.fallback")}
-          </output>
-        )}
         <section
           id="overview"
           className="hero relative isolate overflow-clip bg-page hero-glow before:pointer-events-none before:absolute before:inset-[-7%] before:-z-1 before:ambient-glow motion-safe:before:animate-ambient"
           data-enter
         >
-          <div className="page-wrap flex min-h-[calc(100svh-var(--site-header-height))] flex-col justify-center gap-[clamp(24px,5vh,54px)] py-[clamp(35px,7vh,85px)] phone:min-h-0 phone:gap-5 phone:pt-8 phone:pb-[22px] tall-phone:gap-3.5 tall-phone:pt-6 tall-phone:pb-[18px]">
-            <div className="grid grid-cols-2 grid-rows-[auto_auto] items-end gap-x-[4%] gap-y-6 tablet:gap-x-[2%] tablet:gap-y-5 phone:grid-cols-1 phone:gap-[18px] tall-phone:gap-3">
-              <h1 className="self-end text-display font-medium tablet:[font-size:clamp(52px,8.5vw,76px)] phone:[font-size:clamp(57px,15.8vw,90px)]">
+          <div className="page-wrap flex min-h-[calc(100svh-var(--site-header-height))] flex-col justify-center gap-[clamp(24px,5vh,54px)] py-[clamp(35px,7vh,85px)] phone:min-h-0 phone:gap-5 phone:pt-8 phone:pb-5.5 tall-phone:gap-3.5 tall-phone:pt-6 tall-phone:pb-4.5">
+            <div className="grid grid-cols-2 grid-rows-[auto_auto] items-end gap-x-[4%] gap-y-6 tablet:gap-x-[2%] tablet:gap-y-5 phone:grid-cols-1 phone:gap-4.5 tall-phone:gap-3">
+              <h1 className="self-end text-display font-medium tablet:text-[clamp(52px,8.5vw,76px)] phone:text-[clamp(57px,15.8vw,90px)]">
                 {copy("hero.title")}{" "}
                 <em className="block font-normal text-accent not-italic">
                   {copy("hero.emphasis")}
                 </em>
               </h1>
-              <div className="col-start-1 row-start-2 max-w-[43ch] self-start pb-[3px] tablet:max-w-none phone:max-w-none">
+              <div className="col-start-1 row-start-2 max-w-[43ch] self-start pb-0.75 tablet:max-w-none phone:max-w-none">
                 <p className="text-[clamp(18px,1.42vw,21px)] leading-[1.47] tracking-[-0.023em] wide-copy:text-[17px] tablet:text-[20px] phone:text-[18px]">
                   {copy("hero.intro")}
                 </p>
-                <div className="mt-5 flex flex-wrap items-center gap-[22px] mid:gap-3.5 phone:mt-[22px] phone:gap-2.5 compact:gap-2 phone:[&>a]:flex-1 phone:[&>a]:whitespace-nowrap compact:[&>a]:px-2">
+                <div className="mt-5 flex flex-wrap items-center gap-5.5 mid:gap-3.5 phone:mt-[22px] phone:gap-2.5 compact:gap-2 phone:[&>a]:flex-1 phone:[&>a]:whitespace-nowrap compact:[&>a]:px-2">
                   <a
                     className="btn btn--primary primary-action phone:text-[13px]"
                     href="#expertise"
@@ -231,26 +221,17 @@ export default function Home() {
                     <h3 className="mt-[26px] mb-3.5 text-card font-medium phone:mt-[5px] phone:mb-2.5">
                       {copy(`approach.${id}.title`)}
                     </h3>
-                    <p className="leading-[1.65] text-muted">
-                      {copy(`approach.${id}.body`)}
-                    </p>
+                    <p className="leading-[1.65] text-muted">{copy(`approach.${id}.body`)}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
         </section>
-        <section
-          className="section-glow bg-page"
-          id="experience"
-          data-moment="letters-assemble"
-        >
+        <section className="section-glow bg-page" id="experience" data-moment="letters-assemble">
           <div className="page-wrap section-layout">
             <div className="section-intro">
-              <h2
-                className="mo-la__type section-heading"
-                aria-label={t("experience.heading")}
-              >
+              <h2 className="mo-la__type section-heading" aria-label={t("experience.heading")}>
                 {copy("experience.heading")}
               </h2>
               <p className="section-copy">{copy("experience.intro")}</p>
@@ -274,10 +255,7 @@ export default function Home() {
               ))}
             </div>
             <div>
-              <a
-                className="btn btn--primary primary-action phone:text-[13px]"
-                href="#expertise"
-              >
+              <a className="btn btn--primary primary-action phone:text-[13px]" href="#expertise">
                 {copy("hero.explore")}
                 <ArrowRight aria-hidden="true" strokeWidth={1.65} />
               </a>
@@ -287,10 +265,7 @@ export default function Home() {
       </main>
       <footer>
         <div className="page-wrap flex items-center justify-between py-6 phone:py-[18px]">
-          <a
-            href="#overview"
-            className="group site-brand focus-visible:focus-ring"
-          >
+          <a href="#overview" className="group site-brand focus-visible:focus-ring">
             <BrandMark />
             {t("profile.name")}
           </a>

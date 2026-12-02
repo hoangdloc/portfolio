@@ -16,7 +16,3 @@ export function translate(locale: Locale, key: TranslationKey): string {
 export function hasTranslation(locale: Locale, key: TranslationKey) {
   return catalogs[locale][key] !== undefined;
 }
-
-export function isComplete(locale: Locale) {
-  return Object.keys(en).every(key => hasTranslation(locale, key as TranslationKey));
-}

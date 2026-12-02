@@ -14,8 +14,6 @@ export const en = {
   "settings.vi": "Tiếng Việt",
   "settings.short.en": "EN",
   "settings.short.vi": "VI",
-  "settings.fallback":
-    "Vietnamese translation is in progress. Available content is shown in English.",
   "settings.theme": "Appearance",
   "settings.dark": "Dark",
   "settings.light": "Light",
@@ -43,13 +41,13 @@ export const en = {
   "tech.playwright": "Playwright",
   "expertise.heading": "Technical expertise",
   "expertise.intro":
-    "I work across the JavaScript stack, from reusable interfaces and mobile workflows to the APIs and tests behind them. Open a discipline for the details.",
+    "I work across the JavaScript stack, from reusable interfaces and mobile workflows to the APIs and tests behind them",
   "expertise.web.title": "Web development",
   "expertise.web.body":
-    "I build reusable React components, connect interfaces to APIs, and develop full-stack marketplace features in Next.js.",
+    "I build reusable React components, connect interfaces to APIs, and develop full-stack features in Next.js.",
   "expertise.mobile.title": "Mobile engineering",
   "expertise.mobile.body":
-    "I turn design specifications into cross-platform screens and components, maintain logistics workflows, and track down defects in React Native apps.",
+    "I code cross-platform UIs from design specs, keep our release workflows running smoothly, and hunt down bugs in React Native apps",
   "expertise.data.title": "Backend & data",
   "expertise.data.body":
     "My backend toolkit includes Node.js, NestJS, and SQL. On the client, I manage application state and connect screens to REST APIs.",
@@ -74,7 +72,7 @@ export const en = {
     "A shipping workflow on a phone and a marketplace on the web start with the same question. What does the person using this screen need to do next?",
   "approach.plan.title": "Map the workflow",
   "approach.plan.body":
-    "I walk through the requirements with the team and break the work into screens, data, and interactions. In logistics, that means following an order from booking to parcel tracking.",
+    "I walk through the requirements with the team and break the work into screens, data, and interactions.",
   "approach.build.title": "Build the interaction",
   "approach.build.body":
     "I translate designs into React or React Native components, connect the API, and decide which state belongs to the screen. Shared modules keep related workflows consistent.",
@@ -82,7 +80,8 @@ export const en = {
   "approach.check.body":
     "I write unit tests, review changes with teammates, and demonstrate finished features. Walking a real workflow together helps us spot gaps before the next release.",
   "error.code": "404",
-  "error.description": "Check the address, or head back to my portfolio to explore my skills and experience.",
+  "error.description":
+    "Check the address, or head back to my portfolio to explore my skills and experience.",
   "error.title": "Page not found",
   "error.home": "Return to portfolio"
 } as const;
