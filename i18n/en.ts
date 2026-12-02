@@ -68,20 +68,29 @@ export const en = {
     "Built shared React components for employee appraisal workflows and integrated API data into project management interfaces.",
   "nav.approach": "Approach",
   "approach.heading": "How I ship a feature",
-  "approach.intro":
-    "A shipping workflow on a phone and a marketplace on the web start with the same question. What does the person using this screen need to do next?",
-  "approach.plan.title": "Map the workflow",
-  "approach.plan.body":
-    "I walk through the requirements with the team and break the work into screens, data, and interactions.",
-  "approach.build.title": "Build the interaction",
+  "social.label": "Social profiles",
+  "social.linkedin": "LinkedIn",
+  "social.github": "GitHub",
+  "social.facebook": "Facebook",
+  "social.instagram": "Instagram",
+  "approach.analyze.title": "Requirements and estimate",
+  "approach.analyze.body":
+    "Clarify the client’s goal, resolve open questions and estimate the work.",
+  "approach.scope.title": "Feature planning",
+  "approach.scope.body":
+    "Split the work into tasks. Agree on what comes first, what we can reuse and what information each feature needs from the others.",
+  "approach.build.title": "Implementation",
   "approach.build.body":
-    "I translate designs into React or React Native components, connect the API, and decide which state belongs to the screen. Shared modules keep related workflows consistent.",
-  "approach.check.title": "Test and review",
-  "approach.check.body":
-    "I write unit tests, review changes with teammates, and demonstrate finished features. Walking a real workflow together helps us spot gaps before the next release.",
+    "Build in small changes, write unit tests and check code quality with linting and review. Use code coverage to spot untested paths.",
+  "approach.review.title": "Testing and review",
+  "approach.review.body":
+    "Write test scenarios, run them myself and review the diff before peer review.",
+  "approach.deliver.title": "Delivery",
+  "approach.deliver.body":
+    "Demo the feature against the agreed requirements and hand over release notes.",
   "error.code": "404",
   "error.description":
     "Check the address, or head back to my portfolio to explore my skills and experience.",
   "error.title": "Page not found",
-  "error.home": "Return to portfolio"
+  "error.home": "Return to portfolio",
 } as const;

@@ -16,14 +16,14 @@
   --color-mark-top: #ffc096;
 
   /* Liquid glass. Blur utilities share Tailwind's --blur-* namespace. */
-  --color-glass: light-dark(rgb(255 255 255 / 0.62), rgb(48 47 48 / 0.52));
+  --color-glass: light-dark(rgb(255 255 255 / 0.32), rgb(48 47 48 / 0.29));
   --color-glass-rim: light-dark(rgb(93 73 61 / 0.24), rgb(255 245 237 / 0.24));
-  --color-glass-header: color-mix(in srgb, var(--color-page) 73%, transparent);
-  --color-glass-dock: light-dark(rgb(255 255 255 / 0.84), rgb(32 31 31 / 0.84));
-  --blur-glass: 18px;
-  --blur-glass-header: 24px;
-  --blur-glass-dock: 22px;
-  --blur-glass-action: 16px;
+  --color-glass-header: color-mix(in srgb, var(--color-page) 57%, transparent);
+  --color-glass-dock: light-dark(rgb(255 255 255 / 0.69), rgb(32 31 31 / 0.67));
+  --blur-glass: 6px;
+  --blur-glass-header: 9px;
+  --blur-glass-dock: 9px;
+  --blur-glass-action: 5px;
   --shadow-glass: inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -1px 0 rgb(255 255 255 / 0.07);
   --shadow-glass-dock: var(--shadow-glass), 0 7px 22px rgb(0 0 0 / 0.18);
   --drop-shadow-sculpture: 0 20px 16px rgb(0 0 0 / 0.18);
@@ -54,7 +54,6 @@
   --ease-error: cubic-bezier(0.18, 0.75, 0.2, 1);
   --ease-hero-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-sculpture: sculpture-in var(--motion-sculpture) var(--ease-sculpture) both;
-  --animate-ambient: ambient-light var(--motion-ambient) ease-in-out infinite alternate;
   --animate-error-lens: lens-settle var(--motion-error-lens) var(--ease-error) both;
 
   @keyframes sculpture-in {
@@ -65,17 +64,6 @@
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-
-  @keyframes ambient-light {
-    from {
-      transform: translate(-4%, 2%);
-      opacity: 0.45;
-    }
-    to {
-      transform: translate(4%, -3%);
-      opacity: 0.95;
     }
   }
 
@@ -108,7 +96,6 @@
   --glass-action-sheen: rgb(255 255 255 / 0.14);
   --glass-icon-tint: 20%;
   --section-glow-strength: 11%;
-  --ambient-glow-strength: 15%;
   --error-glow-strength: 12%;
 
   --motion-ui: 180ms;
@@ -117,7 +104,6 @@
   --motion-accordion-fade: 230ms;
   --motion-sculpture: 1.2s;
   --motion-sculpture-hover: 700ms;
-  --motion-ambient: 18s;
   --motion-error-lens: 850ms;
   --motion-hero-hold: 700ms;
   --motion-hero-title: 700ms;

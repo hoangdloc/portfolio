@@ -70,20 +70,29 @@ export const vi = {
     "Xây dựng các thành phần React dùng chung cho quy trình đánh giá nhân viên và tích hợp dữ liệu từ API vào giao diện quản lý dự án.",
   "nav.approach": "Quy trình",
   "approach.heading": "Cách tôi triển khai tính năng",
-  "approach.intro":
-    "Dù là quy trình gửi hàng trên điện thoại hay sàn giao dịch trên web, tôi đều bắt đầu bằng một câu hỏi. Người dùng cần làm gì tiếp theo trên màn hình này?",
-  "approach.plan.title": "Phân tích quy trình",
-  "approach.plan.body":
-    "Tôi cùng nhóm xem xét yêu cầu và chia công việc theo màn hình, dữ liệu và thao tác.",
-  "approach.build.title": "Xây dựng tính năng",
+  "social.label": "Trang cá nhân",
+  "social.linkedin": "LinkedIn",
+  "social.github": "GitHub",
+  "social.facebook": "Facebook",
+  "social.instagram": "Instagram",
+  "approach.analyze.title": "Phân tích và ước lượng",
+  "approach.analyze.body":
+    "Làm rõ mục tiêu với khách hàng, giải đáp các câu hỏi còn mở và ước lượng công sức.",
+  "approach.scope.title": "Lập kế hoạch",
+  "approach.scope.body":
+    "Chia công việc thành từng phần. Thống nhất việc nào làm trước, phần nào có thể dùng chung và mỗi tính năng cần thông tin gì từ các tính năng khác.",
+  "approach.build.title": "Triển khai",
   "approach.build.body":
-    "Tôi chuyển bản thiết kế thành các React hoặc React Native component, kết nối API và xác định state nào cần quản lý ở từng màn hình. Các mô-đun dùng chung giúp những quy trình liên quan hoạt động nhất quán.",
-  "approach.check.title": "Kiểm thử và rà soát",
-  "approach.check.body":
-    "Tôi viết unit test, review code với đồng đội và trình bày tính năng đã hoàn thành. Cùng chạy qua một quy trình thực tế giúp cả nhóm phát hiện thiếu sót trước lần release tiếp theo.",
+    "Triển khai từng phần nhỏ, viết unit test và dùng lint cùng việc rà soát mã để kiểm tra chất lượng. Xem độ bao phủ của kiểm thử để tìm các nhánh chưa được kiểm tra.",
+  "approach.review.title": "Kiểm thử và rà soát",
+  "approach.review.body":
+    "Viết kịch bản kiểm thử, tự chạy thử và đọc lại phần mã thay đổi trước khi nhờ đồng đội review.",
+  "approach.deliver.title": "Bàn giao",
+  "approach.deliver.body":
+    "Demo tính năng theo yêu cầu đã thống nhất và bàn giao ghi chú phát hành.",
   "error.code": "404",
   "error.description":
     "Hãy kiểm tra lại địa chỉ hoặc về trang chủ để xem kỹ năng và kinh nghiệm của tôi.",
   "error.title": "Không tìm thấy trang",
-  "error.home": "Về trang chủ"
+  "error.home": "Về trang chủ",
 } satisfies Record<TranslationKey, string>;
