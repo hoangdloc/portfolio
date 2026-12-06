@@ -1,7 +1,7 @@
 export function BrandMark() {
   return (
     <svg
-      className="size-9 shrink-0 motion-safe:transition-transform motion-safe:duration-(--motion-brand) motion-safe:group-hover:-translate-y-0.5 phone:size-[30px]"
+      className="size-9 shrink-0 motion-safe:transition-transform motion-safe:duration-(--motion-brand) motion-safe:group-hover:-translate-y-0.5 phone:size-7.5"
       aria-hidden="true"
       viewBox="0 0 36 36"
       fill="none"

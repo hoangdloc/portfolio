@@ -12,7 +12,7 @@ const sections = [
   { id: "overview", Icon: House },
   { id: "expertise", Icon: AppWindow },
   { id: "approach", Icon: Route },
-  { id: "experience", Icon: BriefcaseBusiness },
+  { id: "experience", Icon: BriefcaseBusiness }
 ] as const;
 
 export function SiteHeader() {
@@ -48,23 +48,17 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-5 h-(--site-header-height) border-b border-line bg-glass-header backdrop-blur-glass-header backdrop-saturate-(--glass-header-saturation) dock:bg-page dock:backdrop-filter-none">
       <a
-        className="fixed -top-20 z-20 left-[max(20px,calc((100vw-min(var(--container-page),90vw))/2))] bg-ink px-[18px] py-3 text-page focus:top-3 focus-visible:focus-ring"
+        className="fixed -top-20 z-20 left-[max(20px,calc((100vw-min(var(--container-page),90vw))/2))] bg-ink px-4.5 py-3 text-page focus:top-3 focus-visible:focus-ring"
         href="#content"
       >
         {translate(locale, "nav.skip")}
       </a>
       <div className="page-wrap grid h-full grid-cols-[1fr_auto_1fr] items-center gap-x-6 dock:grid-cols-[1fr_auto] max-[360px]:gap-x-2">
-        <a
-          className="group site-brand focus-visible:focus-ring"
-          href="/#overview"
-        >
+        <a className="group site-brand focus-visible:focus-ring" href="/#overview">
           <BrandMark />
           {translate(locale, "profile.name")}
         </a>
-        <nav
-          className="site-navigation"
-          aria-label={translate(locale, "nav.label")}
-        >
+        <nav className="site-navigation" aria-label={translate(locale, "nav.label")}>
           {sections.map(({ id, Icon }) => {
             const key = `nav.${id}` as const;
             const label = translate(locale, key);
@@ -76,10 +70,7 @@ export function SiteHeader() {
                 aria-current={active === id ? "location" : undefined}
               >
                 <Icon aria-hidden="true" strokeWidth={1.65} />
-                <span
-                  key={label}
-                  lang={hasTranslation(locale, key) ? locale : "en"}
-                >
+                <span key={label} lang={hasTranslation(locale, key) ? locale : "en"}>
                   {label}
                 </span>
               </a>

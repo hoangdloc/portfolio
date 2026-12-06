@@ -1,31 +1,15 @@
 "use client";
 
-import {
-  ChevronDown,
-  Globe,
-  type LucideIcon,
-  Monitor,
-  Moon,
-  Sun,
-} from "lucide-react";
+import { ChevronDown, Globe, type LucideIcon, Monitor, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import {
-  readChoice,
-  saveChoice,
-  type Theme,
-  themeKey,
-  themes,
-} from "@/app/preferences";
+import { readChoice, saveChoice, type Theme, themeKey, themes } from "@/app/preferences";
 import { type Locale, locales, type TranslationKey, translate } from "@/i18n";
 
-const themeIcons = { dark: Moon, light: Sun, system: Monitor } satisfies Record<
-  Theme,
-  LucideIcon
->;
+const themeIcons = { dark: Moon, light: Sun, system: Monitor } satisfies Record<Theme, LucideIcon>;
 
 export function PreferencesGroup({
   locale,
-  chooseLocale,
+  chooseLocale
 }: {
   locale: Locale;
   chooseLocale: (next: Locale) => void;
@@ -45,7 +29,7 @@ export function PreferencesGroup({
   }, []);
 
   return (
-    <div className="glass-panel flex items-center justify-self-end gap-1 rounded-glass-control px-[5px] dock:col-start-2 dock:row-start-1 dock:gap-0 dock:px-0.5">
+    <div className="glass-panel flex items-center justify-self-end gap-1 rounded-glass-control px-1.25 dock:col-start-2 dock:row-start-1 dock:gap-0 dock:px-0.5">
       <label className="preference-choice">
         <Globe aria-hidden="true" strokeWidth={1.65} />
         <span aria-hidden="true">{t(`settings.short.${locale}`)}</span>
@@ -70,7 +54,7 @@ export function PreferencesGroup({
           className="preference-select"
           aria-label={t("settings.theme")}
           value={theme}
-          onChange={(event) => {
+          onChange={event => {
             const next = event.target.value as Theme;
             document.documentElement.dataset.theme = next;
             setTheme(next);

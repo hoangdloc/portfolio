@@ -3,14 +3,10 @@ export type Theme = (typeof themes)[number];
 export const themeKey = "portfolio.theme";
 export const localeKey = "portfolio.language";
 
-export function readChoice<T extends string>(
-  key: string,
-  options: readonly T[],
-  fallback: T,
-): T {
+export function readChoice<T extends string>(key: string, options: readonly T[], fallback: T): T {
   try {
     const value = localStorage.getItem(key);
-    return options.find((option) => option === value) ?? fallback;
+    return options.find(option => option === value) ?? fallback;
   } catch {
     return fallback;
   }

@@ -135,7 +135,7 @@
 }
 
 @utility primary-action {
-  @apply inline-flex min-h-tap items-center justify-center gap-2.5 rounded-glass bg-accent px-[21px] text-[14px] font-semibold text-on-accent shadow-action focus-visible:focus-ring [&_svg]:size-4;
+  @apply inline-flex min-h-tap items-center justify-center gap-2.5 rounded-glass bg-accent px-5.25 text-[14px] font-semibold text-on-accent shadow-action focus-visible:focus-ring [&_svg]:size-4;
 }
 
 @utility secondary-action {
@@ -161,7 +161,7 @@
 }
 
 @utility glass-icon {
-  @apply grid size-[58px] place-items-center rounded-glass-icon border border-glass-rim text-accent shadow-glass phone:size-tap phone:rounded-[13px] [&_svg]:size-8 phone:[&_svg]:size-[25px];
+  @apply grid size-14.5 place-items-center rounded-glass-icon border border-glass-rim text-accent shadow-glass phone:size-tap phone:rounded-[13px] [&_svg]:size-8 phone:[&_svg]:size-6.25;
   background-image: linear-gradient(
     140deg,
     color-mix(in srgb, var(--color-accent) var(--glass-icon-tint), transparent),
@@ -170,7 +170,7 @@
 }
 
 @utility section-layout {
-  @apply flex flex-col gap-11 py-[clamp(68px,7vw,106px)] phone:gap-[26px] phone:py-[58px] desktop:min-h-svh desktop:justify-center;
+  @apply flex flex-col gap-11 py-[clamp(68px,7vw,106px)] phone:gap-6.5 phone:py-14.5 desktop:min-h-svh desktop:justify-center;
 }
 
 @utility section-intro {
@@ -178,7 +178,7 @@
 }
 
 @utility section-heading {
-  @apply max-w-[15ch] text-balance text-section phone:[font-size:clamp(38px,10.8vw,60px)];
+  @apply max-w-[15ch] text-balance text-section phone:text-[clamp(38px,10.8vw,60px)];
 }
 
 @utility section-copy {
@@ -229,15 +229,15 @@
 @utility site-navigation {
   @apply flex items-center gap-6 mid:gap-3;
   @variant dock {
-    @apply glass-dock fixed bottom-[calc(10px+env(safe-area-inset-bottom))] left-1/2 z-6 grid w-[min(430px,calc(100%-24px))] -translate-x-1/2 grid-cols-4 rounded-glass-control p-[5px];
+    @apply glass-dock fixed bottom-[calc(10px+env(safe-area-inset-bottom))] left-1/2 z-6 grid w-[min(430px,calc(100%-24px))] -translate-x-1/2 grid-cols-4 rounded-glass-control p-1.25;
     gap: 3px;
   }
 }
 
 @utility site-nav-link {
-  @apply inline-flex min-h-tap items-center gap-[7px] text-[14px] text-muted ui-transition [&>svg]:hidden;
+  @apply inline-flex min-h-tap items-center gap-1.75 text-[14px] text-muted ui-transition [&>svg]:hidden;
   @variant bar {
-    @apply hover:text-ink aria-[current=location]:text-ink before:size-[5px] before:rounded-full before:ui-transition aria-[current=location]:before:bg-accent;
+    @apply hover:text-ink aria-[current=location]:text-ink before:size-1.25 before:rounded-full before:ui-transition aria-[current=location]:before:bg-accent;
   }
   @variant dock {
     @apply flex min-h-12 flex-col justify-center gap-0.5 rounded-glass-card text-[11px] leading-[1.3] font-medium aria-[current=location]:bg-dock-active aria-[current=location]:text-accent [&>svg]:block [&>svg]:size-5;
@@ -245,7 +245,7 @@
 }
 
 @utility preference-choice {
-  @apply relative flex h-tap min-w-tap items-center justify-center gap-[7px] rounded-md px-2 font-mono text-[12px] leading-[normal] ui-transition hover:bg-tint focus-within:bg-tint focus-within:focus-ring [&>svg]:size-5 [&>svg:last-of-type]:w-3;
+  @apply relative flex h-tap min-w-tap items-center justify-center gap-1.75 rounded-md px-2 font-mono text-[12px] leading-[normal] ui-transition hover:bg-tint focus-within:bg-tint focus-within:focus-ring [&>svg]:size-5 [&>svg:last-of-type]:w-3;
   @variant dock {
     @apply h-9 min-w-10 gap-1 px-1.5 [&>svg]:size-4;
   }
@@ -263,7 +263,11 @@
   --glow-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
   background-image:
     radial-gradient(ellipse 46vw 54vh at 88% var(--glow-top, 8%), var(--glow-color), transparent),
-    radial-gradient(ellipse 52vw 65vh at 3% var(--glow-middle, 44%), var(--glow-color), transparent),
+    radial-gradient(
+      ellipse 52vw 65vh at 3% var(--glow-middle, 44%),
+      var(--glow-color),
+      transparent
+    ),
     radial-gradient(ellipse 48vw 59vh at 78% var(--glow-lower, 80%), var(--glow-color), transparent);
 }
 .workflow-layout {
@@ -367,7 +371,6 @@
     min-height: 106px;
     padding-block: 7px;
   }
-
 }
 @media (prefers-reduced-motion: reduce) {
   .workflow-trace {

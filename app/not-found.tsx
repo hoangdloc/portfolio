@@ -26,24 +26,21 @@ export default function NotFound() {
           aria-hidden="true"
         >
           <span>{code[0]}</span>
-          <span className="error-lens relative isolate h-[0.75em] w-[0.61em] rounded-[50%] text-transparent [transform:rotate(13deg)] motion-safe:animate-error-lens">
+          <span className="error-lens relative isolate h-[0.75em] w-[0.61em] rounded-[50%] text-transparent transform-[rotate(13deg)] motion-safe:animate-error-lens">
             {code[1]}
           </span>
           <span>{code[2]}</span>
         </div>
         <h1
-          className="text-[clamp(38px,5vw,72px)] leading-[1.05] font-medium tracking-[-0.05em]"
+          className="text-[clamp(38px,5vw,72px)] leading-[1.05] font-medium tracking-tighter"
           aria-label={`${code} · ${title}`}
         >
           {title}
         </h1>
-        <p className="mt-4 mb-[25px] max-w-[37ch] text-[clamp(16px,1.3vw,20px)] leading-[1.55] text-muted">
+        <p className="mt-4 mb-6.25 max-w-[37ch] text-[clamp(16px,1.3vw,20px)] leading-[1.55] text-muted">
           {translate(locale, "error.description")}
         </p>
-        <a
-          className="btn btn--primary primary-action phone:text-[13px]"
-          href="/"
-        >
+        <a className="btn btn--primary primary-action phone:text-[13px]" href="/">
           <ArrowLeft aria-hidden="true" strokeWidth={1.65} />
           {translate(locale, "error.home")}
         </a>

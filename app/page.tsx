@@ -113,13 +113,13 @@ export default function Home() {
                   </div>
                 </div>
                 <div
-                  className="group relative isolate col-start-2 row-span-2 row-start-1 grid place-items-center self-center before:absolute before:inset-[10%_-3%] before:-z-1 before:rounded-[50%] before:border before:border-glass-rim before:[transform:rotate(-23deg)_scaleY(0.69)] phone:col-start-1 phone:row-span-1 phone:row-start-3 phone:w-[min(81%,340px)] phone:justify-self-center tall-phone:w-[min(74%,300px)]"
+                  className="group relative isolate col-start-2 row-span-2 row-start-1 grid place-items-center self-center before:absolute before:inset-[10%_-3%] before:-z-1 before:rounded-[50%] before:border before:border-glass-rim before:transform-[rotate(-23deg)_scaleY(0.69)] phone:col-start-1 phone:row-span-1 phone:row-start-3 phone:w-[min(81%,340px)] phone:justify-self-center tall-phone:w-[min(74%,300px)]"
                   data-visual
                 >
                   <picture className="block w-[min(100%,520px)] motion-safe:animate-sculpture">
                     <source media="(max-width: 680px)" srcSet="/art/liquid-braces-small.webp" />
                     <Image
-                      className="h-auto w-full drop-shadow-sculpture motion-safe:transition-transform motion-safe:duration-(--motion-sculpture-hover) motion-safe:ease-sculpture motion-safe:group-hover:[transform:translateY(-7px)_rotate(2deg)]"
+                      className="h-auto w-full drop-shadow-sculpture motion-safe:transition-transform motion-safe:duration-(--motion-sculpture-hover) motion-safe:ease-sculpture motion-safe:group-hover:transform-[translateY(-7px)_rotate(2deg)]"
                       src="/art/liquid-braces.webp"
                       width={1088}
                       height={1000}
@@ -131,7 +131,7 @@ export default function Home() {
                   </picture>
                 </div>
               </div>
-              <div className="glass-panel flex min-h-[82px] items-center gap-[5%] rounded-glass-strip px-[clamp(16px,2.5vw,36px)] py-5 phone:flex-col phone:items-start phone:gap-3">
+              <div className="glass-panel flex min-h-20.5 items-center gap-[5%] rounded-glass-strip px-[clamp(16px,2.5vw,36px)] py-5 phone:flex-col phone:items-start phone:gap-3">
                 <span className="text-[12px] whitespace-nowrap text-muted">
                   {copy("stack.label")}
                 </span>
@@ -142,7 +142,7 @@ export default function Home() {
                       className="flex items-center gap-2.5 text-[18px] font-medium tracking-[-0.035em] mid:gap-1.5 mid:text-[15px] phone:text-[14px]"
                     >
                       <Image
-                        className={`aspect-square h-auto w-[clamp(28px,2.6vw,42px)] phone:w-[22px] ${id === "next" ? "rounded-full outline outline-muted" : ""}`}
+                        className={`aspect-square h-auto w-[clamp(28px,2.6vw,42px)] phone:w-5.5 ${id === "next" ? "rounded-full outline outline-muted" : ""}`}
                         src={`/assets/icons/${id === "next" ? "nextjs" : id === "node" ? "nodejs" : id}.svg`}
                         width={24}
                         height={24}
@@ -181,7 +181,7 @@ export default function Home() {
                           <Icon aria-hidden="true" strokeWidth={1.65} />
                         </span>
                         {copy(`expertise.${id}.title`)}
-                        <span className="ml-auto text-muted ui-transition group-hover:text-accent [&>svg]:size-[18px] group-data-[open=true]:[&>svg:first-child]:hidden group-data-[open=false]:[&>svg:last-child]:hidden">
+                        <span className="ml-auto text-muted ui-transition group-hover:text-accent [&>svg]:size-4.5 group-data-[open=true]:[&>svg:first-child]:hidden group-data-[open=false]:[&>svg:last-child]:hidden">
                           <Plus aria-hidden="true" strokeWidth={1.65} />
                           <Minus aria-hidden="true" strokeWidth={1.65} />
                         </span>
@@ -193,11 +193,11 @@ export default function Home() {
                       inert={expandedSkill !== id}
                     >
                       <div className="min-h-0 overflow-hidden">
-                        <div className="mb-[25px] ml-20 grid grid-cols-[1.15fr_1fr] items-end gap-[10%] phone:mb-[22px] phone:ml-0 phone:block">
+                        <div className="mb-6.25 ml-20 grid grid-cols-[1.15fr_1fr] items-end gap-[10%] phone:mb-5.5 phone:ml-0 phone:block">
                           <p className="max-w-[62ch] text-[17px] leading-[1.65] text-muted">
                             {copy(`expertise.${id}.body`)}
                           </p>
-                          <ul className="flex flex-wrap items-center justify-end gap-[7px] phone:mt-4 phone:justify-start">
+                          <ul className="flex flex-wrap items-center justify-end gap-1.75 phone:mt-4 phone:justify-start">
                             {tech.map(tool => (
                               <li
                                 key={tool}
@@ -216,24 +216,22 @@ export default function Home() {
             </div>
           </section>
           <FeatureWorkflow />
-          <section id="experience" data-moment="letters-assemble">
+          <section id="experience">
             <div className="page-wrap section-layout">
               <div className="section-intro">
-                <h2 className="mo-la__type section-heading" aria-label={t("experience.heading")}>
-                  {copy("experience.heading")}
-                </h2>
+                <h2 className="section-heading">{copy("experience.heading")}</h2>
                 <p className="section-copy">{copy("experience.intro")}</p>
               </div>
-              <div className="grid grid-cols-3 gap-[18px] phone:grid-cols-1">
+              <div className="grid grid-cols-3 gap-4.5 phone:grid-cols-1">
                 {experience.map(({ id, Icon }) => (
                   <article
                     key={id}
-                    className="glass-panel rounded-glass-card p-[clamp(18px,2.2vw,32px)] phone:p-[22px]"
+                    className="glass-panel rounded-glass-card p-[clamp(18px,2.2vw,32px)] phone:p-5.5"
                   >
                     <span className="glass-icon">
                       <Icon aria-hidden="true" strokeWidth={1.65} />
                     </span>
-                    <h3 className="mt-[25px] mb-4 text-card font-medium phone:mt-4 phone:mb-0">
+                    <h3 className="mt-6.25 mb-4 text-card font-medium phone:mt-4 phone:mb-0">
                       {copy(`experience.${id}.title`)}
                     </h3>
                     <p className="max-w-[34ch] text-[17px] leading-[1.65] text-muted mid:text-base phone:mt-3 phone:max-w-none phone:text-base">
@@ -276,7 +274,13 @@ export default function Home() {
                 return (
                   <li key={name}>
                     {url ? (
-                      <a className="social-icon" href={url} title={label}>
+                      <a
+                        className="social-icon"
+                        href={url}
+                        title={label}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {icon}
                       </a>
                     ) : (
@@ -296,7 +300,6 @@ export default function Home() {
         </footer>
       </div>
       <Script src="/assets/motion/motion.js" type="module" strategy="afterInteractive" />
-      <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
     </>
   );
 }
