@@ -1,2 +1,0 @@
-$ biome check
-Checked 16 files in 7ms. No fixes applied.

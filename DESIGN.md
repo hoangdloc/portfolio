@@ -34,5 +34,5 @@ The preferences, technology strip, expertise panel, approach panel, and experien
 
 - **Expertise.** Four expandable buttons reveal a description and technology tags. Web development opens initially. Opening another discipline closes the previous panel.
 - **Approach.** Three ordered steps cover planning, implementation, and review within one panel.
-- **Experience.** Three cards group individual contributions by domain. The section heading assembles letter by letter on scroll where motion is enabled. It stays static on phones and when reduced motion is requested.
+- **Experience.** Three cards group individual contributions by domain.
 - **Hero artwork.** The braces settle into place on entry and lift on hover where supported. Reduced motion removes this movement and disables the expertise panel transition.

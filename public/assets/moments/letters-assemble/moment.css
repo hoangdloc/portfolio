@@ -1,8 +1,0 @@
-/* letters-assemble: each letter is an inline-block that the script moves by transform and opacity; the
-   section clips sideways only while live, so a scattered letter never makes the page scroll. At rest
-   (a phone, reduced motion, no script, a failed module) the statement is plain text. */
-.mo-la.is-live { overflow-x: clip; }
-.mo-la.is-live .mo-w { display: inline-block; white-space: nowrap; }
-.mo-la.is-live .mo-c { display: inline-block; }
-.mo-la.is-live .mo-i { display: inline-block; will-change: transform, opacity; }
-@media (prefers-reduced-motion: reduce) { .mo-la .mo-i { transform: none !important; opacity: 1 !important; } }
