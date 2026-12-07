@@ -144,20 +144,34 @@
 
 @utility glass-panel {
   @apply border border-glass-rim bg-glass shadow-glass;
-  background-image: linear-gradient(125deg, var(--glass-sheen), transparent 40%);
+  background-image: linear-gradient(
+    125deg,
+    var(--glass-sheen),
+    transparent 40%
+  );
   backdrop-filter: blur(var(--blur-glass)) saturate(var(--glass-saturation));
 }
 
 @utility glass-dock {
   @apply border border-glass-rim bg-glass-dock shadow-glass-dock;
-  background-image: linear-gradient(145deg, var(--glass-dock-sheen), transparent 65%);
-  backdrop-filter: blur(var(--blur-glass-dock)) saturate(var(--glass-dock-saturation));
+  background-image: linear-gradient(
+    145deg,
+    var(--glass-dock-sheen),
+    transparent 65%
+  );
+  backdrop-filter: blur(var(--blur-glass-dock))
+    saturate(var(--glass-dock-saturation));
 }
 
 @utility glass-action {
   @apply border border-glass-rim bg-glass shadow-glass;
-  background-image: linear-gradient(135deg, var(--glass-action-sheen), transparent 60%);
-  backdrop-filter: blur(var(--blur-glass-action)) saturate(var(--glass-action-saturation));
+  background-image: linear-gradient(
+    135deg,
+    var(--glass-action-sheen),
+    transparent 60%
+  );
+  backdrop-filter: blur(var(--blur-glass-action))
+    saturate(var(--glass-action-saturation));
 }
 
 @utility glass-icon {
@@ -188,7 +202,11 @@
 @utility error-glow {
   background-image: radial-gradient(
     ellipse at 50% 44%,
-    color-mix(in srgb, var(--color-accent) var(--error-glow-strength), transparent),
+    color-mix(
+      in srgb,
+      var(--color-accent) var(--error-glow-strength),
+      transparent
+    ),
     transparent 52%
   );
 }
@@ -218,7 +236,11 @@
     border-radius: 50%;
     background: linear-gradient(
       135deg,
-      color-mix(in srgb, var(--color-accent) var(--error-glow-strength), var(--color-page)),
+      color-mix(
+        in srgb,
+        var(--color-accent) var(--error-glow-strength),
+        var(--color-page)
+      ),
       var(--color-page)
     );
     box-shadow: var(--error-lens-inner-shadow);
@@ -262,13 +284,21 @@
 .portfolio-ground {
   --glow-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
   background-image:
-    radial-gradient(ellipse 46vw 54vh at 88% var(--glow-top, 8%), var(--glow-color), transparent),
+    radial-gradient(
+      ellipse 46vw 54vh at 88% var(--glow-top, 8%),
+      var(--glow-color),
+      transparent
+    ),
     radial-gradient(
       ellipse 52vw 65vh at 3% var(--glow-middle, 44%),
       var(--glow-color),
       transparent
     ),
-    radial-gradient(ellipse 48vw 59vh at 78% var(--glow-lower, 80%), var(--glow-color), transparent);
+    radial-gradient(
+      ellipse 48vw 59vh at 78% var(--glow-lower, 80%),
+      var(--glow-color),
+      transparent
+    );
 }
 .workflow-layout {
   display: grid;

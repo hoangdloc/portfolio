@@ -9,7 +9,7 @@ Use this guide when writing or updating the portfolio for hiring teams. When the
 - **Approach** explains how Loc Hoang maps a workflow, implements it, and tests and reviews it with teammates.
 - **Experience** groups individual contributions by domain. The current examples cover mobile logistics, web marketplaces, and internal business tools.
 
-Update [English](../app/i18n/en.ts) and [Vietnamese](../app/i18n/vi.ts) together. Apply the publishing rules below to both catalogs.
+Update [English](../i18n/en.ts) and [Vietnamese](../i18n/vi.ts) together. Apply the publishing rules below to both catalogs.
 
 ## Publishing rules
 

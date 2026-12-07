@@ -1,33 +1,23 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-import { localeKey, readChoice, saveChoice } from "../app/preferences";
-import { type Locale, locales } from "./index";
+import { createContext, type ReactNode, useContext, useEffect } from "react";
+import { useStoredChoice } from "@/preferences/use-stored-choice";
+import { defaultLocale, type Locale, locales } from ".";
 
-const LocaleContext = createContext<readonly [Locale, (next: Locale) => void] | null>(null);
+const localeKey = "portfolio.language";
+const LocaleContext = createContext<
+  readonly [Locale, (next: Locale) => void] | null
+>(null);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("en");
-
-  useEffect(() => {
-    function restore() {
-      setLocale(readChoice(localeKey, locales, "en"));
-    }
-    restore();
-    window.addEventListener("storage", restore);
-    return () => window.removeEventListener("storage", restore);
-  }, []);
+  const choice = useStoredChoice(localeKey, locales, defaultLocale);
+  const [locale] = choice;
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  function chooseLocale(next: Locale) {
-    setLocale(next);
-    saveChoice(localeKey, next);
-  }
-
-  return <LocaleContext value={[locale, chooseLocale]}>{children}</LocaleContext>;
+  return <LocaleContext value={choice}>{children}</LocaleContext>;
 }
 
 export function useLocale() {
