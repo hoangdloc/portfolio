@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# Local design review state
+/.taste-skill/
+
 # next.js
 /.next/
 /out/

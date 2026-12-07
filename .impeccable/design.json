@@ -1,25 +1,139 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T16:13:15.086751+00:00",
+  "generatedAt": "2026-12-07T17:37:35+00:00",
   "title": "Loc Hoang Portfolio",
   "extensions": {
-    "breakpoints": {
-      "tablet": "1023px",
-      "mobile": "680px",
-      "small": "350px"
-    }
+    "typographyMeta": {
+      "display": {
+        "displayName": "Be Vietnam Pro",
+        "purpose": "Hero and section headings."
+      },
+      "body": {
+        "displayName": "Be Vietnam Pro",
+        "purpose": "Body text and interface labels in English and Vietnamese."
+      },
+      "mono": {
+        "displayName": "JetBrains Mono",
+        "purpose": "Technology tags and the short language indicator."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-glass",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -1px 0 rgb(255 255 255 / 0.07)",
+        "purpose": "Inset highlights on translucent panels and icon frames."
+      },
+      {
+        "name": "shadow-action",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.52)",
+        "purpose": "Inset highlight on the primary action."
+      },
+      {
+        "name": "drop-shadow-sculpture",
+        "value": "0 20px 16px rgb(0 0 0 / 0.18)",
+        "purpose": "Shadow beneath the glass brace artwork."
+      }
+    ],
+    "motion": [
+      {
+        "name": "motion-ui",
+        "value": "180ms",
+        "purpose": "Color, background, border, and shadow transitions for controls."
+      },
+      {
+        "name": "motion-accordion",
+        "value": "320ms",
+        "purpose": "Expansion and collapse of expertise panels."
+      },
+      {
+        "name": "ease-accordion",
+        "value": "cubic-bezier(0.22, 0.72, 0.22, 1)",
+        "purpose": "Easing for the expertise panel height transition."
+      },
+      {
+        "name": "motion-sculpture",
+        "value": "1.2s",
+        "purpose": "Hero artwork entrance."
+      },
+      {
+        "name": "ease-hero-enter",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Easing for the hero entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "350px"
+      },
+      {
+        "name": "phone",
+        "value": "680px"
+      },
+      {
+        "name": "tablet-max",
+        "value": "900px"
+      },
+      {
+        "name": "desktop-min",
+        "value": "1024px"
+      },
+      {
+        "name": "portrait-dock-max",
+        "value": "1024px"
+      }
+    ]
   },
-  "components": [],
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "description": "Orange link used for the skills calls to action and the 404 return link.",
+      "html": "<a class=\"ds-primary\" href=\"#expertise\">Explore my skills<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-primary { display: inline-flex; min-height: var(--spacing-tap, 44px); align-items: center; justify-content: center; gap: 10px; border-radius: var(--radius-glass, 24px); padding-inline: 21px; background: var(--color-accent, #ff853e); color: var(--color-on-accent, #111112); box-shadow: var(--shadow-action, inset 0 1px 0 rgb(255 255 255 / 0.52)); font: 600 14px var(--font-sans, \"Be Vietnam Pro\", system-ui, sans-serif); text-decoration: none; transition: background-color var(--m-out, 120ms) var(--m-ease, ease); } .ds-primary svg { width: 16px; height: 16px; } .ds-primary:hover { background: var(--color-accent-hover, #ffa368); } .ds-primary:focus-visible { outline: 2px solid var(--color-accent, #ff853e); outline-offset: 3px; } @media (prefers-reduced-motion: no-preference) { .ds-primary:active { transform: translateY(1px) scale(0.985); } } @media (max-width: 680px) { .ds-primary { font-size: 13px; } }"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "description": "Text link used for View experience and Back to top.",
+      "html": "<a class=\"ds-secondary\" href=\"#experience\">View experience<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></a>",
+      "css": ".ds-secondary { display: inline-flex; min-height: var(--spacing-tap, 44px); align-items: center; justify-content: center; gap: 10px; padding-inline: 2px; color: var(--color-ink, #faf8f6); font: 600 14px var(--font-sans, \"Be Vietnam Pro\", system-ui, sans-serif); text-decoration: none; transition: color var(--motion-ui, 180ms) ease; } .ds-secondary svg { width: 16px; height: 16px; } .ds-secondary:hover { color: var(--color-accent, #ff853e); } .ds-secondary:focus-visible { outline: 2px solid var(--color-accent, #ff853e); outline-offset: 3px; } @media (max-width: 680px) { .ds-secondary { border: 1px solid var(--color-glass-rim, rgb(255 245 237 / 0.24)); border-radius: var(--radius-glass, 24px); background: linear-gradient(135deg, var(--glass-action-sheen, rgb(255 255 255 / 0.14)), transparent 60%), var(--color-glass, rgb(48 47 48 / 0.29)); box-shadow: var(--shadow-glass, inset 0 1px 0 rgb(255 255 255 / 0.32)); backdrop-filter: blur(var(--blur-glass-action, 5px)) saturate(var(--glass-action-saturation, 140%)); font-size: 13px; } }"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "description": "Desktop section links. The orange dot marks the current section.",
+      "html": "<nav class=\"ds-navigation\" aria-label=\"Main navigation\"><a href=\"/#overview\" aria-current=\"location\">Overview</a><a href=\"/#expertise\">Expertise</a><a href=\"/#approach\">Approach</a><a href=\"/#experience\">Experience</a></nav>",
+      "css": ".ds-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font: 400 14px var(--font-sans, \"Be Vietnam Pro\", system-ui, sans-serif); } .ds-navigation a { display: inline-flex; align-items: center; gap: 7px; min-height: var(--spacing-tap, 44px); color: var(--color-muted, #c3bdb9); text-decoration: none; transition: color var(--motion-ui, 180ms) ease; } .ds-navigation a::before { width: 5px; height: 5px; border-radius: 50%; content: \"\"; } .ds-navigation a:hover, .ds-navigation a[aria-current] { color: var(--color-ink, #faf8f6); } .ds-navigation a[aria-current]::before { background: var(--color-accent, #ff853e); } .ds-navigation a:focus-visible { outline: 2px solid var(--color-accent, #ff853e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Technology tag",
+      "kind": "chip",
+      "description": "Monospace technology labels inside the expertise panels.",
+      "html": "<span class=\"ds-technology\">TypeScript</span>",
+      "css": ".ds-technology { display: inline-block; border: 1px solid var(--color-line, rgb(250 248 246 / 0.2)); border-radius: 4px; padding: 6px 10px; color: var(--color-ink, #faf8f6); font: 400 12px/1.4 var(--font-mono, \"JetBrains Mono\", monospace); }"
+    },
+    {
+      "name": "Experience card",
+      "kind": "card",
+      "description": "Glass card with an icon, a heading, and a short contribution summary.",
+      "html": "<article class=\"ds-experience\"><span class=\"ds-glass-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M12 18h.01\"/></svg></span><h3>Mobile logistics</h3><p>Built and maintained React Native screens for shipping and parcel operations, reviewed changes, and wrote Jest tests.</p></article>",
+      "css": ".ds-experience { border: 1px solid var(--color-glass-rim, rgb(255 245 237 / 0.24)); border-radius: var(--radius-glass-card, 22px); padding: clamp(18px, 2.2vw, 32px); background: linear-gradient(125deg, var(--glass-sheen, rgb(255 255 255 / 0.07)), transparent 40%), var(--color-glass, rgb(48 47 48 / 0.29)); box-shadow: var(--shadow-glass, inset 0 1px 0 rgb(255 255 255 / 0.32)); backdrop-filter: blur(var(--blur-glass, 6px)) saturate(var(--glass-saturation, 130%)); font-family: var(--font-sans, \"Be Vietnam Pro\", system-ui, sans-serif); } .ds-glass-icon { display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid var(--color-glass-rim, rgb(255 245 237 / 0.24)); border-radius: var(--radius-glass-icon, 16px); color: var(--color-accent, #ff853e); background-image: linear-gradient(140deg, color-mix(in srgb, var(--color-accent, #ff853e) var(--glass-icon-tint, 20%), transparent), var(--color-glass, rgb(48 47 48 / 0.29))); box-shadow: var(--shadow-glass, inset 0 1px 0 rgb(255 255 255 / 0.32)); } .ds-glass-icon svg { width: 32px; height: 32px; } .ds-experience h3 { margin: 25px 0 16px; color: var(--color-ink, #faf8f6); font-size: var(--text-card, clamp(23px, 2.2vw, 34px)); font-weight: 500; line-height: var(--text-card--line-height, 1.15); letter-spacing: var(--text-card--letter-spacing, -0.045em); } .ds-experience p { max-width: 34ch; margin: 0; color: var(--color-muted, #c3bdb9); font-size: 17px; line-height: 1.65; } @media (681px <= width <= 1023px) { .ds-experience p { font-size: 16px; } } @media (max-width: 680px) { .ds-experience { padding: 22px; } .ds-glass-icon { width: 44px; height: 44px; border-radius: 13px; } .ds-glass-icon svg { width: 25px; height: 25px; } .ds-experience h3 { margin: 16px 0 0; } .ds-experience p { max-width: none; margin-top: 12px; font-size: 16px; } }"
+    }
+  ],
   "narrative": {
     "northStar": "Liquid glass and orange",
-    "overview": "A glass brace sculpture introduces JavaScript engineering. Native disclosures connect capabilities to tools. Anonymous work examples follow.",
+    "overview": "The opening section pairs a two-line role heading and a short introduction with orange and clear glass braces. The primary action leads to technical expertise. The secondary action leads to professional experience. A strip beneath the hero pairs the five main technologies with their icons.",
     "keyCharacteristics": [
-      "Onest display and reading type",
-      "Orange on black in dark appearance",
-      "Shared section edges and 44px header controls"
+      "Be Vietnam Pro for headings, body text, and navigation labels",
+      "JetBrains Mono for technology tags and the short language indicator",
+      "Orange accents in both light and dark appearance",
+      "Translucent surfaces with a thin rim and inset highlight"
     ],
     "rules": [],
     "dos": ["Preserve reduced-motion support and visible keyboard focus."],
-    "donts": ["Keep client identities and exact work timelines private."]
+    "donts": [
+      "Keep exact employment and project timelines out of public output."
+    ]
   }
 }
