@@ -18,8 +18,8 @@ export function SiteFooter() {
   const [locale] = useLocale();
 
   return (
-    <footer>
-      <div className="page-wrap flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-6 phone:py-4.5">
+    <footer className="page-wrap flex flex-col gap-4 py-6 phone:py-4.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
         <SiteBrand href={`#${homeSection.overview}`} />
         <ul
           aria-label={translate(locale, "social.label")}
@@ -68,6 +68,9 @@ export function SiteFooter() {
           <ArrowUp aria-hidden="true" strokeWidth={1.65} />
         </a>
       </div>
+      <small className="text-center text-xs text-muted">
+        © 2026 Loc Hoang Dinh
+      </small>
     </footer>
   );
 }
