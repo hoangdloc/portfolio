@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Check,
   ChevronDown,
   Globe,
   type LucideIcon,
@@ -8,6 +9,7 @@ import {
   Moon,
   Sun,
 } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { type Locale, locales, type TranslationKey, translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
 import {
@@ -38,46 +40,113 @@ export function PreferencesGroup() {
   const ThemeIcon = themeIcons[theme];
   const t = (key: TranslationKey) => translate(locale, key);
 
+  const [open, setOpen] = useState<"language" | "theme" | null>(null);
+  const group = useRef<HTMLFieldSetElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!group.current?.contains(event.target as Node)) setOpen(null);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  function close() {
+    group.current
+      ?.querySelector<HTMLButtonElement>("button[aria-expanded=true]")
+      ?.focus({ preventScroll: true });
+    setOpen(null);
+  }
+
+  function picker<T extends Locale | Theme>(
+    kind: "language" | "theme",
+    value: T,
+    choices: readonly T[],
+    choose: (value: T) => void,
+    trigger: ReactNode,
+    icon: (value: T) => ReactNode,
+  ) {
+    const expanded = open === kind;
+    const label = t(`settings.${kind}`);
+    return (
+      <>
+        <button
+          type="button"
+          className="preference-choice"
+          aria-label={`${label}: ${t(`settings.${value}`)}`}
+          aria-expanded={expanded}
+          onClick={() => setOpen(expanded ? null : kind)}
+        >
+          {trigger}
+          <ChevronDown aria-hidden="true" />
+        </button>
+        {expanded && (
+          <fieldset className="preference-menu" aria-label={label}>
+            {choices.map((choice) => (
+              <button
+                key={choice}
+                type="button"
+                className="preference-option"
+                aria-pressed={choice === value}
+                onClick={() => {
+                  choose(choice);
+                  close();
+                }}
+              >
+                {icon(choice)}
+                <span lang={kind === "language" ? choice : undefined}>
+                  {t(`settings.${choice}`)}
+                </span>
+                {choice === value && (
+                  <Check className="ml-auto" aria-hidden="true" />
+                )}
+              </button>
+            ))}
+          </fieldset>
+        )}
+      </>
+    );
+  }
+
   return (
-    <div className="glass-panel flex items-center justify-self-end gap-1 rounded-glass-control px-1.25 dock:col-start-2 dock:row-start-1 dock:gap-0 dock:px-0.5">
-      <label className="preference-choice">
-        <Globe aria-hidden="true" strokeWidth={1.65} />
-        <span aria-hidden="true">{t(`settings.short.${locale}`)}</span>
-        <ChevronDown aria-hidden="true" strokeWidth={1.65} />
-        <select
-          className="preference-select"
-          aria-label={t("settings.language")}
-          value={locale}
-          onChange={(event) => chooseLocale(event.target.value as Locale)}
-        >
-          {locales.map((code) => (
-            <option
-              className="bg-surface text-ink"
-              key={code}
-              value={code}
-              lang={code}
-            >
-              {t(`settings.${code}`)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="preference-choice">
-        <ThemeIcon aria-hidden="true" strokeWidth={1.65} />
-        <ChevronDown aria-hidden="true" strokeWidth={1.65} />
-        <select
-          className="preference-select"
-          aria-label={t("settings.theme")}
-          value={theme}
-          onChange={(event) => chooseTheme(event.target.value as Theme)}
-        >
-          {themes.map((mode) => (
-            <option className="bg-surface text-ink" key={mode} value={mode}>
-              {t(`settings.${mode}`)}
-            </option>
-          ))}
-        </select>
-      </label>
-    </div>
+    <fieldset
+      ref={group}
+      className="glass-panel relative flex items-center justify-self-end gap-0.5 rounded-glass-control p-0.75 phone:p-0.5 dock:col-start-2 dock:row-start-1"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(null);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") close();
+      }}
+    >
+      {picker(
+        "language",
+        locale,
+        locales,
+        chooseLocale,
+        <>
+          <Globe aria-hidden="true" className="narrow-phone:hidden" />
+          {t(`settings.short.${locale}`)}
+        </>,
+        (code) => (
+          <span aria-hidden="true" className="w-4 font-mono text-[11px]">
+            {t(`settings.short.${code}`)}
+          </span>
+        ),
+      )}
+      <span className="h-3.5 w-px bg-line" />
+      {picker(
+        "theme",
+        theme,
+        themes,
+        chooseTheme,
+        <ThemeIcon aria-hidden="true" />,
+        (mode) => {
+          const Icon = themeIcons[mode];
+          return <Icon aria-hidden="true" />;
+        },
+      )}
+    </fieldset>
   );
 }

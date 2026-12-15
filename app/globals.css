@@ -71,13 +71,13 @@
 @custom-variant wide-copy (@media (901px <= width <= 1023px));
 @custom-variant desktop (@media (min-width: 1024px));
 @custom-variant dock {
-  @media (max-width: 680px), (max-width: 1024px) and (orientation: portrait) {
+  @media (max-width: 900px), (max-width: 1024px) and (orientation: portrait) {
     @slot;
   }
 }
 
 @custom-variant bar {
-  @media (width > 680px) and (orientation: landscape), (width > 1024px) {
+  @media (width > 900px) and (orientation: landscape), (width > 1024px) {
     @slot;
   }
 }
@@ -131,7 +131,7 @@
 }
 
 @utility site-brand {
-  @apply inline-flex min-h-tap w-fit items-center gap-2.5 text-[21px] font-semibold tracking-[-0.045em] phone:text-[19px];
+  @apply inline-flex min-h-tap w-fit items-center gap-2.5 text-[21px] font-semibold tracking-[-0.045em] phone:text-[19px] compact:text-[17px];
 }
 
 @utility primary-action {
@@ -267,18 +267,37 @@
 }
 
 @utility preference-choice {
-  @apply relative flex h-tap min-w-tap items-center justify-center gap-1.75 rounded-md px-2 font-mono text-[12px] leading-[normal] ui-transition hover:bg-tint focus-within:bg-tint focus-within:focus-ring [&>svg]:size-5 [&>svg:last-of-type]:w-3;
-  @variant dock {
-    @apply h-9 min-w-10 gap-1 px-1.5 [&>svg]:size-4;
+  &::before {
+    @apply absolute inset-x-0 top-1/2 h-tap -translate-y-1/2 content-[""];
+  }
+  @apply relative flex h-7 cursor-pointer items-center justify-center gap-1 rounded-full px-2 font-mono text-[11px] ui-transition hover:bg-tint focus-visible:focus-ring aria-expanded:bg-tint aria-expanded:text-accent active:scale-95 [&>svg]:size-3.5 [&>svg:last-child]:size-2.5;
+  @variant phone {
+    @apply h-6 px-1.5;
+  }
+  & > svg:last-child {
+    @apply transition-transform duration-200 motion-reduce:transition-none;
+  }
+  &[aria-expanded="true"] > svg:last-child {
+    transform: rotate(180deg);
   }
 }
 
-@utility preference-select {
-  @apply absolute inset-0 w-full cursor-pointer font-sans opacity-0;
-  scroll-margin-top: calc(-1 * var(--site-header-height));
-  &:focus-visible {
-    @apply rounded-lg bg-surface text-ink opacity-100 outline-2 outline-offset-2 outline-accent;
-    font: inherit;
+@utility preference-menu {
+  @apply absolute right-0 top-[calc(100%+8px)] grid w-max min-w-36 gap-0.5 rounded-[14px] border border-line bg-surface p-1 shadow-xl;
+  transform-origin: top right;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: preference-reveal 180ms ease-out;
+  }
+}
+
+@utility preference-option {
+  @apply flex min-h-8 cursor-pointer items-center gap-2 rounded-[10px] px-2 text-xs whitespace-nowrap font-medium ui-transition hover:bg-tint focus-visible:focus-ring aria-pressed:bg-tint aria-pressed:text-accent [&>svg]:size-3.5;
+}
+
+@keyframes preference-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.97);
   }
 }
 

@@ -158,7 +158,7 @@
     0.013em 0.012em 0.025em #632005aa;
 }
 
-@media (max-width: 680px), (max-width: 1024px) and (orientation: portrait) {
+@media (max-width: 900px), (max-width: 1024px) and (orientation: portrait) {
   :root {
     --site-header-height: var(--site-header-height-dock);
     --site-dock-clearance: calc(
