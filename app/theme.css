@@ -1,3 +1,89 @@
+/* Animate the palette once so gradients and mixed colors follow it. */
+@property --color-page {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-on-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-accent-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-hero-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-glass {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-glass-rim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-glass-dock {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition-property:
+      --color-page,
+      --color-surface,
+      --color-ink,
+      --color-muted,
+      --color-accent,
+      --color-on-accent,
+      --color-accent-hover,
+      --color-hero-glow,
+      --color-glass,
+      --color-glass-rim,
+      --color-glass-dock;
+    transition-duration: 280ms;
+    transition-timing-function: ease-in-out;
+  }
+}
+
 @theme static {
   /* Palette. Each light-dark() pair is ordered light, then dark. */
   --color-page: light-dark(#f9f7f5, #111112);
