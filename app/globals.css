@@ -275,6 +275,7 @@
 
 @utility preference-select {
   @apply absolute inset-0 w-full cursor-pointer font-sans opacity-0;
+  scroll-margin-top: calc(-1 * var(--site-header-height));
   &:focus-visible {
     @apply rounded-lg bg-surface text-ink opacity-100 outline-2 outline-offset-2 outline-accent;
     font: inherit;
