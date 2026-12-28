@@ -6,8 +6,8 @@ import { SiteBrand } from "@/components/molecules/site-brand";
 import { translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
 import { sitePath } from "@/i18n/routes";
-import { homeSection } from "@/portfolio/home-sections";
-import { socialProfiles } from "@/portfolio/social-profiles";
+import { homeSection } from "@/lib/portfolio/home-sections";
+import { socialProfiles } from "@/lib/portfolio/social-profiles";
 
 export function SiteFooter() {
   const locale = useLocale();

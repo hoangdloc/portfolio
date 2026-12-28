@@ -6,7 +6,7 @@ import { SiteNavigation } from "@/components/molecules/site-navigation";
 import { translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
 import { localePath, sitePath } from "@/i18n/routes";
-import { homeSection } from "@/portfolio/home-sections";
+import { homeSection } from "@/lib/portfolio/home-sections";
 
 export function SiteHeader() {
   const locale = useLocale();

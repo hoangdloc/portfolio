@@ -7,8 +7,8 @@ import { SiteFooter } from "@/components/organisms/site-footer";
 import { HomeTemplate } from "@/components/templates/home-template";
 import { defaultLocale, type Locale, translate } from "@/i18n";
 import { sitePath } from "@/i18n/routes";
-import { homeUrl } from "@/portfolio/site-url";
-import { socialProfiles } from "@/portfolio/social-profiles";
+import { homeUrl } from "@/lib/portfolio/site-url";
+import { socialProfiles } from "@/lib/portfolio/social-profiles";
 
 export function PortfolioHome({ locale }: { locale: Locale }) {
   const profileUrl = homeUrl(defaultLocale);

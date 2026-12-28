@@ -3,8 +3,8 @@ import { SiteHeader } from "@/components/organisms/site-header";
 import type { Locale } from "@/i18n";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { sitePath } from "@/i18n/routes";
-import { heroBootstrap } from "@/portfolio/hero-bootstrap";
-import { defaultTheme, themeBootstrap } from "@/preferences/theme";
+import { heroBootstrap } from "@/lib/portfolio/hero-bootstrap";
+import { defaultTheme, themeBootstrap } from "@/lib/preferences/theme";
 import "@/app/globals.css";
 import Head from "next/head";
 

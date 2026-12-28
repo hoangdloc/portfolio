@@ -3,7 +3,7 @@ import Image from "next/image";
 import { LocalizedText } from "@/components/atoms/localized-text";
 import { ExploreSkillsLink } from "@/components/molecules/explore-skills-link";
 import { sitePath } from "@/i18n/routes";
-import { homeSection } from "@/portfolio/home-sections";
+import { homeSection } from "@/lib/portfolio/home-sections";
 
 const stack = [
   { id: "javascript", icon: "javascript" },

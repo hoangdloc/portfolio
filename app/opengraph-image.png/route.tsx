@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { socialCard } from "@/portfolio/social-card";
+import { socialCard } from "@/lib/portfolio/social-card";
 
 export const dynamic = "force-static";
 

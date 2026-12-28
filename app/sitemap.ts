@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n";
-import { homeLanguageUrls } from "@/portfolio/site-url";
+import { homeLanguageUrls } from "@/lib/portfolio/site-url";
 
 export const dynamic = "force-static";
 

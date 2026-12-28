@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { LocalizedText } from "@/components/atoms/localized-text";
 import { PrimaryLink } from "@/components/atoms/primary-link";
-import { homeSection } from "@/portfolio/home-sections";
+import { homeSection } from "@/lib/portfolio/home-sections";
 
 export function ExploreSkillsLink() {
   return (

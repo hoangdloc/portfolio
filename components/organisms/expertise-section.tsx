@@ -4,7 +4,7 @@ import { AppWindow, Database, ShieldCheck, Smartphone } from "lucide-react";
 import { useState } from "react";
 import { SectionIntro } from "@/components/molecules/section-intro";
 import { SkillRow } from "@/components/molecules/skill-row";
-import { homeSection } from "@/portfolio/home-sections";
+import { homeSection } from "@/lib/portfolio/home-sections";
 
 const skills = [
   {

@@ -25,7 +25,7 @@ Open [the local portfolio](http://localhost:3000).
 
 For example, [the shared homepage](components/templates/portfolio-home.tsx) places `ExpertiseSection` into `HomeTemplate`. The section owns the expanded item and renders a `SkillRow` for each discipline. Each row uses `GlassIcon` and `LocalizedText` to render its icon and labels.
 
-[Portfolio configuration](portfolio) contains section anchors and the hero startup script. Translation catalogs and locale state live in [i18n](i18n). Theme settings and browser storage live in [preferences](preferences).
+Shared non-UI modules live in [lib](lib): [portfolio](lib/portfolio) contains section anchors, site URLs, social metadata, and the hero startup script; [preferences](lib/preferences) contains theme settings and browser storage logic. Translation catalogs and locale state live in [i18n](i18n).
 
 ## Interface and assets
 

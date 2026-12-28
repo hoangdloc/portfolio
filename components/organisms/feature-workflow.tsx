@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
-import { homeSection } from "@/portfolio/home-sections";
+import { homeSection } from "@/lib/portfolio/home-sections";
 
 const stages = ["analyze", "scope", "build", "review", "deliver"] as const;
 // A feature branches from the main line and rejoins it after review.

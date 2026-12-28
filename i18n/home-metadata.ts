@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { homeLanguageUrls, homeUrl, siteUrl } from "@/portfolio/site-url";
-import { socialCard } from "@/portfolio/social-card";
+import { homeLanguageUrls, homeUrl, siteUrl } from "@/lib/portfolio/site-url";
+import { socialCard } from "@/lib/portfolio/social-card";
 import { type Locale, translate } from ".";
 
 const openGraphLocale = { en: "en_US", vi: "vi_VN" } satisfies Record<

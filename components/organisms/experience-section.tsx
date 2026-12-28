@@ -2,7 +2,7 @@ import { AppWindow, Database, Smartphone } from "lucide-react";
 import { ExperienceCard } from "@/components/molecules/experience-card";
 import { ExploreSkillsLink } from "@/components/molecules/explore-skills-link";
 import { SectionIntro } from "@/components/molecules/section-intro";
-import { homeSection } from "@/portfolio/home-sections";
+import { homeSection } from "@/lib/portfolio/home-sections";
 
 const experience = [
   { id: "logistics", Icon: Smartphone },

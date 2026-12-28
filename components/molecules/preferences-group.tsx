@@ -18,8 +18,8 @@ import {
   type Theme,
   themeKey,
   themes,
-} from "@/preferences/theme";
-import { useStoredChoice } from "@/preferences/use-stored-choice";
+} from "@/lib/preferences/theme";
+import { useStoredChoice } from "@/lib/preferences/use-stored-choice";
 
 const themeIcons = { dark: Moon, light: Sun, system: Monitor } satisfies Record<
   Theme,
