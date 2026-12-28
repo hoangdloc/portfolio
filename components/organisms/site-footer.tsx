@@ -7,13 +7,7 @@ import { translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
 import { sitePath } from "@/i18n/routes";
 import { homeSection } from "@/portfolio/home-sections";
-
-const profiles = [
-  { name: "linkedin", url: process.env.NEXT_PUBLIC_LINKEDIN_URL },
-  { name: "github", url: process.env.NEXT_PUBLIC_GITHUB_URL },
-  { name: "facebook", url: process.env.NEXT_PUBLIC_FACEBOOK_URL },
-  { name: "instagram", url: process.env.NEXT_PUBLIC_INSTAGRAM_URL },
-] as const;
+import { socialProfiles } from "@/portfolio/social-profiles";
 
 export function SiteFooter() {
   const locale = useLocale();
@@ -26,7 +20,7 @@ export function SiteFooter() {
           aria-label={translate(locale, "social.label")}
           className="flex flex-wrap items-center gap-1 phone:order-last phone:w-full"
         >
-          {profiles.map(({ name, url }) => {
+          {socialProfiles.map(({ name, url }) => {
             const label = translate(locale, `social.${name}`);
             const icon = (
               <>

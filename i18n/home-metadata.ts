@@ -1,27 +1,49 @@
 import type { Metadata } from "next";
+import { homeLanguageUrls, homeUrl, siteUrl } from "@/portfolio/site-url";
+import { socialCard } from "@/portfolio/social-card";
 import { type Locale, translate } from ".";
-import { localePath, sitePath } from "./routes";
+
+const openGraphLocale = { en: "en_US", vi: "vi_VN" } satisfies Record<
+  Locale,
+  string
+>;
 
 export function homeMetadata(locale: Locale): Metadata {
   const title = translate(locale, "meta.title");
   const description = translate(locale, "meta.description");
-  const siteUrl = process.env.SITE_URL;
+  const canonical = homeUrl(locale);
+  const imageUrl = siteUrl(socialCard.path);
+  const images = imageUrl
+    ? [
+        {
+          ...socialCard,
+          url: imageUrl,
+          alt: translate(locale, "meta.imageAlt"),
+        },
+      ]
+    : undefined;
 
   return {
     title,
     description,
     other: { "page-type": "software", "site-kind": "software" },
-    openGraph: { title, description, type: "website" },
-    ...(siteUrl && {
-      metadataBase: new URL(siteUrl),
-      alternates: {
-        canonical: sitePath(localePath(locale)),
-        languages: {
-          en: sitePath("/"),
-          vi: sitePath("/vi/"),
-          "x-default": sitePath("/"),
-        },
-      },
-    }),
+    alternates: canonical
+      ? { canonical, languages: homeLanguageUrls() }
+      : undefined,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: canonical,
+      locale: openGraphLocale[locale],
+      alternateLocale: openGraphLocale[locale === "en" ? "vi" : "en"],
+      images,
+    },
+    twitter: {
+      card: images ? "summary_large_image" : "summary",
+      title,
+      description,
+      images,
+    },
   };
 }

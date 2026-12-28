@@ -53,3 +53,7 @@ The export includes `index.html`, `vi/index.html`, `404.html`, and the site asse
 - **Netlify** picks up [netlify.toml](netlify.toml) when you connect the repository. It builds and publishes `out/`.
 - **GitHub Pages** uses the [Pages workflow](.github/workflows/pages.yml) after you select **GitHub Actions** as the publishing source under **Settings → Pages**. The workflow gets the domain and repository path from Pages.
 - **Other static hosts** can build with `SITE_URL` set to the public origin for canonical and alternate language URLs. For a subdirectory deployment, also set `NEXT_PUBLIC_BASE_PATH` to the prefix without a trailing slash, for example `/portfolio`.
+
+Set `SITE_URL` to the final public origin for production builds (for example, `https://example.com`, without the deployment path). The export uses it for canonical URLs, bilingual sitemap entries, and absolute social preview image URLs. Without it, the local build does not advertise a public URL.
+
+Crawlers look for `robots.txt` at the origin root. On GitHub Pages project sites such as `/portfolio/`, submit the project’s `/portfolio/sitemap.xml` URL directly in Google Search Console; the exported `/portfolio/robots.txt` is not the origin's robots file.
