@@ -110,6 +110,7 @@
 
   html {
     @apply motion-safe:scroll-smooth;
+    background-color: var(--color-page);
     scroll-padding: var(--site-header-height) 0 var(--site-dock-clearance);
     scrollbar-color: var(--color-muted) var(--color-page);
   }
