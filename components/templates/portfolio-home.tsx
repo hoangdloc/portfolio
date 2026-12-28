@@ -13,12 +13,7 @@ import { socialProfiles } from "@/lib/portfolio/social-profiles";
 
 export function PortfolioHome({ locale }: { locale: Locale }) {
   const profileUrl = homeUrl(defaultLocale);
-  const sameAs = socialProfiles
-    .map(({ url }) => url)
-    .filter(
-      (url): url is string =>
-        !!url && /^https?:\/\//i.test(url) && URL.canParse(url),
-    );
+  const sameAs = socialProfiles.flatMap(({ url }) => (url ? [url] : []));
   const profile = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
