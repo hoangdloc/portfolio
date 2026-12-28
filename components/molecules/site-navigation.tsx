@@ -58,6 +58,8 @@ export function SiteNavigation() {
           className="site-nav-link focus-visible:focus-ring"
           key={id}
           href={`${sitePath(localePath(locale))}#${id}`}
+          data-ga-action="section_nav"
+          data-ga-target={id}
           aria-current={active === id ? "location" : undefined}
         >
           <Icon aria-hidden="true" strokeWidth={1.65} />

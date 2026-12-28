@@ -106,6 +106,10 @@ export function PreferencesGroup() {
                   key={choice}
                   className="preference-option"
                   href={href(choice)}
+                  data-ga-action={
+                    choice !== value ? "language_change" : undefined
+                  }
+                  data-ga-target={choice !== value ? choice : undefined}
                   aria-current={choice === value ? "page" : undefined}
                 >
                   {content}
@@ -116,6 +120,8 @@ export function PreferencesGroup() {
                   type="button"
                   className="preference-option"
                   aria-pressed={choice === value}
+                  data-ga-action={choice !== value ? "theme_change" : undefined}
+                  data-ga-target={choice !== value ? choice : undefined}
                   onClick={() => {
                     choose?.(choice);
                     close();

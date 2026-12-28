@@ -40,6 +40,8 @@ export function SiteFooter() {
                   <a
                     className="social-icon"
                     href={url}
+                    data-ga-action="social_link"
+                    data-ga-target={name}
                     title={label}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -57,6 +59,8 @@ export function SiteFooter() {
         </ul>
         <a
           href={`#${homeSection.overview}`}
+          data-ga-action="section_nav"
+          data-ga-target={homeSection.overview}
           className="secondary-action phone:text-[13px]"
         >
           <LocalizedText messageKey="nav.top" />

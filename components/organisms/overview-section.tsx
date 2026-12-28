@@ -31,10 +31,12 @@ export function OverviewSection({ locale }: { locale: Locale }) {
               <LocalizedText messageKey="hero.intro" />
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-5.5 mid:gap-3.5 phone:mt-5.5 phone:gap-2.5 compact:gap-2 phone:[&>a]:flex-1 phone:[&>a]:whitespace-nowrap compact:[&>a]:px-2">
-              <ExploreSkillsLink />
+              <ExploreSkillsLink action="hero_cta" />
               <a
                 className="secondary-action phone:glass-action phone:rounded-glass phone:text-[13px]"
                 href={`#${homeSection.experience}`}
+                data-ga-action="hero_cta"
+                data-ga-target={homeSection.experience}
               >
                 <LocalizedText messageKey="hero.experience" />
                 <ChevronDown aria-hidden="true" strokeWidth={1.65} />

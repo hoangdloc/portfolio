@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/organisms/site-header";
+import { GoogleAnalytics } from "@/components/templates/google-analytics";
 import type { Locale } from "@/i18n";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { sitePath } from "@/i18n/routes";
@@ -15,6 +16,10 @@ export function SiteDocument({
   children: ReactNode;
   locale: Locale;
 }) {
+  const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const isValidMeasurementId =
+    !!measurementId && /^G-[A-Z0-9]+$/.test(measurementId);
+
   return (
     <html
       lang={locale}
@@ -32,6 +37,9 @@ export function SiteDocument({
           <SiteHeader />
           {children}
         </LocaleProvider>
+        {isValidMeasurementId && (
+          <GoogleAnalytics measurementId={measurementId} locale={locale} />
+        )}
       </body>
     </html>
   );

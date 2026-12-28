@@ -26,7 +26,7 @@ export function ExperienceSection() {
           ))}
         </div>
         <div>
-          <ExploreSkillsLink />
+          <ExploreSkillsLink action="section_nav" />
         </div>
       </div>
     </section>
