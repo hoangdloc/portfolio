@@ -56,6 +56,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
       <Script
         src={sitePath("/assets/motion/motion.js")}
         type="module"
+        crossOrigin="anonymous"
         strategy="afterInteractive"
       />
     </>
