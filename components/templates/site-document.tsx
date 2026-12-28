@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/organisms/site-header";
-import { GoogleAnalytics } from "@/components/templates/google-analytics";
+import { PortfolioAnalytics } from "@/components/templates/google-analytics";
 import type { Locale } from "@/i18n";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { sitePath } from "@/i18n/routes";
@@ -38,7 +38,7 @@ export function SiteDocument({
           {children}
         </LocaleProvider>
         {isValidMeasurementId && (
-          <GoogleAnalytics measurementId={measurementId} locale={locale} />
+          <PortfolioAnalytics measurementId={measurementId} locale={locale} />
         )}
       </body>
     </html>
