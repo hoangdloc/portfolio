@@ -43,3 +43,8 @@ jobs:
           path: out
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Show deployed website URL
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          printf '### GitHub Pages deployment\n\nWebsite: <%s>\n' "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
