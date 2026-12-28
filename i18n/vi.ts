@@ -4,7 +4,8 @@ export const vi = {
   "meta.title": "Hoàng Lộc · Kỹ sư JavaScript",
   "meta.description":
     "Portfolio của kỹ sư phần mềm Hoàng Lộc. Khám phá kinh nghiệm phát triển web, ứng dụng di động và backend với JavaScript và TypeScript.",
-  "meta.imageAlt": "Hoàng Lộc — Kỹ sư JavaScript",
+  "meta.imageAlt": "Chân dung Hoàng Lộc, kỹ sư JavaScript",
+  "profile.role": "Kỹ sư JavaScript",
   "profile.name": "Hoàng Lộc",
   "nav.label": "Điều hướng chính",
   "nav.skip": "Chuyển đến nội dung",

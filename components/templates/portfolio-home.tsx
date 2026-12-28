@@ -7,7 +7,8 @@ import { SiteFooter } from "@/components/organisms/site-footer";
 import { HomeTemplate } from "@/components/templates/home-template";
 import { defaultLocale, type Locale, translate } from "@/i18n";
 import { sitePath } from "@/i18n/routes";
-import { homeUrl } from "@/lib/portfolio/site-url";
+import { homeUrl, siteUrl } from "@/lib/portfolio/site-url";
+import { portraitPath } from "@/lib/portfolio/social-card";
 import { socialProfiles } from "@/lib/portfolio/social-profiles";
 
 export function PortfolioHome({ locale }: { locale: Locale }) {
@@ -29,6 +30,9 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
       "@type": "Person",
       "@id": profileUrl ? `${profileUrl}#person` : undefined,
       name: "Loc Hoang Dinh",
+      alternateName: translate(locale, "profile.name"),
+      jobTitle: translate(locale, "profile.role"),
+      image: siteUrl(portraitPath),
       url: profileUrl,
       sameAs: sameAs.length ? sameAs : undefined,
     },
@@ -44,7 +48,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
         }}
       />
       <HomeTemplate footer={<SiteFooter />}>
-        <OverviewSection />
+        <OverviewSection locale={locale} />
         <ExpertiseSection />
         <FeatureWorkflow />
         <ExperienceSection />

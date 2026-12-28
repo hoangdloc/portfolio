@@ -29,9 +29,9 @@
         "purpose": "Inset highlight on the primary action."
       },
       {
-        "name": "drop-shadow-sculpture",
-        "value": "0 20px 16px rgb(0 0 0 / 0.18)",
-        "purpose": "Shadow beneath the glass brace artwork."
+        "name": "shadow-portrait",
+        "value": "0 12px 28px rgb(0 0 0 / 0.14)",
+        "purpose": "Shadow beneath the portrait."
       }
     ],
     "motion": [
@@ -51,7 +51,7 @@
         "purpose": "Easing for the expertise panel height transition."
       },
       {
-        "name": "motion-sculpture",
+        "name": "motion-portrait",
         "value": "1.2s",
         "purpose": "Hero artwork entrance."
       },
@@ -123,7 +123,7 @@
   ],
   "narrative": {
     "northStar": "Liquid glass and orange",
-    "overview": "The opening section pairs a two-line role heading and a short introduction with orange and clear glass braces. The primary action leads to technical expertise. The secondary action leads to professional experience. A strip beneath the hero pairs the five main technologies with their icons.",
+    "overview": "The opening section pairs a two-line role heading and a short introduction with a circular portrait of Loc Hoang. The primary action leads to technical expertise. The secondary action leads to professional experience. A strip beneath the hero pairs the five main technologies with their icons.",
     "keyCharacteristics": [
       "Be Vietnam Pro for headings, body text, and navigation labels",
       "JetBrains Mono for technology tags and the short language indicator",

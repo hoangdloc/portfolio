@@ -2,7 +2,8 @@ export const en = {
   "meta.title": "Loc Hoang · JavaScript Engineer",
   "meta.description":
     "Loc Hoang’s software engineering portfolio. Explore web, mobile, and backend development with JavaScript and TypeScript.",
-  "meta.imageAlt": "Loc Hoang Dinh — JavaScript Engineer",
+  "meta.imageAlt": "Portrait of Loc Hoang, JavaScript engineer",
+  "profile.role": "JavaScript Engineer",
   "profile.name": "Loc Hoang",
   "nav.label": "Main navigation",
   "nav.skip": "Skip to content",

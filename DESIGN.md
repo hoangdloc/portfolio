@@ -2,7 +2,7 @@
 
 ## Overview
 
-The opening section pairs a two-line role heading and a short introduction with orange and clear glass braces. The primary action leads to technical expertise. The secondary action leads to professional experience. A strip beneath the hero pairs the five main technologies with their icons.
+The opening section pairs a two-line role heading and a short introduction with a circular portrait of Loc Hoang. The primary action leads to technical expertise. The secondary action leads to professional experience. A strip beneath the hero pairs the five main technologies with their icons.
 
 ## Colors
 
@@ -28,11 +28,11 @@ The sticky desktop header keeps the brand at the start, section navigation in th
 
 ## Elevation & Depth
 
-The preferences, technology strip, expertise panel, approach panel, and experience cards use translucent surfaces with backdrop blur, a thin rim, and an inset highlight. A warm glow behind the brace sculpture gives the hero depth.
+The preferences, technology strip, expertise panel, approach panel, and experience cards use translucent surfaces with backdrop blur, a thin rim, and an inset highlight. A warm glow behind the portrait gives the hero depth.
 
 ## Components
 
 - **Expertise.** Four expandable buttons reveal a description and technology tags. Web development opens initially. Opening another discipline closes the previous panel.
 - **Approach.** Three ordered steps cover planning, implementation, and review within one panel.
 - **Experience.** Three cards group individual contributions by domain.
-- **Hero artwork.** The braces settle into place on entry and lift on hover where supported. Reduced motion removes this movement and disables the expertise panel transition.
+- **Hero artwork.** The portrait settles into place on entry and zooms slightly within its frame on hover where supported. Reduced motion removes this movement and disables the expertise panel transition.

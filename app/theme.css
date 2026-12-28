@@ -106,7 +106,7 @@
     inset 0 1px 0 rgb(255 255 255 / 0.32),
     inset 0 -1px 0 rgb(255 255 255 / 0.07);
   --shadow-glass-dock: var(--shadow-glass), 0 7px 22px rgb(0 0 0 / 0.18);
-  --drop-shadow-sculpture: 0 20px 16px rgb(0 0 0 / 0.18);
+  --shadow-portrait: 0 12px 28px rgb(0 0 0 / 0.14);
   --shadow-action: inset 0 1px 0 rgb(255 255 255 / 0.52);
   --radius-glass: 24px;
   --radius-glass-control: 28px;
@@ -129,16 +129,16 @@
   --spacing-tap: 44px;
 
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-sculpture: cubic-bezier(0.18, 0.8, 0.22, 1);
+  --ease-portrait: cubic-bezier(0.18, 0.8, 0.22, 1);
   --ease-accordion: cubic-bezier(0.22, 0.72, 0.22, 1);
   --ease-hero-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-sculpture: sculpture-in var(--motion-sculpture)
-    var(--ease-sculpture) both;
+  --animate-portrait: portrait-in var(--motion-portrait) var(--ease-portrait)
+    both;
 
-  @keyframes sculpture-in {
+  @keyframes portrait-in {
     from {
       opacity: 0.25;
-      transform: translateY(20px) rotate(-7deg);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -171,8 +171,8 @@
   --motion-brand: 150ms;
   --motion-accordion: 320ms;
   --motion-accordion-fade: 230ms;
-  --motion-sculpture: 1.2s;
-  --motion-sculpture-hover: 700ms;
+  --motion-portrait: 1.2s;
+  --motion-portrait-hover: 700ms;
   --motion-hero-hold: 700ms;
   --motion-hero-title: 700ms;
   --motion-hero-title-delay: 80ms;
