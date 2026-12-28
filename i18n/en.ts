@@ -88,9 +88,4 @@ export const en = {
   "approach.deliver.title": "Delivery",
   "approach.deliver.body":
     "Demo the feature against the agreed requirements and hand over release notes.",
-  "error.code": "404",
-  "error.description":
-    "Check the address, or head back to my portfolio to explore my skills and experience.",
-  "error.title": "Page not found",
-  "error.home": "Return to portfolio",
 } as const;

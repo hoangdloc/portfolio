@@ -20,10 +20,10 @@ Open [the local portfolio](http://localhost:3000).
 | Atoms | [components/atoms](components/atoms) | Small UI primitives such as `PrimaryLink`, `GlassIcon`, and `LocalizedText`. |
 | Molecules | [components/molecules](components/molecules) | Related controls or content, such as `SkillRow`, `ExperienceCard`, and `PreferencesGroup`. |
 | Organisms | [components/organisms](components/organisms) | Complete sections and site regions such as `ExpertiseSection`, `SiteHeader`, and `SiteFooter`. |
-| Templates | [components/templates](components/templates) | Page layout and content slots for the homepage and 404. |
+| Templates | [components/templates](components/templates) | Page layout and content slots for the homepage. |
 | Pages | [app](app) | Next.js route entry points that supply actual content and regions to the templates. |
 
-For example, [the homepage](app/page.tsx) places `ExpertiseSection` into `HomeTemplate`. The section owns the expanded item and renders a `SkillRow` for each discipline. Each row uses `GlassIcon` and `LocalizedText` to render its icon and labels.
+For example, [the shared homepage](components/templates/portfolio-home.tsx) places `ExpertiseSection` into `HomeTemplate`. The section owns the expanded item and renders a `SkillRow` for each discipline. Each row uses `GlassIcon` and `LocalizedText` to render its icon and labels.
 
 [Portfolio configuration](portfolio) contains section anchors and the hero startup script. Translation catalogs and locale state live in [i18n](i18n). Theme settings and browser storage live in [preferences](preferences).
 
@@ -36,9 +36,9 @@ For example, [the homepage](app/page.tsx) places `ExpertiseSection` into `HomeTe
 
 ## Content and preferences
 
-Update [the English catalog](i18n/en.ts) and [the Vietnamese catalog](i18n/vi.ts) together, including metadata and 404 copy. The English catalog defines the translation keys. Use the [portfolio content guide](docs/portfolio-content.md) when updating professional claims.
+Update [the English catalog](i18n/en.ts) and [the Vietnamese catalog](i18n/vi.ts) together, including metadata. The English catalog defines the translation keys. Use the [portfolio content guide](docs/portfolio-content.md) when updating professional claims.
 
-The static HTML starts in English. Visitors can switch to Tiếng Việt and choose Dark, Light, or System appearance in the header. Both choices are saved in browser storage. Dark is the default.
+The homepage is generated in English at `/` and Vietnamese at `/vi/`. The language switcher links to those URLs. Dark, Light, and System appearance are saved in browser storage. Dark is the default.
 
 ## Build and deploy
 
@@ -48,4 +48,8 @@ Build the static site.
 pnpm build
 ```
 
-Publish `out/` on a static host. The export includes `index.html`, `404.html`, and the site assets. Configure the host to serve `404.html` for unknown URLs.
+The export includes `index.html`, `vi/index.html`, `404.html`, and the site assets. Next.js generates the default `404.html` fallback for unknown URLs.
+
+- **Netlify** picks up [netlify.toml](netlify.toml) when you connect the repository. It builds and publishes `out/`.
+- **GitHub Pages** uses the [Pages workflow](.github/workflows/pages.yml) after you select **GitHub Actions** as the publishing source under **Settings → Pages**. The workflow gets the domain and repository path from Pages.
+- **Other static hosts** can build with `SITE_URL` set to the public origin for canonical and alternate language URLs. For a subdirectory deployment, also set `NEXT_PUBLIC_BASE_PATH` to the prefix without a trailing slash, for example `/portfolio`.

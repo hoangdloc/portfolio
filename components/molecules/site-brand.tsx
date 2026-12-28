@@ -5,7 +5,7 @@ import { translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
 
 export function SiteBrand({ href }: { href: string }) {
-  const [locale] = useLocale();
+  const locale = useLocale();
 
   return (
     <a className="group site-brand focus-visible:focus-ring" href={href}>

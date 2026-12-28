@@ -9,7 +9,7 @@ import {
 import { useLocale } from "@/i18n/locale-provider";
 
 export function LocalizedText({ messageKey }: { messageKey: TranslationKey }) {
-  const [locale] = useLocale();
+  const locale = useLocale();
   const text = translate(locale, messageKey);
 
   return (

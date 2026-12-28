@@ -88,7 +88,7 @@
     {
       "name": "Primary action",
       "kind": "button",
-      "description": "Orange link used for the skills calls to action and the 404 return link.",
+      "description": "Orange link used for the skills call to action.",
       "html": "<a class=\"ds-primary\" href=\"#expertise\">Explore my skills<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
       "css": ".ds-primary { display: inline-flex; min-height: var(--spacing-tap, 44px); align-items: center; justify-content: center; gap: 10px; border-radius: var(--radius-glass, 24px); padding-inline: 21px; background: var(--color-accent, #ff853e); color: var(--color-on-accent, #111112); box-shadow: var(--shadow-action, inset 0 1px 0 rgb(255 255 255 / 0.52)); font: 600 14px var(--font-sans, \"Be Vietnam Pro\", system-ui, sans-serif); text-decoration: none; transition: background-color var(--m-out, 120ms) var(--m-ease, ease); } .ds-primary svg { width: 16px; height: 16px; } .ds-primary:hover { background: var(--color-accent-hover, #ffa368); } .ds-primary:focus-visible { outline: 2px solid var(--color-accent, #ff853e); outline-offset: 3px; } @media (prefers-reduced-motion: no-preference) { .ds-primary:active { transform: translateY(1px) scale(0.985); } } @media (max-width: 680px) { .ds-primary { font-size: 13px; } }"
     },

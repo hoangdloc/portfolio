@@ -5,6 +5,7 @@ import { LocalizedText } from "@/components/atoms/localized-text";
 import { SiteBrand } from "@/components/molecules/site-brand";
 import { translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
+import { sitePath } from "@/i18n/routes";
 import { homeSection } from "@/portfolio/home-sections";
 
 const profiles = [
@@ -15,7 +16,7 @@ const profiles = [
 ] as const;
 
 export function SiteFooter() {
-  const [locale] = useLocale();
+  const locale = useLocale();
 
   return (
     <footer className="page-wrap flex flex-col gap-4 py-6 phone:py-4.5">
@@ -33,7 +34,7 @@ export function SiteFooter() {
                   aria-hidden="true"
                   className="size-5 bg-current"
                   style={{
-                    mask: `url(/icons/social/${name}.svg) center / contain no-repeat`,
+                    mask: `url(${sitePath(`/icons/social/${name}.svg`)}) center / contain no-repeat`,
                   }}
                 />
                 <span className="sr-only">{label}</span>

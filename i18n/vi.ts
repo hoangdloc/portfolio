@@ -90,9 +90,4 @@ export const vi = {
   "approach.deliver.title": "Bàn giao",
   "approach.deliver.body":
     "Demo tính năng theo yêu cầu đã thống nhất và bàn giao ghi chú phát hành.",
-  "error.code": "404",
-  "error.description":
-    "Hãy kiểm tra lại địa chỉ hoặc về trang chủ để xem kỹ năng và kinh nghiệm của tôi.",
-  "error.title": "Không tìm thấy trang",
-  "error.home": "Về trang chủ",
 } satisfies Record<TranslationKey, string>;

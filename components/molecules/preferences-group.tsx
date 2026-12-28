@@ -12,6 +12,7 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { type Locale, locales, type TranslationKey, translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
+import { localePath, sitePath } from "@/i18n/routes";
 import {
   defaultTheme,
   type Theme,
@@ -30,14 +31,13 @@ function applyTheme(theme: Theme) {
 }
 
 export function PreferencesGroup() {
-  const [locale, chooseLocale] = useLocale();
+  const locale = useLocale();
   const [theme, chooseTheme] = useStoredChoice(
     themeKey,
     themes,
     defaultTheme,
     applyTheme,
   );
-  const ThemeIcon = themeIcons[theme];
   const t = (key: TranslationKey) => translate(locale, key);
 
   const [open, setOpen] = useState<"language" | "theme" | null>(null);
@@ -63,9 +63,10 @@ export function PreferencesGroup() {
     kind: "language" | "theme",
     value: T,
     choices: readonly T[],
-    choose: (value: T) => void,
+    choose: ((value: T) => void) | undefined,
     trigger: ReactNode,
     icon: (value: T) => ReactNode,
+    href?: (value: T) => string,
   ) {
     const expanded = open === kind;
     const label = t(`settings.${kind}`);
@@ -81,28 +82,49 @@ export function PreferencesGroup() {
           {trigger}
           <ChevronDown aria-hidden="true" />
         </button>
-        {expanded && (
-          <fieldset className="preference-menu" aria-label={label}>
-            {choices.map((choice) => (
-              <button
-                key={choice}
-                type="button"
-                className="preference-option"
-                aria-pressed={choice === value}
-                onClick={() => {
-                  choose(choice);
-                  close();
-                }}
-              >
-                {icon(choice)}
-                <span lang={kind === "language" ? choice : undefined}>
-                  {t(`settings.${choice}`)}
-                </span>
-                {choice === value && (
-                  <Check className="ml-auto" aria-hidden="true" />
-                )}
-              </button>
-            ))}
+        {(expanded || kind === "language") && (
+          <fieldset
+            hidden={!expanded}
+            className="preference-menu"
+            aria-label={label}
+          >
+            {choices.map((choice) => {
+              const content = (
+                <>
+                  {icon(choice)}
+                  <span lang={kind === "language" ? choice : undefined}>
+                    {t(`settings.${choice}`)}
+                  </span>
+                  {choice === value && (
+                    <Check className="ml-auto" aria-hidden="true" />
+                  )}
+                </>
+              );
+
+              return href ? (
+                <a
+                  key={choice}
+                  className="preference-option"
+                  href={href(choice)}
+                  aria-current={choice === value ? "page" : undefined}
+                >
+                  {content}
+                </a>
+              ) : (
+                <button
+                  key={choice}
+                  type="button"
+                  className="preference-option"
+                  aria-pressed={choice === value}
+                  onClick={() => {
+                    choose?.(choice);
+                    close();
+                  }}
+                >
+                  {content}
+                </button>
+              );
+            })}
           </fieldset>
         )}
       </>
@@ -124,7 +146,7 @@ export function PreferencesGroup() {
         "language",
         locale,
         locales,
-        chooseLocale,
+        undefined,
         <>
           <Globe aria-hidden="true" className="narrow-phone:hidden" />
           {t(`settings.short.${locale}`)}
@@ -134,6 +156,7 @@ export function PreferencesGroup() {
             {t(`settings.short.${code}`)}
           </span>
         ),
+        (code) => sitePath(localePath(code)),
       )}
       <span className="h-3.5 w-px bg-line" />
       {picker(
@@ -141,7 +164,10 @@ export function PreferencesGroup() {
         theme,
         themes,
         chooseTheme,
-        <ThemeIcon aria-hidden="true" />,
+        themes.map((mode) => {
+          const Icon = themeIcons[mode];
+          return <Icon key={mode} data-theme-icon={mode} aria-hidden="true" />;
+        }),
         (mode) => {
           const Icon = themeIcons[mode];
           return <Icon aria-hidden="true" />;

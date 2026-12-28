@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { LocalizedText } from "@/components/atoms/localized-text";
 import { translate } from "@/i18n";
 import { useLocale } from "@/i18n/locale-provider";
+import { localePath, sitePath } from "@/i18n/routes";
 import { homeSection } from "@/portfolio/home-sections";
 
 const sections = [
@@ -16,12 +17,15 @@ const sections = [
 ] as const;
 
 export function SiteNavigation() {
-  const [locale] = useLocale();
+  const locale = useLocale();
   const pathname = usePathname();
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    if (pathname !== "/") {
+    if (
+      pathname !== localePath(locale) &&
+      `${pathname}/` !== localePath(locale)
+    ) {
       setActive(null);
       return;
     }
@@ -42,7 +46,7 @@ export function SiteNavigation() {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };
-  }, [pathname]);
+  }, [locale, pathname]);
 
   return (
     <nav
@@ -53,7 +57,7 @@ export function SiteNavigation() {
         <a
           className="site-nav-link focus-visible:focus-ring"
           key={id}
-          href={`/#${id}`}
+          href={`${sitePath(localePath(locale))}#${id}`}
           aria-current={active === id ? "location" : undefined}
         >
           <Icon aria-hidden="true" strokeWidth={1.65} />

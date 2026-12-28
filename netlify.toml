@@ -1,0 +1,6 @@
+[build]
+  command = 'SITE_URL="$URL" pnpm build'
+  publish = "out"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"

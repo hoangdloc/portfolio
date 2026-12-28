@@ -51,7 +51,7 @@ function useWorkflowTrace() {
 }
 
 export function FeatureWorkflow() {
-  const [locale] = useLocale();
+  const locale = useLocale();
   const graph = useWorkflowTrace();
 
   return (

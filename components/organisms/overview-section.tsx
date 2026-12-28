@@ -2,6 +2,7 @@ import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { LocalizedText } from "@/components/atoms/localized-text";
 import { ExploreSkillsLink } from "@/components/molecules/explore-skills-link";
+import { sitePath } from "@/i18n/routes";
 import { homeSection } from "@/portfolio/home-sections";
 
 const stack = [
@@ -45,11 +46,11 @@ export function OverviewSection() {
             <picture className="block w-[min(100%,520px)] motion-safe:animate-sculpture">
               <source
                 media="(max-width: 680px)"
-                srcSet="/art/liquid-braces-small.webp"
+                srcSet={sitePath("/art/liquid-braces-small.webp")}
               />
               <Image
                 className="h-auto w-full drop-shadow-sculpture motion-safe:transition-transform motion-safe:duration-(--motion-sculpture-hover) motion-safe:ease-sculpture motion-safe:group-hover:transform-[translateY(-7px)_rotate(2deg)]"
-                src="/art/liquid-braces.webp"
+                src={sitePath("/art/liquid-braces.webp")}
                 width={1088}
                 height={1000}
                 alt=""
@@ -72,7 +73,7 @@ export function OverviewSection() {
               >
                 <Image
                   className={`aspect-square h-auto w-[clamp(28px,2.6vw,42px)] phone:w-5.5 ${id === "next" ? "rounded-full outline outline-muted" : ""}`}
-                  src={`/assets/icons/${icon}.svg`}
+                  src={sitePath(`/assets/icons/${icon}.svg`)}
                   width={24}
                   height={24}
                   alt=""

@@ -1,0 +1,38 @@
+import type { ReactNode } from "react";
+import { SiteHeader } from "@/components/organisms/site-header";
+import type { Locale } from "@/i18n";
+import { LocaleProvider } from "@/i18n/locale-provider";
+import { sitePath } from "@/i18n/routes";
+import { heroBootstrap } from "@/portfolio/hero-bootstrap";
+import { defaultTheme, themeBootstrap } from "@/preferences/theme";
+import "@/app/globals.css";
+import Head from "next/head";
+
+export function SiteDocument({
+  children,
+  locale,
+}: {
+  children: ReactNode;
+  locale: Locale;
+}) {
+  return (
+    <html
+      lang={locale}
+      data-theme={defaultTheme}
+      data-type="software"
+      data-radius="soft"
+      suppressHydrationWarning
+    >
+      <Head>
+        <link rel="stylesheet" href={sitePath("/assets/motion/motion.css")} />
+        <script>{heroBootstrap + themeBootstrap}</script>
+      </Head>
+      <body>
+        <LocaleProvider locale={locale}>
+          <SiteHeader />
+          {children}
+        </LocaleProvider>
+      </body>
+    </html>
+  );
+}

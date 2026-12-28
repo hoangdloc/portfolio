@@ -68,17 +68,9 @@
 @media (prefers-reduced-motion: no-preference) {
   :root {
     transition-property:
-      --color-page,
-      --color-surface,
-      --color-ink,
-      --color-muted,
-      --color-accent,
-      --color-on-accent,
-      --color-accent-hover,
-      --color-hero-glow,
-      --color-glass,
-      --color-glass-rim,
-      --color-glass-dock;
+      --color-page, --color-surface, --color-ink, --color-muted, --color-accent,
+      --color-on-accent, --color-accent-hover, --color-hero-glow, --color-glass,
+      --color-glass-rim, --color-glass-dock;
     transition-duration: 280ms;
     transition-timing-function: ease-in-out;
   }
@@ -139,12 +131,9 @@
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-sculpture: cubic-bezier(0.18, 0.8, 0.22, 1);
   --ease-accordion: cubic-bezier(0.22, 0.72, 0.22, 1);
-  --ease-error: cubic-bezier(0.18, 0.75, 0.2, 1);
   --ease-hero-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-sculpture: sculpture-in var(--motion-sculpture)
     var(--ease-sculpture) both;
-  --animate-error-lens: lens-settle var(--motion-error-lens) var(--ease-error)
-    both;
 
   @keyframes sculpture-in {
     from {
@@ -154,15 +143,6 @@
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-
-  @keyframes lens-settle {
-    from {
-      transform: translateY(-0.07em) rotate(-5deg);
-    }
-    to {
-      transform: rotate(13deg);
     }
   }
 }
@@ -186,7 +166,6 @@
   --glass-action-sheen: rgb(255 255 255 / 0.14);
   --glass-icon-tint: 20%;
   --section-glow-strength: 11%;
-  --error-glow-strength: 12%;
 
   --motion-ui: 180ms;
   --motion-brand: 150ms;
@@ -194,7 +173,6 @@
   --motion-accordion-fade: 230ms;
   --motion-sculpture: 1.2s;
   --motion-sculpture-hover: 700ms;
-  --motion-error-lens: 850ms;
   --motion-hero-hold: 700ms;
   --motion-hero-title: 700ms;
   --motion-hero-title-delay: 80ms;
@@ -220,28 +198,6 @@
   --m-ease: var(--ease-ui);
   --m-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --m-lift: -2px;
-
-  /* Warm glass used by the 404 illustration. */
-  --error-lens-rim: #ffc09a;
-  --error-lens-gradient: conic-gradient(
-    from 24deg,
-    #ffe8d6,
-    #b43806 11%,
-    #ff8f4b 19%,
-    #ffdeb4 24%,
-    #c54714 38%,
-    #552112 51%,
-    #ff9b5b 67%,
-    #fff3df 75%,
-    #d95011 85%,
-    #ffe8d6
-  );
-  --error-lens-shadow:
-    inset 0.018em 0.005em 0.028em #fff9, inset -0.02em -0.015em 0.026em #66200688,
-    0.012em 0.032em 0.07em #32100540;
-  --error-lens-inner-shadow:
-    0 0 0 0.006em #ffc798, inset 0.015em 0.02em 0.022em #38170766,
-    0.013em 0.012em 0.025em #632005aa;
 }
 
 @media (max-width: 900px), (max-width: 1024px) and (orientation: portrait) {

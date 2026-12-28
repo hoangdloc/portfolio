@@ -24,7 +24,7 @@ The [portfolio content guide](docs/portfolio-content.md) contains CV-backed work
 
 The portfolio uses Next.js static generation to keep hosting costs low. All pages are built ahead of deployment and served as static files without a Next.js runtime.
 
-Visitors can select English or Vietnamese and choose dark, light, or system appearance. The site remembers both preferences in the browser.
+Visitors can switch between the static English and Vietnamese pages. The site remembers their dark, light, or system appearance preference in the browser.
 
 Describe overall experience in rounded years. Keep exact dates and durations for individual employers, roles, and projects private across all public website output.
 
